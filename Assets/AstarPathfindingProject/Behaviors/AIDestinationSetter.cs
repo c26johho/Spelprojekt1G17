@@ -27,15 +27,14 @@ namespace Pathfinding {
 		[Tooltip("Events that occur when object returns to original position after chase.")]
 		public UnityEvent onReturn;
 
-		private AILerp aiLerp;
 		public GameObject returnPoint { get; set; }
+		public GameObject lastSeen { get; set; }
 		public bool isReturning { get; set; }
 		public float dirToDeg { get; private set; }
 
 
 		void OnEnable () {
 			ai = GetComponent<IAstarAI>();
-			aiLerp = GetComponent<AILerp>();
 			// Update the destination right before searching for a path as well.
 			// This is enough in theory, but this script will also update the destination every
 			// frame as the destination is used for debugging and may be used for other things by other
@@ -53,7 +52,6 @@ namespace Pathfinding {
 			//JohanEdit
 			if (isReturning)
 			{
-				
 				if ((transform.position - returnPoint.transform.position).magnitude < 0.01f)
 				{
 					OnDisable();
