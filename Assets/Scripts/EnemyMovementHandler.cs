@@ -1,7 +1,9 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using Pathfinding;
 using Unity.VisualScripting.Antlr3.Runtime;
+using UnityEditor.Search;
 using UnityEditor.VersionControl;
 using UnityEngine;
 
@@ -16,6 +18,8 @@ public class EnemyMovementHandler : MonoBehaviour
     public Pathfinding pathfinding;
     public Rail railMovement;
     private ChaseState state;
+    private float searchTimer;
+    private bool isSearching;
     
     private void Awake()
     {
@@ -30,7 +34,19 @@ public class EnemyMovementHandler : MonoBehaviour
     private void Update()
     {
         SetSpeeds();
-        
+        if (state == ChaseState.Chasing && aiLerp.reachedDestination)
+        {
+            if (aiDest.target.CompareTag("Player"))
+            {
+                Debug.Log("Player caught");
+            }
+            else
+            {
+                if (!isSearching)
+                    StartCoroutine(TurnToSearch());
+                isSearching = true;
+            }
+        }
     }
 
     private void FixedUpdate()
@@ -41,17 +57,7 @@ public class EnemyMovementHandler : MonoBehaviour
                 LostLineOfSight();
             }
 
-        if (state == ChaseState.Chasing && aiLerp.reachedDestination)
-        {
-            if (aiDest.target.CompareTag("Player"))
-            {
-                Debug.Log("Player caught");
-            }
-            else
-            {
-                TurnToSearch();
-            }
-        }
+        
         
     }
 //Start of chasing
@@ -92,15 +98,42 @@ public class EnemyMovementHandler : MonoBehaviour
 // End of chasing  
 
 // Start of searching
-    private void TurnToSearch()
+    IEnumerator TurnToSearch()
     {
-        Debug.Log("Searching...");
+        Debug.Log("Test");
+        float orgDir = cone.facingDirection;
+        float rightTurn = 90f;
+        float leftTurn = -180f;
+        for (searchTimer = 6f; searchTimer >= 0; searchTimer -= Time.deltaTime)
+        {
+            if (searchTimer >= 4f)
+            {
+                yield return null;
+            }
+            else if (searchTimer < 4f && searchTimer >= 2f)
+            {
+                if (cone.facingDirection != orgDir)
+                    yield return null;
+                cone.ChangeFacingDirection(rightTurn);
+                yield return null;
+            }
+            else
+            {
+                if (cone.facingDirection != orgDir)
+                    yield return null;
+                orgDir = cone.facingDirection;
+                cone.ChangeFacingDirection(leftTurn);
+                yield return null;
+            }
+            
+        }
     }
 
 // Start of returning    
     public void ReturnToPath()
     {
         aiDest.isReturning = true;
+        isSearching = false;
         SetTarget(aiDest.returnPoint.transform);
     }
 

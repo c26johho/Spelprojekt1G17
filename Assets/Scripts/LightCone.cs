@@ -24,7 +24,7 @@ public class LightCone : MonoBehaviour
     [Tooltip("Specify which layers should be able to be seen by the light cone. Multiple layers can be chosen")]
     [SerializeField] private LayerMask collisionMask;
 
-    private float facingDirection;
+    public float facingDirection { get; private set; }
     private bool canSeePlayer = false;
     private bool isChasing;
     public List<RaycastHit2D> seesPlayer { get; private set; }
@@ -124,5 +124,6 @@ public class LightCone : MonoBehaviour
     public void ChangeFacingDirection(float degree)
     {
         facingDirection += degree;
+        Debug.Log(facingDirection);
     }
 }
