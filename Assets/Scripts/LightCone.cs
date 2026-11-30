@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Pathfinding;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
@@ -22,27 +23,40 @@ public class LightCone : MonoBehaviour
     [Header("Layer Mask")]
     [Tooltip("Specify which layers should be able to be seen by the light cone. Multiple layers can be chosen")]
     [SerializeField] private LayerMask collisionMask;
-    
-    [Header("")]
 
     private float facingDirection;
     private bool canSeePlayer = false;
     private bool isChasing;
+    public List<RaycastHit2D> seesPlayer { get; private set; }
     public Vector3[] hits { get; private set; }
+
+    public void Awake()
+    {
+        seesPlayer = new List<RaycastHit2D>();
+    }
 
     void Update()
     {
         UpdateFacingDir();
-        lightSource.pointLightOuterAngle = angle;
-        lightSource.pointLightInnerAngle = angle / 3f;
-        isChasing = handler.aiDest.target != null; 
+        if (lightSource != null)
+        {
+            lightSource.pointLightOuterAngle = angle;
+            lightSource.pointLightInnerAngle = angle / 3f;
+        }
+        isChasing = handler.aiDest.target != null;
+        seesPlayer.Clear();
     }
     
     void FixedUpdate()
     {
+        RayCastDetection();
+    }
+
+    private void RayCastDetection()
+    {
         hits = new Vector3[numberOfRays + 1];
-        Vector3 origin = Vector3.zero;
-        hits[0] = origin;
+        hits[0] = Vector3.zero;
+        
         for (int i = 0; i < numberOfRays; i++)
         {
             float rad = (facingDirection + 90 - angle / 2f + angle / (numberOfRays - 1f) * i) * Mathf.Deg2Rad; // + 90 because rays point right by default
@@ -55,10 +69,10 @@ public class LightCone : MonoBehaviour
             if (ray.collider != null)
             {
                 canSeePlayer = ray.collider.CompareTag("Player");
-                
                 if (canSeePlayer)
                 {
-                    handler.SetTarget(ray.transform);
+                    seesPlayer.Add(ray);
+                    handler.SetTarget(ray.transform); //TODO: Ta bort och flytta till annat script
                     Debug.DrawRay(transform.position, ray.point - (Vector2)transform.position, Color.green);
                 }
                 else
@@ -105,5 +119,10 @@ public class LightCone : MonoBehaviour
         {
             lightSource.transform.rotation = Quaternion.Euler(0,0,facingDirection);
         }
+    }
+
+    public void ChangeFacingDirection(float degree)
+    {
+        facingDirection += degree;
     }
 }
