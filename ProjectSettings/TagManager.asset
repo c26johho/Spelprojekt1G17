@@ -13,12 +13,12 @@ TagManager:
   - UI
   - Ground
   - WalkInFront
-  - Collision
+  - CollisionHigh
   - Player
   - WalkBehind
   - Decor
   - Enemy
-  - 
+  - CollisionLow
   - 
   - 
   - 
@@ -50,7 +50,10 @@ TagManager:
   - name: Player
     uniqueID: 1496766901
     locked: 0
-  - name: Collision
+  - name: CollisionLow
+    uniqueID: 2888583463
+    locked: 0
+  - name: CollisionHigh
     uniqueID: 1436144137
     locked: 0
   - name: WalkBehind
