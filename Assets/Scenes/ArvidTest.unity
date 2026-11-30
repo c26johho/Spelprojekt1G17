@@ -629,16 +629,16 @@ MonoBehaviour:
   bounceLoss: 0.7
   hitRadius: 0.5
   averageThreshold: 0.95
-  bendLoss: 0.372
-  wallTransmission: 0.35
-  muffledCutoff: 900
-  cutoffPerExtraWall: 0.6
-  spreadNear: 29.7
-  spreadFar: 113.9
-  spreadFarDistance: 10
+  bendLoss: 0.67
+  wallTransmission: 0.303
+  muffledCutoff: 1000
+  cutoffPerExtraWall: 0.638
+  spreadNear: 10.5
+  spreadFar: 91
+  spreadFarDistance: 8
   useSpatializer: 0
   speakerRadius: 1.5
-  smoothing: 8
+  smoothing: 20
   drawGizmos: 1
   lineOfSight: 0
   stepsOnRoute: 0
@@ -835,7 +835,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: e7dd9ca16538d4e40acca439e8e45e17, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 0.165
+  m_Volume: 0.1
   m_Pitch: 1
   Loop: 1
   Mute: 0
