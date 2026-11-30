@@ -294,7 +294,7 @@ TilemapRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -340061283
-  m_SortingLayer: 5
+  m_SortingLayer: 6
   m_SortingOrder: 0
   m_MaskInteraction: 2
   m_ChunkSize: {x: 32, y: 32, z: 32}
@@ -797,7 +797,7 @@ TilemapRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 1436144137
-  m_SortingLayer: 4
+  m_SortingLayer: 5
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
@@ -877,9 +877,9 @@ Transform:
   m_Children:
   - {fileID: 1415437593579648087}
   - {fileID: 1851857586584622556}
+  - {fileID: 1148843023449207054}
   - {fileID: 5986190364183756765}
   - {fileID: 8241057084209788142}
-  - {fileID: 1148843023449207054}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!156049354 &93581512074235600
