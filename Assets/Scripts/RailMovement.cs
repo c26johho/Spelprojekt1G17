@@ -61,6 +61,11 @@ public class RailMovement : MonoBehaviour
     {
         if (movingForwards)
         {
+            if (path.loop)
+            {
+                LoopMovement();
+                return;
+            }
             MoveToNextVertex(index + 1);
             UpdateForwardsPatrol(distanceRemaining);
         }
@@ -71,15 +76,15 @@ public class RailMovement : MonoBehaviour
         }
     }
 
-    private void MoveToNextVertex(int idx)
+    private void MoveToNextVertex(int nextIdx)
     {
-        Vector3 velocity = GetDir() * speed;
+        Vector3 velocity = GetDir(index, nextIdx) * speed;
         GetFacingDirection(velocity);
         transform.position = Vector2.MoveTowards(
             transform.position,
-            GetVertex(idx),
+            GetVertex(nextIdx),
             (velocity * Time.deltaTime).magnitude);
-        distanceRemaining = (GetVertex(idx) - transform.position).magnitude;
+        distanceRemaining = (GetVertex(nextIdx) - transform.position).magnitude;
     }
 
     /// <summary>
@@ -99,6 +104,10 @@ public class RailMovement : MonoBehaviour
             InitiateWait(index);
             if (index + 1 >= path.positionCount)
             {
+                if (path.loop)
+                {
+                    
+                }
                 index = path.positionCount - 1;
                 movingForwards = false;
             }
@@ -156,27 +165,14 @@ public class RailMovement : MonoBehaviour
     /// the difference between the next vertex and the current/last visited. 
     /// </summary>
     /// <returns></returns>
-    private Vector3 GetDir()
+    private Vector3 GetDir(int currIdx, int nextIdx)
     {
-        Vector3 nextVertex;
-        Vector3 currentVertex;
-        if (movingForwards)
-        {
-            nextVertex = GetVertex(index + 1);
-            currentVertex = GetVertex(index);
-            nextVertex.z = 0;
-            currentVertex.z = 0;
-            return (nextVertex - currentVertex).normalized;
-        }
-
-        nextVertex = GetVertex(index - 1);
-        currentVertex = GetVertex(index);
+        Vector3 nextVertex = GetVertex(nextIdx);
+        Vector3 currentVertex = GetVertex(currIdx);
         nextVertex.z = 0;
         currentVertex.z = 0;
         return (nextVertex - currentVertex).normalized;
     }
-
-    
     /// <summary>
     /// Saves the direction the object is moving towards as a variable that can be used in other applications.
     /// </summary>
@@ -199,6 +195,17 @@ public class RailMovement : MonoBehaviour
         {
             faceDir = FacingDirection.Down;
         }
+    }
+
+    private void LoopMovement()
+    {
+        if (index + 1 >= path.positionCount)
+        {
+            
+        }
+        MoveToNextVertex(index + 1);
+        UpdateForwardsPatrol(distanceRemaining);
+
     }
 } 
 public enum FacingDirection
