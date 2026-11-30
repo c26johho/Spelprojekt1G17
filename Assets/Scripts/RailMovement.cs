@@ -12,7 +12,7 @@ public class RailMovement : MonoBehaviour
     public bool hasReturned { get; set; } = true;
     private int index;
     private Transform tf;
-    private float timer;
+    private float timer, distanceRemaining;
     private bool waiting, moving, movingForwards;
     private bool right, left, up, down;
     private Animator animator;
@@ -59,22 +59,29 @@ public class RailMovement : MonoBehaviour
     /// </summary>
     private void Move()
     {
-        Vector3 velocity = GetDir() * speed;
-        GetFacingDirection(velocity);
-        float movementThisFrame = (velocity * Time.deltaTime).magnitude;
         if (movingForwards)
         {
-            transform.position = Vector2.MoveTowards(transform.position, GetVertex(index + 1), movementThisFrame);
-            float distanceRemaining = (GetVertex(index + 1) - transform.position).magnitude;
+            MoveToNextVertex(index + 1);
             UpdateForwardsPatrol(distanceRemaining);
         }
         else
         {
-            transform.position = Vector2.MoveTowards(transform.position, GetVertex(index - 1), movementThisFrame);
-            float distanceRemaining = (GetVertex(index - 1) - transform.position).magnitude;
+            MoveToNextVertex(index - 1);
             UpdateBackwardsPatrol(distanceRemaining);
         }
     }
+
+    private void MoveToNextVertex(int idx)
+    {
+        Vector3 velocity = GetDir() * speed;
+        GetFacingDirection(velocity);
+        transform.position = Vector2.MoveTowards(
+            transform.position,
+            GetVertex(idx),
+            (velocity * Time.deltaTime).magnitude);
+        distanceRemaining = (GetVertex(idx) - transform.position).magnitude;
+    }
+
     /// <summary>
     /// This function gets called whenever the object is moving towards the end of the path.
     /// If the distance between the object and the target are less than 0.01, increase the index of the vertex so that
