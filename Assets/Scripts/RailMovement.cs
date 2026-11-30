@@ -100,14 +100,20 @@ public class RailMovement : MonoBehaviour
     {
         if (distRem < 0.01f)
         {
+            
             index++;
+            if (index >= path.positionCount)
+            {
+                index = 0;
+            }
             InitiateWait(index);
             if (index + 1 >= path.positionCount)
             {
                 if (path.loop)
                 {
-                    
+                    return;
                 }
+
                 index = path.positionCount - 1;
                 movingForwards = false;
             }
@@ -201,9 +207,11 @@ public class RailMovement : MonoBehaviour
     {
         if (index + 1 >= path.positionCount)
         {
-            
+            MoveToNextVertex(0);
         }
-        MoveToNextVertex(index + 1);
+        else
+            MoveToNextVertex(index + 1);
+        
         UpdateForwardsPatrol(distanceRemaining);
 
     }

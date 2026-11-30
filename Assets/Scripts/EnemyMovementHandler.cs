@@ -88,7 +88,8 @@ public class EnemyMovementHandler : MonoBehaviour
     {
         [Tooltip("The speed which the object moves along the path. Speed recommendations 0-15")]
         [SerializeField, Min(0)] public float speed;
-        [Tooltip("The path that the object moves along. Has to be an object with the LineRenderer component")]
+        [Tooltip("The path that the object moves along. Has to be an object with the LineRenderer component.\n" +
+                 "Set 'Loop' in the LineRenderer component to make the object move in a closed loop.")]
         [SerializeField] public LineRenderer path;
     }
     
