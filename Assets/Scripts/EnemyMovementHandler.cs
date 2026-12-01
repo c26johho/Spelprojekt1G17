@@ -49,7 +49,7 @@ public class EnemyMovementHandler : MonoBehaviour
     private void FixedUpdate()
     {
         if (aiLerp.enabled)
-            if (aiDest.target.CompareTag("Player") && cone.seesPlayer.Count == 0)
+            if (aiDest.target.CompareTag("Player") && cone.GetSeesPlayerAmount == 0)
             {
                 LostLineOfSight();
             }

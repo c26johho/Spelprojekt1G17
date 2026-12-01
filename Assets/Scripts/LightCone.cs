@@ -28,6 +28,7 @@ public class LightCone : MonoBehaviour
     private bool canSeePlayer = false;
     private bool isChasing;
     public List<RaycastHit2D> seesPlayer { get; private set; }
+    private int seesPlayerAmount;
     public Vector3[] hits { get; private set; }
 
     public void Awake()
@@ -88,6 +89,8 @@ public class LightCone : MonoBehaviour
                 hits[i + 1] = direction * rayDistance;
             }
         }
+
+        seesPlayerAmount = seesPlayer.Count;
     }
 
     private void UpdateFacingDir()
@@ -135,4 +138,6 @@ public class LightCone : MonoBehaviour
         facingDirection += degree;
         UpdateLightDirection(facingDirection);
     }
+
+    public int GetSeesPlayerAmount => seesPlayerAmount;
 }
