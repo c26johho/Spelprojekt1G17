@@ -85,7 +85,7 @@
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "Press",
-                    "initialStateCheck": true
+                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -444,7 +444,7 @@
                 {
                     "name": "",
                     "id": "4d7ac416-ce5e-4da0-9c03-cd1a2a3201ea",
-                    "path": "<Keyboard>/space",
+                    "path": "<Keyboard>/y",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Keyboard&Mouse",
