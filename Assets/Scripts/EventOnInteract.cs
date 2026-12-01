@@ -1,17 +1,22 @@
 using System;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.InputSystem;
 
 public class EventOnInteract : MonoBehaviour
 {
     private PlayerInteract pI;
+    private Input input;
+    public UnityEvent onInteract;
 
-    void Awake()
+    private void Awake()
     {
-        Input.GetKeyDown("Interact");
+        onInteract.AddListener(OnInteract);
     }
 
     void OnInteract()
     {
+        Debug.Log("Test");
     }
-}
+    
+}   
