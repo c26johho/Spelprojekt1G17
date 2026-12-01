@@ -29,7 +29,14 @@ public class InstantiateOnEvent : MonoBehaviour
     //Instantiate the prefab on the given position and rotation when this method is called from a UnityEvent
     public void InstantiatePrefab()
     {
-        instance = Instantiate(objectToInstantiate, instantiationTransform.position, instantiationTransform.rotation);
+        GameObject folder = GameObject.Find("---Distractions---");
+        instance = Instantiate(
+            objectToInstantiate,  
+            new Vector3(
+                Mathf.Floor(instantiationTransform.position.x) + 0.5f,
+                Mathf.Floor(instantiationTransform.position.y) + 0.5f), 
+            instantiationTransform.rotation);
+        instance.transform.SetParent(folder.transform);
         SetInstanceStats();
         // if instanceLifeTime is more than zero, destroy the instance after that much time
         if (instanceLifeTime > 0)
@@ -47,13 +54,12 @@ public class InstantiateOnEvent : MonoBehaviour
     private void SetInstanceStats()
     {
         instance.name = "Distraction_" + Time.time;
+        instance.tag = "Distraction";
         instance.AddComponent<CircleCollider2D>();
         CircleCollider2D coll = instance.GetComponent<CircleCollider2D>();
         coll.radius = radius;
         coll.isTrigger = true;
 
-        instance.AddComponent<UnityEventOnTrigger>();
-        UnityEventOnTrigger trigger = instance.GetComponent<UnityEventOnTrigger>();
-        trigger.onTriggerEnter.Invoke();
+        instance.AddComponent<AnyEnemyInRange>();
     }
 }

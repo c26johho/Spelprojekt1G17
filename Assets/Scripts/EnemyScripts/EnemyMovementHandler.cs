@@ -19,7 +19,6 @@ public class EnemyMovementHandler : MonoBehaviour
     public Rail railMovement;
     public ChaseState state { get; private set; }
     private float searchTimer;
-    
     private void Awake()
     {
         railM = GetComponent<RailMovement>();
@@ -44,6 +43,11 @@ public class EnemyMovementHandler : MonoBehaviour
                 StartCoroutine(TurnToSearch());
             }
         }
+        else if (state == ChaseState.Distracted && aiLerp.reachedDestination)
+        {
+            StartCoroutine(TurnToSearch());
+        }
+        
     }
 
     private void FixedUpdate()
@@ -62,6 +66,11 @@ public class EnemyMovementHandler : MonoBehaviour
         aiDest.target = newTarget;
         if (newTarget.gameObject.CompareTag("Player"))
             state = ChaseState.Chasing;
+        if (newTarget.gameObject.CompareTag("Distraction"))
+        {
+            state = ChaseState.Distracted;
+            Debug.Log("Distracted");
+        }
     }
     private void CreateReturnPoint()
     {
@@ -96,7 +105,6 @@ public class EnemyMovementHandler : MonoBehaviour
     IEnumerator TurnToSearch()
     {
         state = ChaseState.Searching;
-        Debug.Log(cone.facingDirection);
         float orgDir = cone.facingDirection;
         float leftTurn = 90f;
         float rightTurn = -180f;
@@ -132,19 +140,21 @@ public class EnemyMovementHandler : MonoBehaviour
         if (searchTimer <= 0)
         {
             StopAllCoroutines();
+            if (aiDest.target.tag == "Distraction")
+                Destroy(aiDest.target.gameObject);
             ReturnToPath();
         }
     }
 
 // Start of returning    
-    public void ReturnToPath()
+    private void ReturnToPath()
     {
         state = ChaseState.Returning;
         aiDest.isReturning = true;
         SetTarget(aiDest.returnPoint.transform);
     }
 
-    public void Returned()
+    private void Returned()
     {
         aiDest.isReturning = false;
         ActivateRailMovement();
@@ -152,6 +162,12 @@ public class EnemyMovementHandler : MonoBehaviour
         state = ChaseState.Patrolling;
     }
 // End of returning
+// Start of distracted
+    private void ReachedDistraction(Transform distTransform)
+    {
+        Destroy(distTransform.gameObject);
+        ReturnToPath();
+    }
 // Activations    
     private void ActivatePathfinding()
     {
@@ -204,4 +220,5 @@ public enum ChaseState
     Chasing,
     Searching,
     Returning,
+    Distracted,
 }
