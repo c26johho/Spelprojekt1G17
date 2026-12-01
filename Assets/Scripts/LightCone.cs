@@ -92,7 +92,7 @@ public class LightCone : MonoBehaviour
 
     private void UpdateFacingDir()
     {
-        if (isChasing)
+        if (isChasing && handler.aiDest.target != null)
         {
             facingDirection = handler.aiDest.dirToDeg;
         }
@@ -115,15 +115,19 @@ public class LightCone : MonoBehaviour
             }
         }
 
-        if (!Mathf.Approximately(lightSource.transform.rotation.z, facingDirection))
-        {
-            lightSource.transform.rotation = Quaternion.Euler(0,0,facingDirection);
-        }
+        UpdateLightDirection(facingDirection);
     }
 
+    private void UpdateLightDirection(float dir)
+    {
+        if (!Mathf.Approximately(lightSource.transform.rotation.z, dir))
+        {
+            lightSource.transform.rotation = Quaternion.Euler(0,0,dir);
+        }
+    }
     public void ChangeFacingDirection(float degree)
     {
         facingDirection += degree;
-        Debug.Log(facingDirection);
+        UpdateLightDirection(facingDirection);
     }
 }
