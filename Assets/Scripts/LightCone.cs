@@ -24,10 +24,11 @@ public class LightCone : MonoBehaviour
     [Tooltip("Specify which layers should be able to be seen by the light cone. Multiple layers can be chosen")]
     [SerializeField] private LayerMask collisionMask;
 
-    private float facingDirection;
+    public float facingDirection { get; private set; }
     private bool canSeePlayer = false;
     private bool isChasing;
     public List<RaycastHit2D> seesPlayer { get; private set; }
+    private int seesPlayerAmount;
     public Vector3[] hits { get; private set; }
 
     public void Awake()
@@ -88,10 +89,17 @@ public class LightCone : MonoBehaviour
                 hits[i + 1] = direction * rayDistance;
             }
         }
+
+        seesPlayerAmount = seesPlayer.Count;
     }
 
     private void UpdateFacingDir()
     {
+        if (handler.state == ChaseState.Searching)
+        {
+            UpdateLightDirection(facingDirection);
+            return;
+        }
         if (isChasing)
         {
             facingDirection = handler.aiDest.dirToDeg;
@@ -115,14 +123,21 @@ public class LightCone : MonoBehaviour
             }
         }
 
-        if (!Mathf.Approximately(lightSource.transform.rotation.z, facingDirection))
-        {
-            lightSource.transform.rotation = Quaternion.Euler(0,0,facingDirection);
-        }
+        UpdateLightDirection(facingDirection);
     }
 
+    private void UpdateLightDirection(float dir)
+    {
+        if (!Mathf.Approximately(lightSource.transform.rotation.z, dir))
+        {
+            lightSource.transform.rotation = Quaternion.Euler(0,0,dir);
+        }
+    }
     public void ChangeFacingDirection(float degree)
     {
         facingDirection += degree;
+        UpdateLightDirection(facingDirection);
     }
+
+    public int GetSeesPlayerAmount => seesPlayerAmount;
 }

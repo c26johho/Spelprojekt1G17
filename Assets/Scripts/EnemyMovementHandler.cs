@@ -1,7 +1,9 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using Pathfinding;
 using Unity.VisualScripting.Antlr3.Runtime;
+using UnityEditor.Search;
 using UnityEditor.VersionControl;
 using UnityEngine;
 
@@ -15,7 +17,8 @@ public class EnemyMovementHandler : MonoBehaviour
 
     public Pathfinding pathfinding;
     public Rail railMovement;
-    private ChaseState state;
+    public ChaseState state { get; private set; }
+    private float searchTimer;
     
     private void Awake()
     {
@@ -30,17 +33,6 @@ public class EnemyMovementHandler : MonoBehaviour
     private void Update()
     {
         SetSpeeds();
-        
-    }
-
-    private void FixedUpdate()
-    {
-        if (aiLerp.enabled)
-            if (aiDest.target.CompareTag("Player") && cone.seesPlayer.Count == 0)
-            {
-                LostLineOfSight();
-            }
-
         if (state == ChaseState.Chasing && aiLerp.reachedDestination)
         {
             if (aiDest.target.CompareTag("Player"))
@@ -49,10 +41,18 @@ public class EnemyMovementHandler : MonoBehaviour
             }
             else
             {
-                TurnToSearch();
+                StartCoroutine(TurnToSearch());
             }
         }
-        
+    }
+
+    private void FixedUpdate()
+    {
+        if (aiLerp.enabled)
+            if (aiDest.target.CompareTag("Player") && cone.GetSeesPlayerAmount == 0)
+            {
+                LostLineOfSight();
+            }
     }
 //Start of chasing
     public void SetTarget(Transform newTarget)
@@ -60,7 +60,8 @@ public class EnemyMovementHandler : MonoBehaviour
         ActivatePathfinding();
         CreateReturnPoint();
         aiDest.target = newTarget;
-        state = ChaseState.Chasing;
+        if (newTarget.gameObject.CompareTag("Player"))
+            state = ChaseState.Chasing;
     }
     private void CreateReturnPoint()
     {
@@ -92,14 +93,53 @@ public class EnemyMovementHandler : MonoBehaviour
 // End of chasing  
 
 // Start of searching
-    private void TurnToSearch()
+    IEnumerator TurnToSearch()
     {
-        Debug.Log("Searching...");
+        state = ChaseState.Searching;
+        Debug.Log(cone.facingDirection);
+        float orgDir = cone.facingDirection;
+        float leftTurn = 90f;
+        float rightTurn = -180f;
+        for (searchTimer = 6f; searchTimer >= 0; searchTimer -= Time.deltaTime)
+        {
+            if (searchTimer >= 4f)
+            {
+                yield return null;
+            }
+            else if (searchTimer < 4f && searchTimer >= 2f)
+            {
+                if (cone.facingDirection == orgDir)
+                {
+                    cone.ChangeFacingDirection(leftTurn);
+                    Debug.Log(cone.facingDirection);
+                }
+
+                yield return null;
+            }
+            else
+            {
+                if (cone.facingDirection == orgDir + leftTurn)
+                {
+                    orgDir = cone.facingDirection;
+                    cone.ChangeFacingDirection(rightTurn);
+                    Debug.Log(cone.facingDirection);
+                }
+                yield return null;
+
+            }
+        }
+
+        if (searchTimer <= 0)
+        {
+            StopAllCoroutines();
+            ReturnToPath();
+        }
     }
 
 // Start of returning    
     public void ReturnToPath()
     {
+        state = ChaseState.Returning;
         aiDest.isReturning = true;
         SetTarget(aiDest.returnPoint.transform);
     }
@@ -109,6 +149,7 @@ public class EnemyMovementHandler : MonoBehaviour
         aiDest.isReturning = false;
         ActivateRailMovement();
         Destroy(aiDest.returnPoint);
+        state = ChaseState.Patrolling;
     }
 // End of returning
 // Activations    
