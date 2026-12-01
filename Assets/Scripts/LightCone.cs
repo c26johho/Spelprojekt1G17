@@ -92,7 +92,12 @@ public class LightCone : MonoBehaviour
 
     private void UpdateFacingDir()
     {
-        if (isChasing && handler.aiDest.target != null)
+        if (handler.state == ChaseState.Searching)
+        {
+            UpdateLightDirection(facingDirection);
+            return;
+        }
+        if (isChasing)
         {
             facingDirection = handler.aiDest.dirToDeg;
         }

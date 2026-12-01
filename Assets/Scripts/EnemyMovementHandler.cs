@@ -17,9 +17,8 @@ public class EnemyMovementHandler : MonoBehaviour
 
     public Pathfinding pathfinding;
     public Rail railMovement;
-    private ChaseState state;
+    public ChaseState state { get; private set; }
     private float searchTimer;
-    private bool isSearching;
     
     private void Awake()
     {
@@ -42,9 +41,7 @@ public class EnemyMovementHandler : MonoBehaviour
             }
             else
             {
-                if (!isSearching)
-                    StartCoroutine(TurnToSearch());
-                isSearching = true;
+                StartCoroutine(TurnToSearch());
             }
         }
     }
@@ -56,9 +53,6 @@ public class EnemyMovementHandler : MonoBehaviour
             {
                 LostLineOfSight();
             }
-
-        
-        
     }
 //Start of chasing
     public void SetTarget(Transform newTarget)
@@ -66,7 +60,8 @@ public class EnemyMovementHandler : MonoBehaviour
         ActivatePathfinding();
         CreateReturnPoint();
         aiDest.target = newTarget;
-        state = ChaseState.Chasing;
+        if (newTarget.gameObject.CompareTag("Player"))
+            state = ChaseState.Chasing;
     }
     private void CreateReturnPoint()
     {
@@ -100,10 +95,11 @@ public class EnemyMovementHandler : MonoBehaviour
 // Start of searching
     IEnumerator TurnToSearch()
     {
-        Debug.Log("Test");
+        state = ChaseState.Searching;
+        Debug.Log(cone.facingDirection);
         float orgDir = cone.facingDirection;
-        float rightTurn = 90f;
-        float leftTurn = -180f;
+        float leftTurn = 90f;
+        float rightTurn = -180f;
         for (searchTimer = 6f; searchTimer >= 0; searchTimer -= Time.deltaTime)
         {
             if (searchTimer >= 4f)
@@ -112,28 +108,39 @@ public class EnemyMovementHandler : MonoBehaviour
             }
             else if (searchTimer < 4f && searchTimer >= 2f)
             {
-                if (cone.facingDirection != orgDir)
-                    yield return null;
-                cone.ChangeFacingDirection(rightTurn);
+                if (cone.facingDirection == orgDir)
+                {
+                    cone.ChangeFacingDirection(leftTurn);
+                    Debug.Log(cone.facingDirection);
+                }
+
                 yield return null;
             }
             else
             {
-                if (cone.facingDirection != orgDir)
-                    yield return null;
-                orgDir = cone.facingDirection;
-                cone.ChangeFacingDirection(leftTurn);
+                if (cone.facingDirection == orgDir + leftTurn)
+                {
+                    orgDir = cone.facingDirection;
+                    cone.ChangeFacingDirection(rightTurn);
+                    Debug.Log(cone.facingDirection);
+                }
                 yield return null;
+
             }
-            
+        }
+
+        if (searchTimer <= 0)
+        {
+            StopAllCoroutines();
+            ReturnToPath();
         }
     }
 
 // Start of returning    
     public void ReturnToPath()
     {
+        state = ChaseState.Returning;
         aiDest.isReturning = true;
-        isSearching = false;
         SetTarget(aiDest.returnPoint.transform);
     }
 
@@ -142,6 +149,7 @@ public class EnemyMovementHandler : MonoBehaviour
         aiDest.isReturning = false;
         ActivateRailMovement();
         Destroy(aiDest.returnPoint);
+        state = ChaseState.Patrolling;
     }
 // End of returning
 // Activations    
