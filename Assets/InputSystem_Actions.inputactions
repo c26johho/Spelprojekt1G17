@@ -28,7 +28,7 @@
                     "name": "Attack",
                     "type": "Button",
                     "id": "6c2ab1b8-8984-453a-af3d-a3c78ae1679a",
-                    "expectedControlType": "Button",
+                    "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
@@ -84,7 +84,7 @@
                     "id": "39a0aa76-1ac5-4ee4-a233-b33151e15a19",
                     "expectedControlType": "",
                     "processors": "",
-                    "interactions": "Press",
+                    "interactions": "",
                     "initialStateCheck": false
                 }
             ],
@@ -444,8 +444,8 @@
                 {
                     "name": "",
                     "id": "4d7ac416-ce5e-4da0-9c03-cd1a2a3201ea",
-                    "path": "<Keyboard>/y",
-                    "interactions": "",
+                    "path": "<Keyboard>/space",
+                    "interactions": "Press",
                     "processors": "",
                     "groups": ";Keyboard&Mouse",
                     "action": "SpawnBomb",
