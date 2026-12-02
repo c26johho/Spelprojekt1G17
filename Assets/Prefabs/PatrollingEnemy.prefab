@@ -388,7 +388,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 121b04473bf2c1b46bf7b12b2695f1a9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  cone: {fileID: 0}
+  cone: {fileID: 7977520726862415574}
   pathfinding:
     chaseSpeed: 1.26
     returnSpeed: 1.11
