@@ -18,7 +18,7 @@ public class CreateDistraction : MonoBehaviour
 
     private GameObject instance;
     private float timer;
-
+    private GameObject folder;
     private void Start()
     {
         if (instantiationTransform == null)
@@ -27,7 +27,11 @@ public class CreateDistraction : MonoBehaviour
 
     private void InstantiateDistractionPrefab()
     {
-        GameObject folder = GameObject.Find("---Distractions---");
+        if (!GameObject.Find("---Distractions---"))
+        {
+            folder = new GameObject("---Distractions---");
+        }
+        folder = GameObject.Find("---Distractions---");
         instance = Instantiate(
             prefabToInstantiate,  
             new Vector3(

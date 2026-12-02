@@ -35,6 +35,8 @@ public class AnyEnemyInRange : MonoBehaviour
                 Collider2D[] enemies = Physics2D.OverlapCircleAll(
                     transform.position,
                     coll.radius);
+                SpriteRenderer sRender = GetComponent<SpriteRenderer>();
+                sRender.enabled = false;
 
                 foreach (Collider2D enemy in enemies)
                 {
