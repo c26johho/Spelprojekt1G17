@@ -140,8 +140,6 @@ public class EnemyMovementHandler : MonoBehaviour
         if (searchTimer <= 0)
         {
             StopAllCoroutines();
-            if (aiDest.target.tag == "Distraction")
-                Destroy(aiDest.target.gameObject);
             ReturnToPath();
         }
     }
@@ -163,9 +161,8 @@ public class EnemyMovementHandler : MonoBehaviour
     }
 // End of returning
 // Start of distracted
-    private void ReachedDistraction(Transform distTransform)
+    private void ReachedDistraction()
     {
-        Destroy(distTransform.gameObject);
         ReturnToPath();
     }
 // Activations    

@@ -1,5 +1,4 @@
-using System;
-using System.Collections.Generic;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -8,6 +7,7 @@ public class AnyEnemyInRange : MonoBehaviour
     private string tagToActivate => "Enemy";
     [SerializeField] private float timer;
     private CircleCollider2D coll;
+    private bool isTriggered;
     private void Start()
     {
         coll = GetComponent<CircleCollider2D>();
@@ -18,23 +18,42 @@ public class AnyEnemyInRange : MonoBehaviour
     {
         timer -= Time.deltaTime;
         if(!coll.enabled)
-            if (timer <= 0)
+            if (timer <= 0 && !isTriggered)
             {
-                EnableCollider();
+                isTriggered = true;
+                StartCoroutine(EnableCollider());
             }
     }
 
-    private void EnableCollider()
+    IEnumerator EnableCollider()
     {
-        coll.enabled = true;
-        Collider2D[] enemies = Physics2D.OverlapCircleAll(
-            transform.position,
-            coll.radius);
-        
-        foreach (Collider2D enemy in enemies)
+        for (int i = 0; i <= 5; i++)
         {
-            DistractEnemy(enemy);
+            if (i == 0)
+            {
+                coll.enabled = true;
+                Collider2D[] enemies = Physics2D.OverlapCircleAll(
+                    transform.position,
+                    coll.radius);
+
+                foreach (Collider2D enemy in enemies)
+                {
+                    DistractEnemy(enemy);
+                }
+
+                yield return null;
+            }
+            else if (i > 0 && i < 5)
+            {
+                yield return null;
+            }
+            else
+            {
+                coll.enabled = false;
+                yield return null;
+            }
         }
+        
     }
     private void OnTriggerEnter2D(Collider2D other)
     {
