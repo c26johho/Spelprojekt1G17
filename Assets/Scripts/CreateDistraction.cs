@@ -1,4 +1,5 @@
 using System;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
@@ -16,9 +17,11 @@ public class CreateDistraction : MonoBehaviour
     [Tooltip("The detection radius for enemies")]
     [SerializeField] private float radius;
 
+    public UnityEvent onDistractionUse;
     private GameObject instance;
     private float timer;
     private GameObject folder;
+    private bool outOfDistraction;
     private void Start()
     {
         if (instantiationTransform == null)
@@ -27,6 +30,7 @@ public class CreateDistraction : MonoBehaviour
 
     private void InstantiateDistractionPrefab()
     {
+        onDistractionUse.Invoke();
         if (!GameObject.Find("---Distractions---"))
         {
             folder = new GameObject("---Distractions---");
@@ -48,7 +52,7 @@ public class CreateDistraction : MonoBehaviour
     }
     public void OnClick(InputAction.CallbackContext context)
     {
-        if (!context.performed) return;
+        if (!context.performed || outOfDistraction) return;
         InstantiateDistractionPrefab();
     }
     private void SetInstanceStats()
@@ -57,5 +61,10 @@ public class CreateDistraction : MonoBehaviour
         instance.tag = "Distraction";
         CircleCollider2D coll = instance.GetComponent<CircleCollider2D>();
         coll.radius = radius;
+    }
+
+    public void DisableDistraction()
+    {
+        outOfDistraction = true;
     }
 }

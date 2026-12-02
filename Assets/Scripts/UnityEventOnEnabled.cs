@@ -15,7 +15,7 @@ public class UnityEventOnEnabled : MonoBehaviour
         if (toggle)
             customEvent.Invoke();
         
-        Debug.Log("Unity Event invoked in " + gameObject.name);
+        //Debug.Log("Unity Event invoked in " + gameObject.name);
         toggle = false;
     }
 
