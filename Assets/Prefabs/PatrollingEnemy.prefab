@@ -79,7 +79,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 1496766901
   m_SortingLayer: 3
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: 6940457417680337584, guid: 91e8cfe258b120849aaae354647d178c, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -261,7 +261,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LightCone
   rayDistance: 7.25
   angle: 90
-  numberOfRays: 90
+  numberOfRays: 30
   handler: {fileID: 7224366922844286338}
   lightSource: {fileID: 8282880320061529267}
   collisionMask:
