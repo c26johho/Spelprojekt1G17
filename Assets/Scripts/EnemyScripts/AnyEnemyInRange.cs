@@ -6,7 +6,6 @@ using UnityEngine.Events;
 public class AnyEnemyInRange : MonoBehaviour
 {
     private string tagToActivate => "Enemy";
-    public UnityEvent e;
 
     private void Start()
     {
