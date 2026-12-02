@@ -141,6 +141,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1eb0db047afe1034d978ef4a2d19ac4b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AnyEnemyInRange
-  e:
-    m_PersistentCalls:
-      m_Calls: []
+  timer: 3

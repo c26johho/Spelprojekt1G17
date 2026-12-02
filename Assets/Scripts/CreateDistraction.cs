@@ -1,14 +1,19 @@
 using System;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.InputSystem;
 using UnityEngine.Serialization;
 
 public class CreateDistraction : MonoBehaviour
 {
+    [Tooltip("The prefab the instance is instantiated from.")]
     [SerializeField] private GameObject prefabToInstantiate;
+    [Tooltip("The transform the instance should be created at. Default the transform of the object creating the instance.")]
     [SerializeField] private Transform instantiationTransform;
     [Tooltip("If set to 0 it will 'live' indefinitely until another script destroys it")] 
+    [Header("Values")]
     [SerializeField] private float distractionLifeTime = 0;
+    [Tooltip("The detection radius for enemies")]
     [SerializeField] private float radius;
 
     private GameObject instance;
@@ -20,7 +25,7 @@ public class CreateDistraction : MonoBehaviour
             instantiationTransform = transform;
     }
 
-    public void InstantiateDistractionPrefab()
+    private void InstantiateDistractionPrefab()
     {
         GameObject folder = GameObject.Find("---Distractions---");
         instance = Instantiate(
@@ -37,7 +42,11 @@ public class CreateDistraction : MonoBehaviour
             Destroy(instance, distractionLifeTime);
         }
     }
-
+    public void OnClick(InputAction.CallbackContext context)
+    {
+        if (!context.performed) return;
+        InstantiateDistractionPrefab();
+    }
     private void SetInstanceStats()
     {
         instance.name = "Distraction_" + Time.time;

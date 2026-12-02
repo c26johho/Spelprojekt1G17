@@ -258,7 +258,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CreateDistraction
   prefabToInstantiate: {fileID: 2478916582142831649, guid: 25411ddecf112b74cb1bdc0a874af6f3, type: 3}
   instantiationTransform: {fileID: 0}
-  distractionLifeTime: 10
+  distractionLifeTime: 30
   radius: 7
 --- !u!1 &6474804683246199017
 GameObject:

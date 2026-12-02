@@ -6,10 +6,27 @@ using UnityEngine.Events;
 public class AnyEnemyInRange : MonoBehaviour
 {
     private string tagToActivate => "Enemy";
-
+    [SerializeField] private float timer;
+    private CircleCollider2D coll;
     private void Start()
     {
-        CircleCollider2D coll = GetComponent<CircleCollider2D>();
+        coll = GetComponent<CircleCollider2D>();
+        coll.enabled = false;
+    }
+
+    private void Update()
+    {
+        timer -= Time.deltaTime;
+        if(!coll.enabled)
+            if (timer <= 0)
+            {
+                EnableCollider();
+            }
+    }
+
+    private void EnableCollider()
+    {
+        coll.enabled = true;
         Collider2D[] enemies = Physics2D.OverlapCircleAll(
             transform.position,
             coll.radius);
@@ -19,7 +36,6 @@ public class AnyEnemyInRange : MonoBehaviour
             DistractEnemy(enemy);
         }
     }
-
     private void OnTriggerEnter2D(Collider2D other)
     {
         DistractEnemy(other);
