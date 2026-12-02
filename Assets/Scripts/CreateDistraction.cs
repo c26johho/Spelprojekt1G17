@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.InputSystem;
 using UnityEngine.Serialization;
 
 public class CreateDistraction : MonoBehaviour
@@ -20,7 +21,7 @@ public class CreateDistraction : MonoBehaviour
             instantiationTransform = transform;
     }
 
-    public void InstantiateDistractionPrefab()
+    private void InstantiateDistractionPrefab()
     {
         GameObject folder = GameObject.Find("---Distractions---");
         instance = Instantiate(
@@ -38,6 +39,11 @@ public class CreateDistraction : MonoBehaviour
         }
     }
 
+    public void OnClick(InputAction.CallbackContext context)
+    {
+        if (!context.performed) return;
+        InstantiateDistractionPrefab();
+    }
     private void SetInstanceStats()
     {
         instance.name = "Distraction_" + Time.time;
