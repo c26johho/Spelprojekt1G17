@@ -78,8 +78,9 @@ public class RailMovement : MonoBehaviour
 
     private void MoveToNextVertex(int nextIdx)
     {
-        Vector3 velocity = GetDir(index, nextIdx) * speed;
-        GetFacingDirection(velocity);
+        Vector3 direction = GetDir(index, nextIdx);
+        Vector3 velocity = direction * speed;
+        GetFacingDirection(direction);
         transform.position = Vector2.MoveTowards(
             transform.position,
             GetVertex(nextIdx),
@@ -185,6 +186,7 @@ public class RailMovement : MonoBehaviour
     /// <param name="dir"></param>
     private void GetFacingDirection(Vector3 dir)
     {
+        
         if (dir.x > 0)
         {
             faceDir = FacingDirection.Right;
