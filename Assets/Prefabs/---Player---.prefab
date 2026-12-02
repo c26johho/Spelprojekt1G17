@@ -12,10 +12,10 @@ GameObject:
   - component: {fileID: 7505944446498975484}
   - component: {fileID: 8275180659136015001}
   - component: {fileID: 912008654844121261}
-  - component: {fileID: 7550325149031363546}
   - component: {fileID: 6613728876548497098}
+  - component: {fileID: 6137561861610451498}
   m_Layer: 9
-  m_Name: Triangle
+  m_Name: Body
   m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -208,8 +208,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FourDirTopDown
   speed: 5
---- !u!58 &7550325149031363546
-CircleCollider2D:
+--- !u!114 &6613728876548497098
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5342329436159921938}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c7981a7355ab774d9d68745cc8b050f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CreateDistraction
+  prefabToInstantiate: {fileID: 2478916582142831649, guid: 25411ddecf112b74cb1bdc0a874af6f3, type: 3}
+  instantiationTransform: {fileID: 0}
+  distractionLifeTime: 30
+  radius: 7
+--- !u!70 &6137561861610451498
+CapsuleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -243,23 +259,8 @@ CircleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Radius: 0.5
---- !u!114 &6613728876548497098
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5342329436159921938}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0c7981a7355ab774d9d68745cc8b050f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CreateDistraction
-  prefabToInstantiate: {fileID: 2478916582142831649, guid: 25411ddecf112b74cb1bdc0a874af6f3, type: 3}
-  instantiationTransform: {fileID: 0}
-  distractionLifeTime: 30
-  radius: 7
+  m_Size: {x: 0.5, y: 1}
+  m_Direction: 0
 --- !u!1 &6474804683246199017
 GameObject:
   m_ObjectHideFlags: 0
