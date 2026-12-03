@@ -8,15 +8,15 @@ using UnityEngine.Serialization;
 public class FourDirTopDown : MonoBehaviour
 {
     [Header("Movement")]
-    [Tooltip("The players movement speed")]
-    [SerializeField] private float speed;
-
+    [Tooltip("The players default movement speed")]
+    [SerializeField] private float sneakSpeed;
+    [SerializeField] private float sprintSpeed;
     public bool controlEnabled { get; set; } = true;
 
     private Vector2 moveInput;
     private Vector2 inputDirection;
     private string animationDirection;
-    
+    public bool isSprinting;
     private Rigidbody2D rb;
     
     private void Awake()
@@ -26,18 +26,15 @@ public class FourDirTopDown : MonoBehaviour
         rb.freezeRotation = true;
     }
 
-    // Update handles the animation logic.
-    void Update()
-    {
-        
-    }
-
     // Fixed update handles movement of the Rigidbody2D
     private void FixedUpdate()
     {
         if (controlEnabled)
         {
-            rb.linearVelocity = inputDirection * speed;
+            if (!isSprinting)
+                rb.linearVelocity = inputDirection * sneakSpeed;
+            else
+                rb.linearVelocity = inputDirection * sprintSpeed;
         }
     }
 
@@ -76,5 +73,13 @@ public class FourDirTopDown : MonoBehaviour
         }
 
         return moveDirection;
+    }
+
+    public void Sprint(InputAction.CallbackContext context)
+    {
+        isSprinting = true;
+        if (context.canceled)
+            isSprinting = false;
+
     }
 }

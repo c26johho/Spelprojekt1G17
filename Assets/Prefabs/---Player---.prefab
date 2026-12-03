@@ -219,7 +219,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1e56e5eb6d1d8e6478b12d501eb00360, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FourDirTopDown
-  speed: 5
+  sneakSpeed: 3
+  sprintSpeed: 4
 --- !u!114 &6613728876548497098
 MonoBehaviour:
   m_ObjectHideFlags: 0
