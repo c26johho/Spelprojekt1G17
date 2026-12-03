@@ -193,7 +193,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8930670323775524897, guid: a7774ca9ccc86a04ca61d00827e9c3fa, type: 3}
       propertyPath: m_Name
-      value: TeleportLeft
+      value: TeleportUp
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
