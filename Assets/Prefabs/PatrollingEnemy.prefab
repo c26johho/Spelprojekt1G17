@@ -91,6 +91,89 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!1 &2337527761529256026
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6139333085066834010}
+  - component: {fileID: 5248232185698581319}
+  m_Layer: 12
+  m_Name: AudioPlayer
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6139333085066834010
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2337527761529256026}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7772204874785400344}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5248232185698581319
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2337527761529256026}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89fb1a59731811a4f8cadc3e1de61702, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SoundPropagation
+  sounds:
+  - name: Footsteps
+    clips:
+    - {fileID: 8300000, guid: 67248963261d56740b009733d410e2b9, type: 3}
+    - {fileID: 8300000, guid: a8c55dff913dc894bbabb94214fbe08e, type: 3}
+    volumeMin: 0.8
+    volumeMax: 1
+    pitchMin: 0.879
+    pitchMax: 1.077
+    avoidRepeat: 1
+  output: {fileID: -6902243249777458362, guid: 196cff2ae92a114448f7cbf7e3f7d13b, type: 2}
+  volume: 1
+  autoFootsteps: 1
+  footstepSound: Footsteps
+  stepDistance: 0.6
+  listener: {fileID: 0}
+  graph: {fileID: 0}
+  mode: 1
+  hearingRange: 15
+  rayCount: 360
+  maxBounces: 3
+  bounceLoss: 0.7
+  hitRadius: 0.5
+  averageThreshold: 0.95
+  bendLoss: 0.67
+  wallTransmission: 0.303
+  muffledCutoff: 1000
+  cutoffPerExtraWall: 0.638
+  spreadNear: 10.5
+  spreadFar: 91
+  spreadFarDistance: 8
+  useSpatializer: 0
+  speakerRadius: 1.5
+  smoothing: 20
+  drawGizmos: 1
+  lineOfSight: 0
+  stepsOnRoute: 0
+  raysReaching: 0
+  wallsBetween: 0
 --- !u!1 &3066388112851278693
 GameObject:
   m_ObjectHideFlags: 0
@@ -389,6 +472,7 @@ Transform:
   - {fileID: 6829291880632019375}
   - {fileID: 7417679334636428964}
   - {fileID: 4438055863340262910}
+  - {fileID: 6139333085066834010}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1280999629938099350
