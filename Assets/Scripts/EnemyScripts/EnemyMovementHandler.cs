@@ -18,7 +18,7 @@ public class EnemyMovementHandler : MonoBehaviour
     public ChaseState state { get; private set; }
     public ChaseState inspectorState;
     private float searchTimer;
-    public bool isChasing;
+    private bool isChasing;
 
     public UnityEvent playerSpotted;
     private void Awake()

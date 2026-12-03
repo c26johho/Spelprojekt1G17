@@ -736,6 +736,22 @@ MonoBehaviour:
     speed: 0.53
     path: {fileID: 0}
   inspectorState: 0
+  isChasing: 0
+  playerSpotted:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 8330747389892925110}
+        m_TargetAssemblyTypeName: UnityEngine.AudioSource, UnityEngine
+        m_MethodName: Play
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!61 &2390247135535268685
 BoxCollider2D:
   m_ObjectHideFlags: 0
