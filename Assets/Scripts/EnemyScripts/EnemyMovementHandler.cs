@@ -1,10 +1,6 @@
 using System;
 using System.Collections;
-using System.Collections.Generic;
 using Pathfinding;
-using Unity.VisualScripting.Antlr3.Runtime;
-using UnityEditor.Search;
-using UnityEditor.VersionControl;
 using UnityEngine;
 
 [RequireComponent(typeof(RailMovement),typeof(AILerp), typeof(AIDestinationSetter))]
