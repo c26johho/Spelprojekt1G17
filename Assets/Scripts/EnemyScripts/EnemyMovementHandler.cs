@@ -14,6 +14,7 @@ public class EnemyMovementHandler : MonoBehaviour
     public Pathfinding pathfinding;
     public Rail railMovement;
     public ChaseState state { get; private set; }
+    public ChaseState inspectorState;
     private float searchTimer;
     private void Awake()
     {
@@ -43,7 +44,8 @@ public class EnemyMovementHandler : MonoBehaviour
         {
             StartCoroutine(TurnToSearch());
         }
-        
+
+        inspectorState = state;
     }
 
     private void FixedUpdate()
@@ -61,17 +63,24 @@ public class EnemyMovementHandler : MonoBehaviour
         CreateReturnPoint();
         aiDest.target = newTarget;
         if (newTarget.gameObject.CompareTag("Player"))
+        {
             state = ChaseState.Chasing;
+        }
         if (newTarget.gameObject.CompareTag("Distraction"))
         {
             state = ChaseState.Distracted;
             Debug.Log("Distracted");
+        }
+        if (!newTarget.gameObject.CompareTag("ReturnPoint"))
+        {
+            aiDest.isReturning = false;
         }
     }
     private void CreateReturnPoint()
     {
         if (aiDest.returnPoint != null) return;
         aiDest.returnPoint = new GameObject("ReturnPoint_" + this.gameObject.name);
+        aiDest.returnPoint.tag = "ReturnPoint";
         aiDest.returnPoint.transform.SetPositionAndRotation(
             new Vector3(
                 Mathf.Floor(transform.position.x) + 0.5f,
