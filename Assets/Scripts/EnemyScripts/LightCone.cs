@@ -1,9 +1,7 @@
 using System;
 using System.Collections.Generic;
-using Pathfinding;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
-using UnityEngine.Serialization;
 
 public class LightCone : MonoBehaviour
 {
@@ -30,7 +28,6 @@ public class LightCone : MonoBehaviour
     public List<RaycastHit2D> seesPlayer { get; private set; }
     private int seesPlayerAmount;
     public Vector3[] hits { get; private set; }
-
     public void Awake()
     {
         seesPlayer = new List<RaycastHit2D>();

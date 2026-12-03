@@ -1,7 +1,9 @@
 using System;
 using System.Collections;
+using System.Net;
 using Pathfinding;
 using UnityEngine;
+using UnityEngine.Events;
 
 [RequireComponent(typeof(RailMovement),typeof(AILerp), typeof(AIDestinationSetter))]
 public class EnemyMovementHandler : MonoBehaviour
@@ -16,6 +18,9 @@ public class EnemyMovementHandler : MonoBehaviour
     public ChaseState state { get; private set; }
     public ChaseState inspectorState;
     private float searchTimer;
+    public bool isChasing;
+
+    public UnityEvent playerSpotted;
     private void Awake()
     {
         railM = GetComponent<RailMovement>();
@@ -24,6 +29,11 @@ public class EnemyMovementHandler : MonoBehaviour
         state = ChaseState.Patrolling;
         aiLerp.enabled = false;
         railM.path = railMovement.path;
+    }
+
+    private void Start()
+    {
+        playerSpotted.AddListener(OnPlayerSpotted);
     }
 
     private void Update()
@@ -56,6 +66,12 @@ public class EnemyMovementHandler : MonoBehaviour
                 LostLineOfSight();
             }
     }
+
+    private void OnPlayerSpotted()
+    {
+        isChasing = true;
+    }
+    
 //Start of chasing
     public void SetTarget(Transform newTarget)
     {
@@ -65,6 +81,13 @@ public class EnemyMovementHandler : MonoBehaviour
         if (newTarget.gameObject.CompareTag("Player"))
         {
             state = ChaseState.Chasing;
+            if(!isChasing)
+                playerSpotted.Invoke();
+        }
+        else if (newTarget.gameObject.CompareTag("LastSeen")) { }
+        else
+        {
+            isChasing = false;
         }
         if (newTarget.gameObject.CompareTag("Distraction"))
         {
@@ -75,6 +98,7 @@ public class EnemyMovementHandler : MonoBehaviour
         {
             aiDest.isReturning = false;
         }
+        
     }
     private void CreateReturnPoint()
     {
@@ -99,6 +123,7 @@ public class EnemyMovementHandler : MonoBehaviour
         if (aiDest.lastSeen == null)
         {
             aiDest.lastSeen = new GameObject(aiDest.target.name + "_LastSeenBy_" + gameObject.name);
+            aiDest.lastSeen.gameObject.tag = "LastSeen";
         }
         aiDest.lastSeen.transform.SetPositionAndRotation(new Vector3(
             Mathf.Floor(aiDest.target.transform.position.x) + 0.5f,
