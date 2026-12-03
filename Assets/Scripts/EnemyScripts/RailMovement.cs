@@ -1,8 +1,9 @@
+using System;
 using UnityEngine;
 
 public class RailMovement : MonoBehaviour
 {
-    public LineRenderer path { get; set; }
+    [SerializeField] public LineRenderer path;
     public float speed { get; set; }
     public FacingDirection faceDir { get; private set; }
     public bool active { get; set; }
@@ -21,11 +22,16 @@ public class RailMovement : MonoBehaviour
     {
         tf = GetComponent<Transform>();
         index = 0;
-        tf.position = GetVertex(index);
         movingForwards = true;
         moving = true;
         active = true;
     }
+
+    private void Start()
+    {
+        tf.position = GetVertex(index);
+    }
+
     /// <summary>
     /// Every frame, check if active = true. If so, check if moving = true. If both are true, move the object according
     /// to the function Move(). If moving = false, it means the object is currently still and should remain still until
