@@ -16,7 +16,7 @@ public class FourDirTopDown : MonoBehaviour
     private Vector2 moveInput;
     private Vector2 inputDirection;
     private string animationDirection;
-    public bool isSprinting;
+    private bool isSprinting;
     private Rigidbody2D rb;
     
     private void Awake()
