@@ -221,7 +221,16 @@ public class EnemyMovementHandler : MonoBehaviour
         }
         else aiLerp.speed = pathfinding.chaseSpeed;
     }
-    
+
+    public float GetFacingDirection()
+    {
+        return cone.facingDirection;
+    }
+
+    public float GetConeAngle()
+    {
+        return cone.GetAngle;
+    }
     [Serializable]
     public class Pathfinding
     {

@@ -137,4 +137,5 @@ public class LightCone : MonoBehaviour
     }
 
     public int GetSeesPlayerAmount => seesPlayerAmount;
+    public float GetAngle => angle;
 }
