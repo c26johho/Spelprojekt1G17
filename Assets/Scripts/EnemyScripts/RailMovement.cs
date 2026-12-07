@@ -187,9 +187,8 @@ public class RailMovement : MonoBehaviour
     /// Saves the direction the object is moving towards as a variable that can be used in other applications.
     /// </summary>
     /// <param name="dir"></param>
-    private void GetFacingDirection(Vector3 dir)
+    private FacingDirection GetFacingDirection(Vector3 dir)
     {
-        
         if (dir.x > 0)
         {
             faceDir = FacingDirection.Right;
@@ -206,8 +205,10 @@ public class RailMovement : MonoBehaviour
         {
             faceDir = FacingDirection.Down;
         }
-    }
 
+        return faceDir;
+    }
+    
     private void LoopMovement()
     {
         if (index + 1 >= path.positionCount)
@@ -218,7 +219,11 @@ public class RailMovement : MonoBehaviour
             MoveToNextVertex(index + 1);
         
         UpdateForwardsPatrol(distanceRemaining);
+    }
 
+    public FacingDirection GetSetupFacingDir()
+    {
+        return GetFacingDirection(GetDir(0, 1));
     }
 } 
 public enum FacingDirection

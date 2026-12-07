@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Net;
 using Pathfinding;
+using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -17,6 +18,7 @@ public class EnemyMovementHandler : MonoBehaviour
     public Rail railMovement;
     public ChaseState state { get; private set; }
     public ChaseState inspectorState;
+    public FacingDirection facingDirection;
     private float searchTimer;
     private bool isChasing;
 
@@ -54,6 +56,7 @@ public class EnemyMovementHandler : MonoBehaviour
         {
             StartCoroutine(TurnToSearch());
         }
+
 
         inspectorState = state;
     }
@@ -148,8 +151,7 @@ public class EnemyMovementHandler : MonoBehaviour
             {
                 if (cone.facingDirection == orgDir)
                 {
-                    cone.ChangeFacingDirection(leftTurn);
-                    Debug.Log(cone.facingDirection);
+                    cone.ChangeFacingDirection(orgDir + leftTurn,leftTurn);
                 }
 
                 yield return null;
@@ -159,8 +161,7 @@ public class EnemyMovementHandler : MonoBehaviour
                 if (cone.facingDirection == orgDir + leftTurn)
                 {
                     orgDir = cone.facingDirection;
-                    cone.ChangeFacingDirection(rightTurn);
-                    Debug.Log(cone.facingDirection);
+                    cone.ChangeFacingDirection(orgDir + leftTurn, rightTurn);
                 }
                 yield return null;
 
@@ -230,6 +231,66 @@ public class EnemyMovementHandler : MonoBehaviour
     public float GetConeAngle()
     {
         return cone.GetAngle;
+    }
+    
+    public float DirToDeg(FacingDirection dir)
+    {
+        switch (dir)
+        {
+            case FacingDirection.Right:
+                return 270f;
+            case FacingDirection.Left:
+                return 90f;
+            case FacingDirection.Up:
+                return 360f;
+            case FacingDirection.Down:
+                return 180f;
+            default:
+                return 360f;
+        }
+    }
+    private FacingDirection GetLerpDir()
+    {
+        Vector3 direction = aiLerp.velocity.normalized;
+        direction = new Vector3(
+            Mathf.Round(direction.x),
+            Mathf.Round(direction.y),
+            direction.z);
+        if (direction.x > 0)
+        {
+            facingDirection = FacingDirection.Right;
+        }
+        else if (direction.x < 0)
+        {
+            facingDirection = FacingDirection.Left;
+        }
+        else if (direction.y > 0)
+        {
+            facingDirection = FacingDirection.Up;
+        }
+        else
+        {
+            facingDirection = FacingDirection.Down;
+        }
+
+        return facingDirection;
+    }
+    public float GetMoveDir()
+    {
+        if (state == ChaseState.Patrolling)
+        {
+            return DirToDeg(railM.faceDir); ;
+        }
+        else if (state == ChaseState.Searching)
+        {
+            
+        }
+        else
+        {
+            return DirToDeg(GetLerpDir());
+        }
+
+        return DirToDeg(facingDirection);
     }
     [Serializable]
     public class Pathfinding

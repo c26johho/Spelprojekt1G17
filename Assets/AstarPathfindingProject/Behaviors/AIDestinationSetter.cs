@@ -74,7 +74,7 @@ namespace Pathfinding {
 				switch (roundedDir.x)
 				{
 					case 1 :
-						dirToDeg = -90;
+						dirToDeg = 270;
 						break;
 					case -1 :
 						dirToDeg = 90;
@@ -86,7 +86,7 @@ namespace Pathfinding {
 				switch (roundedDir.y)
 				{
 					case 1 :
-						dirToDeg = 0;
+						dirToDeg = 360;
 						break;
 					case -1 :
 						dirToDeg = 180;

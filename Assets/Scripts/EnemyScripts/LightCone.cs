@@ -1,5 +1,7 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
+using Pathfinding;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
@@ -22,14 +24,24 @@ public class LightCone : MonoBehaviour
     [Tooltip("Specify which layers should be able to be seen by the light cone. Multiple layers can be chosen")]
     [SerializeField] private LayerMask collisionMask;
 
+
+    public float turnSpeed;
     public float facingDirection { get; private set; }
     private bool canSeePlayer = false;
     private bool isChasing;
     public List<RaycastHit2D> seesPlayer { get; private set; }
     private int seesPlayerAmount;
+    private bool isTurning;
+    private float currentTarget;
     public void Awake()
     {
         seesPlayer = new List<RaycastHit2D>();
+    }
+
+    private void Start()
+    {
+        facingDirection = handler.DirToDeg(handler.railM.GetSetupFacingDir());
+        UpdateLightDirection(facingDirection);
     }
 
     void Update()
@@ -86,7 +98,7 @@ public class LightCone : MonoBehaviour
 
     private void UpdateFacingDir()
     {
-        if (handler.state == ChaseState.Searching)
+        /*if (handler.state == ChaseState.Searching)
         {
             UpdateLightDirection(facingDirection);
             return;
@@ -97,39 +109,95 @@ public class LightCone : MonoBehaviour
         }
         else
         {
-            switch (handler.railM.faceDir)
+            facingDirection = handler.railM.DirToDeg(handler.railM.faceDir);
+        }
+        UpdateLightDirection(facingDirection);*/
+        float railMDeg = handler.DirToDeg(handler.railM.faceDir);
+        float aiDestDir = handler.aiDest.dirToDeg;
+        if (isChasing)
+        {
+            if (aiDestDir.CompareTo(currentTarget) != 0 &&
+                facingDirection.CompareTo(aiDestDir) != 0)
             {
-                case FacingDirection.Right:
-                    facingDirection = -90;
-                    break;
-                case FacingDirection.Left:
-                    facingDirection = 90;
-                    break;
-                case FacingDirection.Up:
-                    facingDirection = 0;
-                    break;
-                case FacingDirection.Down:
-                    facingDirection = 180;
-                    break;
+                if (isTurning &&
+                    aiDestDir.CompareTo(currentTarget) != 0)
+                {
+                    StopCoroutine(LRTurnFacingDirection(aiDestDir));
+                }
+
+                currentTarget = aiDestDir;
+                StartCoroutine(LRTurnFacingDirection(aiDestDir));
+                isTurning = true;
             }
         }
-
-        UpdateLightDirection(facingDirection);
-    }
-
-    private void UpdateLightDirection(float dir)
-    {
-        if (!Mathf.Approximately(lightSource.transform.rotation.z, dir))
+        else
         {
-            lightSource.transform.rotation = Quaternion.Euler(0,0,dir);
+            if (facingDirection.CompareTo(railMDeg) != 0 &&
+                !isTurning)
+            {
+                StartCoroutine(LRTurnFacingDirection(railMDeg));
+                isTurning = true;
+            }
         }
     }
-    public void ChangeFacingDirection(float degree)
+
+    private void UpdateLightDirection(float targetDir)
     {
-        facingDirection += degree;
+        if (!Mathf.Approximately(lightSource.transform.rotation.z, targetDir))
+        {
+            lightSource.transform.rotation = Quaternion.Euler(0,0,targetDir);
+        }
+    }
+
+    IEnumerator LRTurnFacingDirection(float targetDir)
+    {
+        if (facingDirection == 360 &&
+            targetDir <= 180)
+        {
+            facingDirection = 0;
+        }
+
+        float degDiff = facingDirection - targetDir;
+        float degToBeTurned = Mathf.Abs(degDiff);
+        if (degToBeTurned > 180)
+            degToBeTurned = 360 - degToBeTurned;
+        while (degToBeTurned > 0)
+        {
+            float degTurnedThisFrame = Time.deltaTime * turnSpeed;
+            ChangeFacingDirection(degTurnedThisFrame, degDiff);
+            degToBeTurned -= degTurnedThisFrame;
+            Debug.Log($"{gameObject.gameObject.name}: {degToBeTurned}");
+            yield return null;
+        }
+
+        facingDirection = targetDir;
+        isTurning = false;
+    }
+    public void ChangeFacingDirection(float degree, float diff)
+    {
+        if ((diff > 0 &&
+            Mathf.Abs(diff) <= 180) ||
+            (diff < 0 &&
+            Mathf.Abs(diff) > 180))
+        {
+            facingDirection -= degree;
+        }
+        else
+        {
+            facingDirection += degree;
+        }
+        facingDirection %= 360f;
         UpdateLightDirection(facingDirection);
     }
+    
 
     public int GetSeesPlayerAmount => seesPlayerAmount;
     public float GetAngle => angle;
+}
+
+public enum TurnDirection
+{
+    Right,
+    Left,
+    Back
 }
