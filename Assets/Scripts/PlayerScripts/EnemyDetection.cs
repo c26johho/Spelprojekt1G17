@@ -4,7 +4,12 @@ using UnityEngine;
 
 public class EnemyDetection : MonoBehaviour
 {
+    [SerializeField] private float detectionRange;
+    
     private Dictionary<GameObject, EnemyMovementHandler> enemies;
+    
+    public float faceDir;
+    public float rayDeg;
     private void Start()
     {
         enemies = new Dictionary<GameObject, EnemyMovementHandler>();
@@ -29,18 +34,23 @@ public class EnemyDetection : MonoBehaviour
             RaycastHit2D ray = Physics2D.Raycast(
                 transform.position,
                 enemy.Key.transform.position - transform.position);
-            float faceDir = enemy.Value.GetFacingDirection();
+            faceDir = enemy.Value.GetFacingDirection();
             float coneAngleDiv2 = enemy.Value.GetConeAngle() / 2f;
-            float rayDeg = Mathf.Atan(
+            rayDeg = Mathf.Atan(
                 (enemy.Value.transform.position.y - transform.position.y) /
                 (enemy.Value.transform.position.x - transform.position.x)
                 ) * Mathf.Rad2Deg;
-            if (faceDir + rayDeg < faceDir + coneAngleDiv2 ||
-                faceDir - rayDeg > faceDir - coneAngleDiv2)
+            if (faceDir + rayDeg >= faceDir + coneAngleDiv2 &&
+                faceDir - rayDeg <= faceDir - coneAngleDiv2)
             {
-                Debug.DrawRay(transform.position, 
-                    enemy.Key.transform.position - transform.position,
-                    Color.forestGreen);
+                if ((enemy.Key.transform.position - transform.position).magnitude <= detectionRange)
+                    Debug.DrawRay(transform.position, 
+                        enemy.Key.transform.position - transform.position,
+                        Color.forestGreen);
+                else
+                    Debug.DrawRay(transform.position, 
+                        enemy.Key.transform.position - transform.position,
+                        Color.darkOrange);
             }
             else
             {
