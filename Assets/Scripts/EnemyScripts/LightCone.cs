@@ -27,7 +27,6 @@ public class LightCone : MonoBehaviour
     private bool isChasing;
     public List<RaycastHit2D> seesPlayer { get; private set; }
     private int seesPlayerAmount;
-    public Vector3[] hits { get; private set; }
     public void Awake()
     {
         seesPlayer = new List<RaycastHit2D>();
@@ -52,9 +51,6 @@ public class LightCone : MonoBehaviour
 
     private void RayCastDetection()
     {
-        hits = new Vector3[numberOfRays + 1];
-        hits[0] = Vector3.zero;
-        
         for (int i = 0; i < numberOfRays; i++)
         {
             float rad = (facingDirection + 90 - angle / 2f + angle / (numberOfRays - 1f) * i) * Mathf.Deg2Rad; // + 90 because rays point right by default
@@ -78,12 +74,10 @@ public class LightCone : MonoBehaviour
                     Debug.DrawRay(transform.position, ray.point - (Vector2)transform.position, Color.darkOrange);
                 }
 
-                hits[i + 1] = ray.point - (Vector2)transform.position;
             }
             else
             {
                 Debug.DrawRay(transform.position, direction * rayDistance, Color.red);
-                hits[i + 1] = direction * rayDistance;
             }
         }
 
