@@ -34,9 +34,9 @@ public class EnemyDetection : MonoBehaviour
             float rayDeg = Mathf.Atan(
                 (enemy.Value.transform.position.y - transform.position.y) /
                 (enemy.Value.transform.position.x - transform.position.x)
-                );
-            if (faceDir + rayDeg > faceDir + coneAngleDiv2 ||
-                faceDir - rayDeg < faceDir - coneAngleDiv2)
+                ) * Mathf.Rad2Deg;
+            if (faceDir + rayDeg < faceDir + coneAngleDiv2 ||
+                faceDir - rayDeg > faceDir - coneAngleDiv2)
             {
                 Debug.DrawRay(transform.position, 
                     enemy.Key.transform.position - transform.position,
