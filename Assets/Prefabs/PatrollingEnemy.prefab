@@ -474,6 +474,8 @@ MonoBehaviour:
   rayDistance: 7.25
   angle: 90
   numberOfRays: 30
+  turnSpeed: 180
+  searchSpeed: 90
   handler: {fileID: 7224366922844286338}
   lightSource: {fileID: 8282880320061529267}
   collisionMask:
@@ -736,7 +738,7 @@ MonoBehaviour:
     speed: 0.53
     path: {fileID: 0}
   inspectorState: 0
-  isChasing: 0
+  facingDirection: 0
   playerSpotted:
     m_PersistentCalls:
       m_Calls:
