@@ -21,7 +21,7 @@ public class EnemyMovementHandler : MonoBehaviour
     public FacingDirection facingDirection;
     private float searchTimer;
     private bool isChasing;
-    private Coroutine searching;
+    private Coroutine searching, turning;
 
     public UnityEvent playerSpotted;
     private void Awake()
@@ -49,12 +49,12 @@ public class EnemyMovementHandler : MonoBehaviour
             }
             else
             {
-                StartCoroutine(TurnToSearch());
+                searching = StartCoroutine(TurnToSearch());
             }
         }
         else if (state == ChaseState.Distracted && aiLerp.reachedDestination)
         {
-            StartCoroutine(TurnToSearch());
+            searching = StartCoroutine(TurnToSearch());
         }
 
 
@@ -82,7 +82,10 @@ public class EnemyMovementHandler : MonoBehaviour
         CreateReturnPoint();
         aiDest.target = newTarget;
         if (searching != null)
+        {
             StopCoroutine(searching);
+            StopCoroutine(turning);
+        }
         if (newTarget.gameObject.CompareTag("Player"))
         {
             state = ChaseState.Chasing;
@@ -152,7 +155,7 @@ public class EnemyMovementHandler : MonoBehaviour
             {
                 if (cone.facingDirection == orgDir)
                 {
-                    searching = StartCoroutine(cone.TurnFacingDirection(cone.facingDirection + 90, cone.GetSearchSpeed));
+                    turning = StartCoroutine(cone.TurnFacingDirection(cone.facingDirection + 90, cone.GetSearchSpeed));
                 }
                 yield return null;
             }
@@ -160,7 +163,7 @@ public class EnemyMovementHandler : MonoBehaviour
             {
                 if (cone.facingDirection == orgDir + leftTurn)
                 {
-                    searching = StartCoroutine(cone.TurnFacingDirection(cone.facingDirection - 180, cone.GetSearchSpeed  * 2));
+                    turning = StartCoroutine(cone.TurnFacingDirection(cone.facingDirection - 180, cone.GetSearchSpeed  * 2));
                 }
                 yield return null;
 
