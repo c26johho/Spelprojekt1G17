@@ -1,10 +1,11 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.EventSystems;
+using System.Linq;
 using UnityEngine.InputSystem;
-using UnityEngine.Rendering;
-using UnityEngine.Serialization;
+using UnityEngine.InputSystem.Interactions;
+
 
 public class FourDirTopDown : MonoBehaviour
 {
@@ -17,26 +18,28 @@ public class FourDirTopDown : MonoBehaviour
     [SerializeField] private float sprintStaminaCost;
     [SerializeField] private float sprintStaminaRecharge;
     [SerializeField] private float sprintRechargeCooldown;
-
-
-    public float SprintStamina;
-    public float RechargeCooldown;
+    
     
     public bool controlEnabled { get; set; } = true;
 
+    private Rigidbody2D rb;
     private Vector2 moveInput;
     private Vector2 inputDirection;
     private string animationDirection;
     private bool isSprinting, staminaDepleted;
-    private Rigidbody2D rb;
     private float currentStamina, rechargeTimer;
     private Coroutine sprinting, recharging;
+    private List<string> inputs;
+    private float refX, refY;
+
+    private InputAction lastPressed, leftAction, rightAction, upAction, downAction;
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
         rb.gravityScale = 0;
         rb.freezeRotation = true;
         currentStamina = maxSprintStamina;
+        inputs = new List<string>();
     }
 
     // Fixed update handles movement of the Rigidbody2D
@@ -45,25 +48,98 @@ public class FourDirTopDown : MonoBehaviour
         if (controlEnabled)
         {
             if (!isSprinting)
-                rb.linearVelocity = inputDirection * sneakSpeed;
+                rb.linearVelocity = GetDirectionFromList() * sneakSpeed;
             else
-                rb.linearVelocity = inputDirection * sprintSpeed;
+                rb.linearVelocity = GetDirectionFromList() * sprintSpeed;
         }
     }
 
     private void Update()
     {
         UpdateSprintStamina();
-        SprintStamina = currentStamina;
-        RechargeCooldown = rechargeTimer;
     }
 
     public void OnMove(InputAction.CallbackContext context)
     {
+        if (context.started)
+        {
+            if (!inputs.Contains(context.action.activeControl.name))
+            {
+                inputs.Add(context.action.activeControl.name);
+            }
+        }
+        if (context.canceled)
+        {
+            inputs.Remove(context.action.activeControl.name);
+        }
+        
         moveInput = context.ReadValue<Vector2>().normalized;
-        inputDirection = GetDirection(moveInput);
+        inputDirection = GetDirectionFromList();
     }
-
+    public void OnMoveLeft(InputAction.CallbackContext ctx)
+    {
+        if (ctx.started)
+        {
+            inputs.Remove(ctx.action.activeControl.name);
+            inputs.Add(ctx.action.activeControl.name);
+        }
+        if (ctx.canceled)
+        {
+            inputs.Remove(ctx.action.activeControl.name);
+        }
+    }
+    public void OnMoveRight(InputAction.CallbackContext ctx)
+    {
+        if (ctx.started)
+        {
+            inputs.Remove(ctx.action.activeControl.name);
+            inputs.Add(ctx.action.activeControl.name);
+        }
+        if (ctx.canceled)
+        {
+            inputs.Remove(ctx.action.activeControl.name);
+        }
+    }
+    public void OnMoveDown(InputAction.CallbackContext ctx)
+    {
+        if (ctx.started)
+        {
+            inputs.Remove(ctx.action.activeControl.name);
+            inputs.Add(ctx.action.activeControl.name);
+        }
+        if (ctx.canceled)
+        {
+            inputs.Remove(ctx.action.activeControl.name);
+        }
+    }
+    public void OnMoveUp(InputAction.CallbackContext ctx)
+    {
+        if (ctx.started)
+        {
+            inputs.Remove(ctx.action.activeControl.name);
+            inputs.Add(ctx.action.activeControl.name);
+        }
+        if (ctx.canceled)
+        {
+            inputs.Remove(ctx.action.activeControl.name);
+        }
+    }
+    private Vector2 GetDirectionFromList()
+    {
+        switch (inputs.LastOrDefault())
+        {
+            case "a" or "leftArrow":
+                return new Vector2(-1, 0);
+            case "d" or "rightArrow":
+                return new Vector2(1, 0);
+            case "w" or "upArrow":
+                return new Vector2(0, 1);
+            case "s" or "downArrow":
+                return new Vector2(0, -1);
+            default:
+                return Vector2.zero;
+        }
+    }
     private Vector2 GetDirection(Vector2 input)
     {
         Vector2 moveDirection = Vector2.zero;
@@ -97,7 +173,7 @@ public class FourDirTopDown : MonoBehaviour
 
     public void Sprint(InputAction.CallbackContext context)
     {
-        if (moveInput.normalized.magnitude.CompareTo(0) != 0 && !staminaDepleted)
+        if (GetDirectionFromList() != Vector2.zero && !staminaDepleted)
             isSprinting = true;
         if (context.canceled)
             isSprinting = false;
