@@ -14,7 +14,11 @@ public class LightCone : MonoBehaviour
     [SerializeField, Range(2f, 360f)] private int angle;
     [Tooltip("More rays = more performance but more accurate light")] 
     [SerializeField, Range(2,250)] private int numberOfRays;
-
+    [Tooltip("The turn speed when moving")] 
+    [SerializeField] private float turnSpeed;
+    [Tooltip("The turn speed of the light while standing still and searching")]
+    [SerializeField] private float searchSpeed;
+    
     [Header("Components")] 
     [Tooltip("EnemyMovementHandler handles all movement related actions that the enemy needs")]
     [SerializeField] private EnemyMovementHandler handler;
@@ -24,15 +28,16 @@ public class LightCone : MonoBehaviour
     [Tooltip("Specify which layers should be able to be seen by the light cone. Multiple layers can be chosen")]
     [SerializeField] private LayerMask collisionMask;
 
+    
 
-    public float turnSpeed;
     public float facingDirection { get; private set; }
     private bool canSeePlayer = false;
     private bool isChasing;
     public List<RaycastHit2D> seesPlayer { get; private set; }
     private int seesPlayerAmount;
     private bool isTurning;
-    private float currentTarget;
+    private float currentTargetDir;
+    private Coroutine turning;
     public void Awake()
     {
         seesPlayer = new List<RaycastHit2D>();
@@ -116,17 +121,18 @@ public class LightCone : MonoBehaviour
         float aiDestDir = handler.aiDest.dirToDeg;
         if (isChasing)
         {
-            if (aiDestDir.CompareTo(currentTarget) != 0 &&
+            if (aiDestDir.CompareTo(currentTargetDir) != 0 &&
                 facingDirection.CompareTo(aiDestDir) != 0)
             {
                 if (isTurning &&
-                    aiDestDir.CompareTo(currentTarget) != 0)
+                    aiDestDir.CompareTo(currentTargetDir) != 0 &&
+                    turning != null)
                 {
-                    StopCoroutine(LRTurnFacingDirection(aiDestDir));
+                    StopCoroutine(turning);
                 }
 
-                currentTarget = aiDestDir;
-                StartCoroutine(LRTurnFacingDirection(aiDestDir));
+                currentTargetDir = aiDestDir;
+                turning = StartCoroutine(TurnFacingDirection(aiDestDir, turnSpeed));
                 isTurning = true;
             }
         }
@@ -135,7 +141,7 @@ public class LightCone : MonoBehaviour
             if (facingDirection.CompareTo(railMDeg) != 0 &&
                 !isTurning)
             {
-                StartCoroutine(LRTurnFacingDirection(railMDeg));
+                turning = StartCoroutine(TurnFacingDirection(railMDeg, turnSpeed));
                 isTurning = true;
             }
         }
@@ -149,42 +155,41 @@ public class LightCone : MonoBehaviour
         }
     }
 
-    IEnumerator LRTurnFacingDirection(float targetDir)
+    public IEnumerator TurnFacingDirection(float targetDir, float speed)
     {
-        if (facingDirection == 360 &&
-            targetDir <= 180)
+        if (facingDirection.CompareTo(360) == 0 &&
+            targetDir < 180)
         {
             facingDirection = 0;
         }
 
         float degDiff = facingDirection - targetDir;
         float degToBeTurned = Mathf.Abs(degDiff);
+        
         if (degToBeTurned > 180)
             degToBeTurned = 360 - degToBeTurned;
+        
         while (degToBeTurned > 0)
         {
-            float degTurnedThisFrame = Time.deltaTime * turnSpeed;
+            float degTurnedThisFrame = Time.deltaTime * speed;
             ChangeFacingDirection(degTurnedThisFrame, degDiff);
             degToBeTurned -= degTurnedThisFrame;
-            Debug.Log($"{gameObject.gameObject.name}: {degToBeTurned}");
             yield return null;
         }
-
+        
         facingDirection = targetDir;
         isTurning = false;
     }
-    public void ChangeFacingDirection(float degree, float diff)
+    private void ChangeFacingDirection(float degree, float diff, TurnDirection forceTurn = TurnDirection.None)
     {
-        if ((diff > 0 &&
-            Mathf.Abs(diff) <= 180) ||
-            (diff < 0 &&
-            Mathf.Abs(diff) > 180))
+        if ((diff > 0 && Mathf.Abs(diff) <= 180) ||
+            (diff < 0 && Mathf.Abs(diff) > 180))
         {
-            facingDirection -= degree;
+            facingDirection -= degree; // Right turn
         }
         else
         {
-            facingDirection += degree;
+            facingDirection += degree; // Left turn
         }
         facingDirection %= 360f;
         UpdateLightDirection(facingDirection);
@@ -193,11 +198,19 @@ public class LightCone : MonoBehaviour
 
     public int GetSeesPlayerAmount => seesPlayerAmount;
     public float GetAngle => angle;
+    public float GetSearchSpeed => searchSpeed;
+
+    public void StopTurning()
+    {
+        if (turning == null) return;
+        StopCoroutine(turning);
+    }
+
 }
 
 public enum TurnDirection
 {
     Right,
     Left,
-    Back
+    None
 }

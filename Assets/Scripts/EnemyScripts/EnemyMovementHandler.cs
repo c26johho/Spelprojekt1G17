@@ -21,6 +21,7 @@ public class EnemyMovementHandler : MonoBehaviour
     public FacingDirection facingDirection;
     private float searchTimer;
     private bool isChasing;
+    private Coroutine searching;
 
     public UnityEvent playerSpotted;
     private void Awake()
@@ -45,7 +46,6 @@ public class EnemyMovementHandler : MonoBehaviour
         {
             if (aiDest.target.CompareTag("Player"))
             {
-                Debug.Log("Player caught");
             }
             else
             {
@@ -81,6 +81,8 @@ public class EnemyMovementHandler : MonoBehaviour
         ActivatePathfinding();
         CreateReturnPoint();
         aiDest.target = newTarget;
+        if (searching != null)
+            StopCoroutine(searching);
         if (newTarget.gameObject.CompareTag("Player"))
         {
             state = ChaseState.Chasing;
@@ -95,7 +97,6 @@ public class EnemyMovementHandler : MonoBehaviour
         if (newTarget.gameObject.CompareTag("Distraction"))
         {
             state = ChaseState.Distracted;
-            Debug.Log("Distracted");
         }
         if (!newTarget.gameObject.CompareTag("ReturnPoint"))
         {
@@ -151,26 +152,22 @@ public class EnemyMovementHandler : MonoBehaviour
             {
                 if (cone.facingDirection == orgDir)
                 {
-                    cone.ChangeFacingDirection(orgDir + leftTurn,leftTurn);
+                    searching = StartCoroutine(cone.TurnFacingDirection(cone.facingDirection + 90, cone.GetSearchSpeed));
                 }
-
                 yield return null;
             }
             else
             {
                 if (cone.facingDirection == orgDir + leftTurn)
                 {
-                    orgDir = cone.facingDirection;
-                    cone.ChangeFacingDirection(orgDir + leftTurn, rightTurn);
+                    searching = StartCoroutine(cone.TurnFacingDirection(cone.facingDirection - 180, cone.GetSearchSpeed  * 2));
                 }
                 yield return null;
 
             }
         }
-
         if (searchTimer <= 0)
         {
-            StopAllCoroutines();
             ReturnToPath();
         }
     }
@@ -223,6 +220,10 @@ public class EnemyMovementHandler : MonoBehaviour
         else aiLerp.speed = pathfinding.chaseSpeed;
     }
 
+    public void SetState(ChaseState s)
+    {
+        state = s;
+    }
     public float GetFacingDirection()
     {
         return cone.facingDirection;
