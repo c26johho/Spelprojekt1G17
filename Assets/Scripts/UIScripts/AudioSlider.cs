@@ -17,11 +17,7 @@ public class AudioSlider : MonoBehaviour
     [SerializeField]
     private TextMeshProUGUI sliderValueText;
 
-    public enum ScaleType
-    {
-        Percentage,
-        Decimals
-    }
+    
 
     public ScaleType valueScaleType = ScaleType.Percentage;
 
@@ -63,4 +59,9 @@ public class AudioSlider : MonoBehaviour
                 break;
         }
     }
+}
+public enum ScaleType
+{
+    Percentage,
+    Decimals
 }
