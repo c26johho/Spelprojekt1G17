@@ -3310,7 +3310,7 @@ MonoBehaviour:
     rid: 3144001346088468552
   m_ShadowCastingSource: 2
   m_ShadowMesh:
-    m_Mesh: {fileID: 2030505946}
+    m_Mesh: {fileID: 2060817256}
     m_LocalBounds:
       m_Center: {x: -0.000015258789, y: -7.5000153, z: 0}
       m_Extent: {x: 8.999985, y: 12.499985, z: 0}
@@ -4597,7 +4597,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7224366922844286338, guid: b8bd3473ec830c245a6b6968ea960be6, type: 3}
       propertyPath: pathfinding.chaseSpeed
-      value: 3.5
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 7224366922844286338, guid: b8bd3473ec830c245a6b6968ea960be6, type: 3}
       propertyPath: playerSpotted.m_PersistentCalls.m_Calls.Array.size
@@ -4666,6 +4666,10 @@ PrefabInstance:
     - target: {fileID: 7772204874785400344, guid: b8bd3473ec830c245a6b6968ea960be6, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7977520726862415574, guid: b8bd3473ec830c245a6b6968ea960be6, type: 3}
+      propertyPath: graceTime
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 7977520726862415574, guid: b8bd3473ec830c245a6b6968ea960be6, type: 3}
       propertyPath: timeBeforeChase
@@ -12406,7 +12410,7 @@ Transform:
   - {fileID: 1914012745}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!43 &2030505946
+--- !u!43 &2060817256
 Mesh:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

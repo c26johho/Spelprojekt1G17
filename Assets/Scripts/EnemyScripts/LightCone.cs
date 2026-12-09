@@ -7,50 +7,58 @@ using UnityEngine.Rendering.Universal;
 
 public class LightCone : MonoBehaviour
 {
-    [Header("Values")]
-    [Tooltip("The distance the light travels")]
-    [SerializeField] private float rayDistance;
-    [Tooltip("The field of view angle")] 
-    [SerializeField, Range(2f, 360f)] private int angle;
-    [Tooltip("More rays = more performance but more accurate light")] 
-    [SerializeField, Range(2,250)] private int numberOfRays;
-    [Tooltip("The turn speed when moving")] 
-    [SerializeField] private float turnSpeed;
-    [Tooltip("The turn speed of the light while standing still and searching")]
-    [SerializeField] private float searchSpeed;
-    
-    [Tooltip("The time a player has to be seen before an enemy chases")] 
-    [SerializeField] private float timeBeforeChase;
+    [Header("Values")] [Tooltip("The distance the light travels")] [SerializeField]
+    private float rayDistance;
 
-    [Tooltip("Grace time for enemies to find player again after loss of LoS")] 
-    [SerializeField] private float graceTime;
-    
-    [Header("Components")] 
+    [Tooltip("The field of view angle")] [SerializeField, Range(2f, 360f)]
+    private int angle;
+
+    [Tooltip("More rays = more performance but more accurate light")] [SerializeField, Range(2, 250)]
+    private int numberOfRays;
+
+    [Tooltip("The turn speed when moving")] [SerializeField]
+    private float turnSpeed;
+
+    [Tooltip("The turn speed of the light while standing still and searching")] [SerializeField]
+    private float searchSpeed;
+
+    [Tooltip("The time a player has to be seen before an enemy chases")] [SerializeField]
+    private float timeBeforeChase;
+
+    [Tooltip("Grace time for enemies to find player again after loss of LoS")] [SerializeField]
+    private float graceTime;
+
+    [Header("Components")]
     [Tooltip("EnemyMovementHandler handles all movement related actions that the enemy needs")]
-    [SerializeField] private EnemyMovementHandler handler;
+    [SerializeField]
+    private EnemyMovementHandler handler;
+
     [SerializeField] private Light2D lightSource;
 
     [Header("Layer Mask")]
     [Tooltip("Specify which layers should be able to be seen by the light cone. Multiple layers can be chosen")]
-    [SerializeField] private LayerMask collisionMask;
+    [SerializeField]
+    private LayerMask collisionMask;
 
-    
+    [Header("Control values for detection. \n---DO NOT TOUCH---")] 
+    [SerializeField] private float detectionTimer;
+    [SerializeField] private float graceTimer;
 
     public float facingDirection { get; private set; }
     private bool canSeePlayer = false;
     private bool isChasing;
-    public List<RaycastHit2D> seesPlayer { get; private set; }
+    private List<RaycastHit2D> seesPlayer { get; set; }
     private int seesPlayerAmount;
     private bool isTurning;
     private float currentTargetDir;
     private Coroutine turning;
-    public float detectionTimer;
-    public float graceTimer;
+    
     
     public void Awake()
     {
         seesPlayer = new List<RaycastHit2D>();
         detectionTimer = timeBeforeChase;
+        graceTimer = graceTime;
     }
 
     private void Start()
@@ -94,7 +102,6 @@ public class LightCone : MonoBehaviour
                 if (canSeePlayer)
                 {
                     seesPlayer.Add(ray);
-                    //handler.SetTarget(ray.transform); //TODO: Ta bort och flytta till annat script
                     Debug.DrawRay(transform.position, ray.point - (Vector2)transform.position, Color.green);
                 }
                 else
@@ -110,22 +117,23 @@ public class LightCone : MonoBehaviour
         }
         
         seesPlayerAmount = seesPlayer.Count;
-        if (seesPlayer.Count != 0)
-        {
-            detectionTimer -= Time.deltaTime;
-        }
-        else detectionTimer = timeBeforeChase;
-        if (detectionTimer < 0 && !isChasing)
-        {
-            handler.SetTarget(seesPlayer[0].transform);
-        }
+        TargetPlayer();
     }
 
     private void TargetPlayer()
     {
         if (seesPlayer.Count != 0)
         {
-            detectionTimer -= Time.deltaTime;
+            float distanceFromEnemyToPlayer = seesPlayer[0].distance;
+            detectionTimer -= Time.deltaTime * rayDistance / distanceFromEnemyToPlayer;
+            if ((detectionTimer < 0 &&
+                 graceTimer >= 0) ||
+                handler.state == ChaseState.Searching ||
+                handler.state == ChaseState.Returning)  
+            {
+                handler.SetTarget(seesPlayer[0].transform);
+                graceTimer = graceTime;
+            }
         }
         else
         {
@@ -134,29 +142,16 @@ public class LightCone : MonoBehaviour
                 detectionTimer = timeBeforeChase;
                 graceTimer = graceTime;
             }
-            else graceTimer -= Time.deltaTime;
+            else
+            {
+                if (handler.GetIsChasing())
+                    graceTimer -= Time.deltaTime;
+            }
         }
-        if (detectionTimer < 0 && !isChasing)
-        {
-            handler.SetTarget(seesPlayer[0].transform);
-        }
+        
     }
     private void UpdateFacingDir()
     {
-        /*if (handler.state == ChaseState.Searching)
-        {
-            UpdateLightDirection(facingDirection);
-            return;
-        }
-        if (isChasing)
-        {
-            facingDirection = handler.aiDest.dirToDeg;
-        }
-        else
-        {
-            facingDirection = handler.railM.DirToDeg(handler.railM.faceDir);
-        }
-        UpdateLightDirection(facingDirection);*/
         float railMDeg = handler.DirToDeg(handler.railM.faceDir);
         float aiDestDir = handler.aiDest.dirToDeg;
         if (isChasing)
@@ -234,8 +229,6 @@ public class LightCone : MonoBehaviour
         facingDirection %= 360f;
         UpdateLightDirection(facingDirection);
     }
-    
-
     public int GetSeesPlayerAmount => seesPlayerAmount;
     public float GetAngle => angle;
     public float GetSearchSpeed => searchSpeed;

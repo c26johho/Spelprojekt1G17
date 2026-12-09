@@ -297,6 +297,11 @@ public class EnemyMovementHandler : MonoBehaviour
 
         return DirToDeg(facingDirection);
     }
+
+    public bool GetIsChasing()
+    {
+        return isChasing;
+    }
     [Serializable]
     public class Pathfinding
     {
