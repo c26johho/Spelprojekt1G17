@@ -476,11 +476,15 @@ MonoBehaviour:
   numberOfRays: 30
   turnSpeed: 180
   searchSpeed: 90
+  timeBeforeChase: 2
+  graceTime: 5
   handler: {fileID: 7224366922844286338}
   lightSource: {fileID: 8282880320061529267}
   collisionMask:
     serializedVersion: 2
     m_Bits: 768
+  detectionTimer: 0
+  graceTimer: 0
 --- !u!1 &8248749281444902069
 GameObject:
   m_ObjectHideFlags: 0
