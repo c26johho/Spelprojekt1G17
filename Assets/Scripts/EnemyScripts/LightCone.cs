@@ -18,9 +18,12 @@ public class LightCone : MonoBehaviour
     [SerializeField] private float turnSpeed;
     [Tooltip("The turn speed of the light while standing still and searching")]
     [SerializeField] private float searchSpeed;
-
+    
     [Tooltip("The time a player has to be seen before an enemy chases")] 
     [SerializeField] private float timeBeforeChase;
+
+    [Tooltip("Grace time for enemies to find player again after loss of LoS")] 
+    [SerializeField] private float graceTime;
     
     [Header("Components")] 
     [Tooltip("EnemyMovementHandler handles all movement related actions that the enemy needs")]
@@ -42,6 +45,7 @@ public class LightCone : MonoBehaviour
     private float currentTargetDir;
     private Coroutine turning;
     public float detectionTimer;
+    public float graceTimer;
     
     public void Awake()
     {
@@ -117,6 +121,26 @@ public class LightCone : MonoBehaviour
         }
     }
 
+    private void TargetPlayer()
+    {
+        if (seesPlayer.Count != 0)
+        {
+            detectionTimer -= Time.deltaTime;
+        }
+        else
+        {
+            if (graceTimer < 0)
+            {
+                detectionTimer = timeBeforeChase;
+                graceTimer = graceTime;
+            }
+            else graceTimer -= Time.deltaTime;
+        }
+        if (detectionTimer < 0 && !isChasing)
+        {
+            handler.SetTarget(seesPlayer[0].transform);
+        }
+    }
     private void UpdateFacingDir()
     {
         /*if (handler.state == ChaseState.Searching)
