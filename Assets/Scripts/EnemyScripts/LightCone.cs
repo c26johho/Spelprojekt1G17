@@ -18,6 +18,9 @@ public class LightCone : MonoBehaviour
     [SerializeField] private float turnSpeed;
     [Tooltip("The turn speed of the light while standing still and searching")]
     [SerializeField] private float searchSpeed;
+
+    [Tooltip("The time a player has to be seen before an enemy chases")] 
+    [SerializeField] private float timeBeforeChase;
     
     [Header("Components")] 
     [Tooltip("EnemyMovementHandler handles all movement related actions that the enemy needs")]
@@ -38,9 +41,12 @@ public class LightCone : MonoBehaviour
     private bool isTurning;
     private float currentTargetDir;
     private Coroutine turning;
+    public float detectionTimer;
+    
     public void Awake()
     {
         seesPlayer = new List<RaycastHit2D>();
+        detectionTimer = timeBeforeChase;
     }
 
     private void Start()
@@ -52,6 +58,7 @@ public class LightCone : MonoBehaviour
     void Update()
     {
         UpdateFacingDir();
+        
         if (lightSource != null)
         {
             lightSource.pointLightOuterAngle = angle;
@@ -83,7 +90,7 @@ public class LightCone : MonoBehaviour
                 if (canSeePlayer)
                 {
                     seesPlayer.Add(ray);
-                    handler.SetTarget(ray.transform); //TODO: Ta bort och flytta till annat script
+                    //handler.SetTarget(ray.transform); //TODO: Ta bort och flytta till annat script
                     Debug.DrawRay(transform.position, ray.point - (Vector2)transform.position, Color.green);
                 }
                 else
@@ -97,8 +104,17 @@ public class LightCone : MonoBehaviour
                 Debug.DrawRay(transform.position, direction * rayDistance, Color.red);
             }
         }
-
+        
         seesPlayerAmount = seesPlayer.Count;
+        if (seesPlayer.Count != 0)
+        {
+            detectionTimer -= Time.deltaTime;
+        }
+        else detectionTimer = timeBeforeChase;
+        if (detectionTimer < 0 && !isChasing)
+        {
+            handler.SetTarget(seesPlayer[0].transform);
+        }
     }
 
     private void UpdateFacingDir()

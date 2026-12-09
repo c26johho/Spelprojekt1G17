@@ -84,7 +84,8 @@ public class EnemyMovementHandler : MonoBehaviour
         if (searching != null)
         {
             StopCoroutine(searching);
-            StopCoroutine(turning);
+            if (turning != null)
+                StopCoroutine(turning);
         }
         if (newTarget.gameObject.CompareTag("Player"))
         {
