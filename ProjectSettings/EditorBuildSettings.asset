@@ -26,12 +26,24 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/JohanTest/JohanLevel1.unity
     guid: 8f5e5837ee13ea442ba847a46a61a350
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/JohanTest/JohanFail.unity
     guid: c4245a543cc456c44a30b4ffa131389f
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/JohanTest/JohanWin.unity
     guid: e916fa040c5caba49abbd246a14213dd
+  - enabled: 1
+    path: Assets/Scenes/JohanTest/JohanLevel2.unity
+    guid: cc8e627e4fd1195419468983db47b77e
+  - enabled: 1
+    path: Assets/Scenes/JohanTest/JohanLevel3.unity
+    guid: f49a5f55521df4e468b33d7a8ed3b3c9
+  - enabled: 1
+    path: Assets/Scenes/JohanTest/JohanOverThreshold.unity
+    guid: 6350a6aa265cc1e42b0ef90f7f1be620
+  - enabled: 1
+    path: Assets/Scenes/JohanTest/JohanUnderThreshold.unity
+    guid: 5c6ed75f6247e8e4592fb4045d4b5445
   m_configObjects:
     com.unity.input.settings: {fileID: 11400000, guid: bf3794be9a2e30e4d9efb3b770bb92b4, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

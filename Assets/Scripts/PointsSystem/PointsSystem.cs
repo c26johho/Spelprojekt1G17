@@ -10,9 +10,10 @@ public class PointsSystem : ScriptableObject
     [SerializeField] private int threshold;
     [Tooltip("Scene Change Handler object needed to track points between level changes.")]
     public BreadTypes breadTypes;
+
     public int pointTotal;
+    public int getThreshold => threshold;
     public int currentLevelPoints { get; private set; }
-    
     [Serializable]
     public class BreadTypes
     {
@@ -56,4 +57,5 @@ public class PointsSystem : ScriptableObject
         ResetCurrent();
         pointTotal = 0;
     }
+    
 }

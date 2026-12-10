@@ -10,18 +10,48 @@ using UnityEngine.SceneManagement;
 
 public class SceneChangeHandler : MonoBehaviour
 {
+    
+    [SerializeField] private PointsSystem pointsSystem;
+    [SerializeField] private LastScene lastSceneHolder;
+    private EventManager events;
+
+    private void Update()
+    {
+        events.CheckSceneChangeEvent();
+    }
+
+    private void OnEnable()
+    {
+        events = FindAnyObjectByType<EventManager>();
+        events.sceneChange += SaveSceneName;
+    }
     public void ChangeScene(string sceneName)
     {
         SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Single);
+        events.PublishSceneChangeEvent(sceneName);
     }
-
     public void ChangeSceneAndSaveScore(string sceneName)
     {
-        EventManager events = FindAnyObjectByType<EventManager>();
         events.PublishSaveScoreEvent();
         ChangeScene(sceneName);
     }
-
+    public void EndingSceneChange()
+    {
+        pointsSystem.SaveScore();
+        if (pointsSystem.pointTotal < pointsSystem.getThreshold)
+        {
+            ChangeScene("JohanUnderThreshold");
+        }
+        else
+        {
+            ChangeScene("JohanOverThreshold");
+        }
+        pointsSystem.ResetTotal();
+    }
+    private void SaveSceneName(string sceneName)
+    {
+        lastSceneHolder.lastScene = sceneName;
+    }
     public void QuitGame()
     {
         Application.Quit();
