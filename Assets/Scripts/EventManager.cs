@@ -6,11 +6,12 @@ public class EventManager : MonoBehaviour
     
     public event ScoreIncreaseEvent increaseScore;
 
-    public void PublishScoreIncrease(BreadType bread)
+    public void PublishScoreIncreaseEvent(BreadType bread) => scoreIncrease = bread;
+    public void CheckScoreIncreaseEvent()
     {
         if (scoreIncrease != BreadType.DoNotTouch)
         {
-            increaseScore?.Invoke(bread);
+            increaseScore?.Invoke(scoreIncrease);
             scoreIncrease = BreadType.DoNotTouch;
         }
     }

@@ -15,7 +15,7 @@ public class Bread : MonoBehaviour
     }
     private void OnTrigger()
     {
-        events.PublishScoreIncrease(breadType);
+        events.PublishScoreIncreaseEvent(breadType);
     }
     public BreadType GetBreadType()
     {

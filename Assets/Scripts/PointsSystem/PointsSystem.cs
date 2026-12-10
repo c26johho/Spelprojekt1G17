@@ -2,14 +2,14 @@ using System;
 using TMPro;
 using UnityEngine;
 
-
-public class PointsSystem : MonoBehaviour
+[CreateAssetMenu]
+public class PointsSystem : ScriptableObject
 {
     [Tooltip("The text object the points should be displayed at")]
     [SerializeField] private TextMeshProUGUI textObject;
     [Tooltip("Threshold for good/bad ending")]
     [SerializeField] private int threshold;
-    
+
     public BreadTypes breadTypes;
     private EventManager events;
     private int pointTotal;
@@ -22,11 +22,21 @@ public class PointsSystem : MonoBehaviour
         [SerializeField] public int lemonTart;
     }
 
+    private void OnEnable()
+    {
+        
+    }
+
     private void Start()
     {
         events = FindAnyObjectByType<EventManager>();
         events.increaseScore += GetIncreaseAmount;
         textObject.text = "0";
+    }
+
+    private void Update()
+    {
+        events.CheckScoreIncreaseEvent();
     }
 
     private void GetIncreaseAmount(BreadType bread)
