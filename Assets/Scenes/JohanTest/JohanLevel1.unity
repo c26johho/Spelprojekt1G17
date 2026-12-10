@@ -267,6 +267,10 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 3414046958618342966, guid: b8bd3473ec830c245a6b6968ea960be6, type: 3}
+      propertyPath: onTriggerEnter.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_StringArgument
+      value: JohanFail
+      objectReference: {fileID: 0}
     - target: {fileID: 4392004911935346940, guid: b8bd3473ec830c245a6b6968ea960be6, type: 3}
       propertyPath: m_Enabled
       value: 1
@@ -712,7 +716,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 42981150}
         m_TargetAssemblyTypeName: SceneChangeHandler, Assembly-CSharp
-        m_MethodName: ChangeScene
+        m_MethodName: ChangeSceneAndSaveScore
         m_Mode: 5
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1078,6 +1082,10 @@ PrefabInstance:
       propertyPath: onTriggerEnter.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 42981150}
+    - target: {fileID: 3414046958618342966, guid: b8bd3473ec830c245a6b6968ea960be6, type: 3}
+      propertyPath: onTriggerEnter.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_StringArgument
+      value: JohanFail
+      objectReference: {fileID: 0}
     - target: {fileID: 4438055863340262910, guid: b8bd3473ec830c245a6b6968ea960be6, type: 3}
       propertyPath: m_LocalScale.x
       value: 1.9605
@@ -2253,7 +2261,44 @@ MonoBehaviour:
   - {x: 0.5, y: -0.5, z: 0}
   - {x: 0.5, y: 0.5, z: 0}
   - {x: -0.5, y: 0.5, z: 0}
---- !u!43 &679379856
+--- !u!1 &721345218
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 721345219}
+  m_Layer: 5
+  m_Name: DistractionCounter
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &721345219
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 721345218}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 631523271}
+  - {fileID: 1705119232}
+  m_Father: {fileID: 2050446449}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 50, y: -50}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!43 &734648952
 Mesh:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2431,43 +2476,6 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
---- !u!1 &721345218
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 721345219}
-  m_Layer: 5
-  m_Name: DistractionCounter
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &721345219
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 721345218}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 631523271}
-  - {fileID: 1705119232}
-  m_Father: {fileID: 2050446449}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 50, y: -50}
-  m_SizeDelta: {x: 100, y: 100}
-  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &953686953
 GameObject:
   m_ObjectHideFlags: 0
@@ -10043,7 +10051,7 @@ MonoBehaviour:
     rid: 3144001346088468552
   m_ShadowCastingSource: 2
   m_ShadowMesh:
-    m_Mesh: {fileID: 679379856}
+    m_Mesh: {fileID: 734648952}
     m_LocalBounds:
       m_Center: {x: -0.000015258789, y: -7.5000153, z: 0}
       m_Extent: {x: 8.999985, y: 12.499985, z: 0}
@@ -12062,6 +12070,7 @@ GameObject:
   - component: {fileID: 1863131276}
   - component: {fileID: 1863131275}
   - component: {fileID: 1863131274}
+  - component: {fileID: 1863131277}
   m_Layer: 5
   m_Name: PointsText
   m_TagString: Untagged
@@ -12190,6 +12199,20 @@ RectTransform:
   m_AnchoredPosition: {x: -43, y: 0}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1863131277
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1863131273}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51a1f707cfda80f41b9e6aeeeb5c4529, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PointsTracker
+  textObject: {fileID: 1863131274}
+  points: {fileID: 11400000, guid: e99022f9aec5e034d95083d828575161, type: 2}
 --- !u!1001 &1887920582
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12279,6 +12302,10 @@ PrefabInstance:
     - target: {fileID: 2591819169532934885, guid: b8bd3473ec830c245a6b6968ea960be6, type: 3}
       propertyPath: m_Enabled
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3414046958618342966, guid: b8bd3473ec830c245a6b6968ea960be6, type: 3}
+      propertyPath: onTriggerEnter.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_StringArgument
+      value: JohanFail
       objectReference: {fileID: 0}
     - target: {fileID: 4392004911935346940, guid: b8bd3473ec830c245a6b6968ea960be6, type: 3}
       propertyPath: m_Enabled

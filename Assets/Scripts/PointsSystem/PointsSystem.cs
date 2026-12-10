@@ -5,14 +5,13 @@ using UnityEngine;
 [CreateAssetMenu]
 public class PointsSystem : ScriptableObject
 {
-    [Tooltip("The text object the points should be displayed at")]
-    [SerializeField] private TextMeshProUGUI textObject;
+ 
     [Tooltip("Threshold for good/bad ending")]
     [SerializeField] private int threshold;
-
+    [Tooltip("Scene Change Handler object needed to track points between level changes.")]
     public BreadTypes breadTypes;
-    private EventManager events;
-    private int pointTotal;
+    public int pointTotal;
+    public int currentLevelPoints { get; private set; }
     
     [Serializable]
     public class BreadTypes
@@ -22,24 +21,7 @@ public class PointsSystem : ScriptableObject
         [SerializeField] public int lemonTart;
     }
 
-    private void OnEnable()
-    {
-        
-    }
-
-    private void Start()
-    {
-        events = FindAnyObjectByType<EventManager>();
-        events.increaseScore += GetIncreaseAmount;
-        textObject.text = "0";
-    }
-
-    private void Update()
-    {
-        events.CheckScoreIncreaseEvent();
-    }
-
-    private void GetIncreaseAmount(BreadType bread)
+    public void GetIncreaseAmount(BreadType bread)
     {
         switch (bread)
         {
@@ -56,7 +38,22 @@ public class PointsSystem : ScriptableObject
     }
     private void AddToScore(int amount)
     {
-        pointTotal += amount;
-        textObject.text = pointTotal.ToString();
+        currentLevelPoints += amount;
+    }
+
+    public void SaveScore()
+    {
+        pointTotal += currentLevelPoints;
+    }
+
+    public void ResetCurrent()
+    {
+        currentLevelPoints = 0;
+    }
+
+    public void ResetTotal()
+    {
+        ResetCurrent();
+        pointTotal = 0;
     }
 }
