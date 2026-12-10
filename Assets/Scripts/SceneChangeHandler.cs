@@ -16,6 +16,4 @@ public class SceneChangeHandler : MonoBehaviour
     {
         Application.Quit();
     }
-    
-    
 }
