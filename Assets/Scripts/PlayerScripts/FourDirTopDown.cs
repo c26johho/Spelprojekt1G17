@@ -76,43 +76,7 @@ public class FourDirTopDown : MonoBehaviour
         moveInput = context.ReadValue<Vector2>().normalized;
         inputDirection = GetDirectionFromList();
     }
-    public void OnMoveLeft(InputAction.CallbackContext ctx)
-    {
-        if (ctx.started)
-        {
-            inputs.Remove(ctx.action.activeControl.name);
-            inputs.Add(ctx.action.activeControl.name);
-        }
-        if (ctx.canceled)
-        {
-            inputs.Remove(ctx.action.activeControl.name);
-        }
-    }
-    public void OnMoveRight(InputAction.CallbackContext ctx)
-    {
-        if (ctx.started)
-        {
-            inputs.Remove(ctx.action.activeControl.name);
-            inputs.Add(ctx.action.activeControl.name);
-        }
-        if (ctx.canceled)
-        {
-            inputs.Remove(ctx.action.activeControl.name);
-        }
-    }
-    public void OnMoveDown(InputAction.CallbackContext ctx)
-    {
-        if (ctx.started)
-        {
-            inputs.Remove(ctx.action.activeControl.name);
-            inputs.Add(ctx.action.activeControl.name);
-        }
-        if (ctx.canceled)
-        {
-            inputs.Remove(ctx.action.activeControl.name);
-        }
-    }
-    public void OnMoveUp(InputAction.CallbackContext ctx)
+    public void OnMoveDirectional(InputAction.CallbackContext ctx)
     {
         if (ctx.started)
         {

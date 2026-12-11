@@ -195,7 +195,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 912008654844121261}
         m_TargetAssemblyTypeName: FourDirTopDown, Assembly-CSharp
-        m_MethodName: OnMoveLeft
+        m_MethodName: OnMoveDirectional
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -211,7 +211,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 912008654844121261}
         m_TargetAssemblyTypeName: FourDirTopDown, Assembly-CSharp
-        m_MethodName: OnMoveRight
+        m_MethodName: OnMoveDirectional
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -227,7 +227,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 912008654844121261}
         m_TargetAssemblyTypeName: FourDirTopDown, Assembly-CSharp
-        m_MethodName: OnMoveUp
+        m_MethodName: OnMoveDirectional
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -243,7 +243,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 912008654844121261}
         m_TargetAssemblyTypeName: FourDirTopDown, Assembly-CSharp
-        m_MethodName: OnMoveDown
+        m_MethodName: OnMoveDirectional
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
