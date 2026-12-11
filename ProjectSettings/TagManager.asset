@@ -8,6 +8,7 @@ TagManager:
   - Enemy
   - ReturnPoint
   - LastSeen
+  - Bread
   layers:
   - Default
   - TransparentFX
