@@ -4,13 +4,13 @@ public class EventManager : MonoBehaviour
 {
     private BreadType scoreIncrease = BreadType.DoNotTouch;
     private bool shouldSave = false;
-    private string sceneChanged;
+    private bool sceneChanged;
     public event ScoreIncreaseEvent increaseScore;
     public event SaveScoreEvent saveScore;
     public event SceneChangeEvent sceneChange;
     public void PublishScoreIncreaseEvent(BreadType bread) => scoreIncrease = bread;
     public void PublishSaveScoreEvent() => shouldSave = true;
-    public void PublishSceneChangeEvent(string sceneName) => sceneChanged = sceneName;
+    public void PublishSceneChangeEvent() => sceneChanged = true;
     public void CheckScoreIncreaseEvent()
     {
         if (scoreIncrease != BreadType.DoNotTouch)
@@ -30,10 +30,10 @@ public class EventManager : MonoBehaviour
 
     public void CheckSceneChangeEvent()
     {
-        if (sceneChanged != "")
+        if (sceneChanged)
         {
-            sceneChange?.Invoke(sceneChanged);
-            sceneChanged = "";
+            sceneChange?.Invoke();
+            sceneChanged = false;
         }
     }
 }
@@ -41,4 +41,4 @@ public delegate void ScoreIncreaseEvent(BreadType bread);
 
 public delegate void SaveScoreEvent();
 
-public delegate void SceneChangeEvent(string sceneName);
+public delegate void SceneChangeEvent();

@@ -14,26 +14,32 @@ public class SceneChangeHandler : MonoBehaviour
     [SerializeField] private PointsSystem pointsSystem;
     [SerializeField] private LastScene lastSceneHolder;
     private EventManager events;
-
-    private void Update()
-    {
-        events.CheckSceneChangeEvent();
-    }
-
+    
+    
     private void OnEnable()
     {
         events = FindAnyObjectByType<EventManager>();
         events.sceneChange += SaveSceneName;
     }
+    private void Update()
+    {
+        events.CheckSceneChangeEvent();
+    }
+
     public void ChangeScene(string sceneName)
     {
         SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Single);
-        events.PublishSceneChangeEvent(sceneName);
+        events.PublishSceneChangeEvent();
     }
     public void ChangeSceneAndSaveScore(string sceneName)
     {
         events.PublishSaveScoreEvent();
         ChangeScene(sceneName);
+    }
+
+    public void ChangeToLatestScene()
+    {
+        ChangeScene(lastSceneHolder.lastScene);
     }
     public void EndingSceneChange()
     {
@@ -48,9 +54,9 @@ public class SceneChangeHandler : MonoBehaviour
         }
         pointsSystem.ResetTotal();
     }
-    private void SaveSceneName(string sceneName)
+    private void SaveSceneName()
     {
-        lastSceneHolder.lastScene = sceneName;
+        lastSceneHolder.lastScene = gameObject.scene.name;
     }
     public void QuitGame()
     {

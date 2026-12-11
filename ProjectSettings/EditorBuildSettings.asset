@@ -26,10 +26,10 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/JohanTest/JohanLevel1.unity
     guid: 8f5e5837ee13ea442ba847a46a61a350
-  - enabled: 0
+  - enabled: 1
     path: Assets/Scenes/JohanTest/JohanFail.unity
     guid: c4245a543cc456c44a30b4ffa131389f
-  - enabled: 0
+  - enabled: 1
     path: Assets/Scenes/JohanTest/JohanWin.unity
     guid: e916fa040c5caba49abbd246a14213dd
   - enabled: 1
