@@ -1,17 +1,41 @@
+using System;
 using UnityEngine;
 
-public class NewMonoBehaviourScript : MonoBehaviour
+public class ExitLevel: MonoBehaviour
 {
-    
-    public bool canLeave;
-    public bool playerNear; 
-    public void SetCanLeave(bool b)
+    private Interact playerInteract;
+    [SerializeField] private SceneChangeHandler sceneChangeHandler;
+    [SerializeField] private string nextSceneName;
+    private EventManager events;
+    public bool playerNear;
+
+    private void OnEnable()
     {
-        canLeave = b;
+        events = FindFirstObjectByType<EventManager>();
+        events.interactPress += LeaveLevel;
+        playerInteract = FindFirstObjectByType<Interact>();
+        playerInteract.SetExitInteract(true);
+    }
+
+    private void Update()
+    {
+        events.CheckInteractPressedEvent();
     }
 
     public void SetPlayerNear(bool b)
     {
         playerNear = b;
+    }
+
+    public void LeaveLevel()
+    {
+        if (playerNear)
+            sceneChangeHandler.ChangeSceneAndSaveScore(nextSceneName);
+    }
+
+    public void Ending()
+    {
+        if (playerNear)
+            sceneChangeHandler.EndingSceneChange();
     }
 }

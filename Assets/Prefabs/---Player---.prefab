@@ -151,7 +151,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FollowingCamera
   tf: {fileID: 869717134309694340}
---- !u!1 &5342329436159921938
+--- !u!1 &4830241698729936366
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -159,72 +159,37 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 3670068335191466534}
-  - component: {fileID: 7505944446498975484}
-  - component: {fileID: 8275180659136015001}
-  - component: {fileID: 912008654844121261}
-  - component: {fileID: 6613728876548497098}
-  - component: {fileID: 6137561861610451498}
-  - component: {fileID: 703664563959248289}
+  - component: {fileID: 638265823809374193}
+  - component: {fileID: 6024566316449711398}
   m_Layer: 9
-  m_Name: Body
-  m_TagString: Player
+  m_Name: PlayerInputs
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &3670068335191466534
+--- !u!4 &638265823809374193
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5342329436159921938}
+  m_GameObject: {fileID: 4830241698729936366}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 9042524099923471124}
-  - {fileID: 8926975361329864435}
-  - {fileID: 869717134309694340}
+  m_Children: []
   m_Father: {fileID: 8957282233280471255}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!50 &7505944446498975484
-Rigidbody2D:
-  serializedVersion: 5
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5342329436159921938}
-  m_BodyType: 0
-  m_Simulated: 1
-  m_UseFullKinematicContacts: 0
-  m_UseAutoMass: 0
-  m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
-  m_GravityScale: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_Interpolate: 0
-  m_SleepingMode: 1
-  m_CollisionDetection: 0
-  m_Constraints: 4
---- !u!114 &8275180659136015001
+--- !u!114 &6024566316449711398
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5342329436159921938}
+  m_GameObject: {fileID: 4830241698729936366}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
@@ -407,11 +372,117 @@ MonoBehaviour:
         m_CallState: 2
     m_ActionId: 4c5dcb0c-8759-4267-a6dd-c0bcb0792ff9
     m_ActionName: 'Player/MoveDown[/Keyboard/s,/Keyboard/downArrow]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: e37db1ba-8c6f-47ec-ab16-3f9491c66003
+    m_ActionName: 'ArrowKeys/MoveLeft[/Keyboard/leftArrow]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 9aa0a837-4f2c-4479-a1e7-130c45ca3336
+    m_ActionName: 'ArrowKeys/MoveRight[/Keyboard/rightArrow]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 6e1b23cb-3acd-4a20-bac2-5ab86d8a0099
+    m_ActionName: 'ArrowKeys/MoveUp[/Keyboard/upArrow]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 73c5dbd0-37f7-46e0-92da-396a91ece243
+    m_ActionName: 'ArrowKeys/MoveDown[/Keyboard/downArrow]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 5516262c-0558-48d8-98bc-8fc8b610e33b
+    m_ActionName: 'ArrowKeys/Distraction[/Keyboard/space]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 48039b5e-7625-47d3-928a-fd950fb0d4ce
+    m_ActionName: 'ArrowKeys/Sprint[/Keyboard/leftShift]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 338dffb0-3d0a-4265-b429-7fe79d33c799
+    m_ActionName: 'ArrowKeys/Look[/Mouse/delta,/Pen/delta]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: dec65899-4328-4b52-a3a4-e49dde088ea6
+    m_ActionName: 'ArrowKeys/Attack[/Mouse/leftButton,/Keyboard/enter]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 73506eeb-ffc2-4b92-8efd-1c59e7da31ec
+    m_ActionName: 'ArrowKeys/Interact[/Keyboard/e]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 051f0c5e-c8f6-4396-8251-c00673e9337f
+    m_ActionName: 'ArrowKeys/Move[/Keyboard/w,/Keyboard/upArrow,/Keyboard/s,/Keyboard/downArrow,/Keyboard/a,/Keyboard/leftArrow,/Keyboard/d,/Keyboard/rightArrow]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: 
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}
+--- !u!1 &5342329436159921938
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3670068335191466534}
+  - component: {fileID: 7505944446498975484}
+  - component: {fileID: 912008654844121261}
+  - component: {fileID: 6613728876548497098}
+  - component: {fileID: 6137561861610451498}
+  - component: {fileID: 703664563959248289}
+  m_Layer: 9
+  m_Name: Body
+  m_TagString: Player
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3670068335191466534
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5342329436159921938}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 9042524099923471124}
+  - {fileID: 8926975361329864435}
+  - {fileID: 869717134309694340}
+  m_Father: {fileID: 8957282233280471255}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!50 &7505944446498975484
+Rigidbody2D:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5342329436159921938}
+  m_BodyType: 0
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_GravityScale: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 4
 --- !u!114 &912008654844121261
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -742,5 +813,6 @@ Transform:
   m_Children:
   - {fileID: 3670068335191466534}
   - {fileID: 945489319919612442}
+  - {fileID: 638265823809374193}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
