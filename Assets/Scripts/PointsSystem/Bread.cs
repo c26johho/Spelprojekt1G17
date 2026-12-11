@@ -6,7 +6,7 @@ public class Bread : MonoBehaviour
 {
     [SerializeField] private BreadType breadType;
     private EventManager events;
-
+    
     private void Start()
     {
         UnityEventOnTrigger trigger = GetComponent<UnityEventOnTrigger>();
@@ -21,6 +21,7 @@ public class Bread : MonoBehaviour
     {
         return breadType;
     }
+    
 }
 public enum BreadType
 {
