@@ -1,0 +1,137 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1233149941 &-8563498349344195167
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Foley_Player_Movement_Footsteps_Wood-003_{-8563498349344195167}
+  m_AudioClip: {fileID: 8300000, guid: 7ddfa265550a4cd4e8be291f00c96d8b, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &-8555025079944138233
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Foley_Player_Movement_Footsteps_Wood-007_{-8555025079944138233}
+  m_AudioClip: {fileID: 8300000, guid: bca2fb28b1f0dd1469cc5f850ffb17f3, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &-6916608308427973745
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Foley_Player_Movement_Footsteps_Wood-009_{-6916608308427973745}
+  m_AudioClip: {fileID: 8300000, guid: 6da9a6c0fe133ea478a51d50c3873f98, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &-6409012100850155047
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Foley_Player_Movement_Footsteps_Wood-010_{-6409012100850155047}
+  m_AudioClip: {fileID: 8300000, guid: fd693c8f3cad69546a3246063aa6537a, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &-4229379056684143128
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Foley_Player_Movement_Footsteps_Wood-008_{-4229379056684143128}
+  m_AudioClip: {fileID: 8300000, guid: 1c1d5e87c3f6daa418127b197aa70301, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &-1298818806713546997
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Foley_Player_Movement_Footsteps_Wood-001_{-1298818806713546997}
+  m_AudioClip: {fileID: 8300000, guid: 721db68289ffe4f4faed4efb84a009d3, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &206963670136940519
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Foley_Player_Movement_Footsteps_Wood-005_{206963670136940519}
+  m_AudioClip: {fileID: 8300000, guid: 350f6dab90567034199751a2e5679d9f, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &5001765076617889360
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Foley_Player_Movement_Footsteps_Wood-002_{5001765076617889360}
+  m_AudioClip: {fileID: 8300000, guid: 2eb6cfe06e7010e43bb0a4ca0dc8b92f, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1233149941 &5526262957573237820
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Foley_Player_Movement_Footsteps_Wood-006_{5526262957573237820}
+  m_AudioClip: {fileID: 8300000, guid: 52c234b19c960a04897a456808def8e8, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
+--- !u!1307931743 &6418180475301049370
+AudioRandomContainer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: PlayerFootstepsWalk
+  m_Volume: -4.2
+  m_Pitch: 0
+  m_AutomaticTriggerTime: 0
+  m_LoopCount: 1
+  m_VolumeRandomizationRange: {x: -7.250757, y: 0}
+  m_PitchRandomizationRange: {x: -87.00908, y: 0}
+  m_AutomaticTriggerTimeRandomizationRange: {x: 0, y: 0}
+  m_LoopCountRandomizationRange: {x: 0, y: 0}
+  m_Elements:
+  - {fileID: -1298818806713546997}
+  - {fileID: 5001765076617889360}
+  - {fileID: -8563498349344195167}
+  - {fileID: 8288173845275350478}
+  - {fileID: 206963670136940519}
+  - {fileID: 5526262957573237820}
+  - {fileID: -8555025079944138233}
+  - {fileID: -4229379056684143128}
+  - {fileID: -6916608308427973745}
+  - {fileID: -6409012100850155047}
+  m_AvoidRepeatingLast: 0
+  m_PlaybackMode: 2
+  m_TriggerMode: 0
+  m_AutomaticTriggerMode: 1
+  m_LoopMode: 2
+  m_VolumeRandomizationEnabled: 1
+  m_PitchRandomizationEnabled: 1
+  m_AutomaticTriggerTimeRandomizationEnabled: 0
+  m_LoopCountRandomizationEnabled: 0
+--- !u!1233149941 &8288173845275350478
+AudioContainerElement:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Foley_Player_Movement_Footsteps_Wood-004_{8288173845275350478}
+  m_AudioClip: {fileID: 8300000, guid: 38832cfdd543ea840822621d0dd8058b, type: 3}
+  m_Volume: 0
+  m_Enabled: 1
