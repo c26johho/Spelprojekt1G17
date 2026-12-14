@@ -9,14 +9,14 @@ public class ExpandingText : MonoBehaviour
     [Tooltip("The time between each letter being written out to the player")]
     [SerializeField, Range(0, 1f)] private float timeBetweenLetters;
     
-    private TextMeshProUGUI text;
+    public TextMeshProUGUI textObject { get; private set; }
     private float timer;
     private bool active;
     
     private void Start()
     {
-        text = GetComponent<TextMeshProUGUI>();
-        text.maxVisibleCharacters = 0;
+        textObject = GetComponent<TextMeshProUGUI>();
+        textObject.maxVisibleCharacters = 0;
     }
 
     private void Update()
@@ -25,7 +25,7 @@ public class ExpandingText : MonoBehaviour
         {
             timer += Time.deltaTime;
             RollOutText(timer);
-            if (text.maxVisibleCharacters == text.text.Length)
+            if (textObject.maxVisibleCharacters == textObject.text.Length)
                 active = false;
         }
     }
@@ -46,23 +46,23 @@ public class ExpandingText : MonoBehaviour
         if (t >= timeBetweenLetters)
         {
             timer = 0;
-            if (text.text[text.maxVisibleCharacters].Equals(' ') ||
-                text.text[text.maxVisibleCharacters].Equals('"') &&
-                text.maxVisibleCharacters != text.text.Length)
-                text.maxVisibleCharacters++;
-            text.maxVisibleCharacters++;
+            if (textObject.text[textObject.maxVisibleCharacters].Equals(' ') ||
+                textObject.text[textObject.maxVisibleCharacters].Equals('"') &&
+                textObject.maxVisibleCharacters != textObject.text.Length)
+                textObject.maxVisibleCharacters++;
+            textObject.maxVisibleCharacters++;
         }
     }
 
     public void ResetVisibleCharacters()
     {
         active = true;
-        text.maxVisibleCharacters = 0;
+        textObject.maxVisibleCharacters = 0;
     }
 
     public void Skip()
     {
-        text.maxVisibleCharacters = text.text.Length;
+        textObject.maxVisibleCharacters = textObject.text.Length;
         active = false;
     }
 }

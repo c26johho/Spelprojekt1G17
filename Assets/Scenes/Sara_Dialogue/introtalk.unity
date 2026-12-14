@@ -752,10 +752,10 @@ PrefabInstance:
       objectReference: {fileID: 1371498247}
     - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
       propertyPath: 'dialogue.Array.data[0]'
-      value: "\u201CTerrible, just terrible\u2026\u201D \u201C... took him right
-        in front of me...\"  \u201C... doomed if I can\u2019t find another job\u2026\u201D
-        \u201C... I\u2019ve barely any shillings\u2026\u201D \u201C... starve before
-        winter\u2019s set in\u2026\u201D"
+      value: "\u201CTerrible, just terrible\u2026\u201D\\n\u201C... took him right
+        in front of me...\"\\n\u201C... doomed if I can\u2019t find another job\u2026\u201D\\n\u201C...
+        I\u2019ve barely any shillings\u2026\u201D\\n\u201C... starve before winter\u2019s
+        set in\u2026\u201D"
       objectReference: {fileID: 0}
     - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
       propertyPath: onEndDialogue.m_PersistentCalls.m_Calls.Array.data[0].m_Target

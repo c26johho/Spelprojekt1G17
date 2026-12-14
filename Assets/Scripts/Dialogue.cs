@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine.Events;
 using UnityEngine;
@@ -13,7 +14,12 @@ public class Dialogue : MonoBehaviour
     [SerializeField] private UnityEvent onEndDialogue;
 
     private int currentIndex = -1;
-
+    private ExpandingText expanding;
+    private void OnEnable()
+    {
+        nextButton.onClick.AddListener(FillText);
+        expanding = textBox.GetComponent<ExpandingText>();
+    }
 
     public void NextDialogue()
     {
@@ -39,5 +45,10 @@ public class Dialogue : MonoBehaviour
             currentIndex = -1;
             nextButton?.onClick.RemoveListener(NextDialogue);
         }
+    }
+
+    private void FillText()
+    {
+        expanding.Skip();
     }
 }
