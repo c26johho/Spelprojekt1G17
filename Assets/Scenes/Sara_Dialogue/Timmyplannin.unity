@@ -337,6 +337,51 @@ PrefabInstance:
       propertyPath: m_Name
       value: Dialogue
       objectReference: {fileID: 0}
+    - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
+      propertyPath: textBox
+      value: 
+      objectReference: {fileID: 2128355804}
+    - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
+      propertyPath: nextButton
+      value: 
+      objectReference: {fileID: 1822356616}
+    - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
+      propertyPath: dialogue.Array.size
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
+      propertyPath: 'dialogue.Array.data[0]'
+      value: "Timothy: To feed so many people\u2026 I\u2019ll need a proper plan.
+        I haven\u2019t nearly enough coin to pay for all of us."
+      objectReference: {fileID: 0}
+    - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
+      propertyPath: 'dialogue.Array.data[1]'
+      value: "... Pinching it is, then. Not like it\u2019s the first time. But from
+        where?"
+      objectReference: {fileID: 0}
+    - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
+      propertyPath: 'dialogue.Array.data[2]'
+      value: "Right! The bakeries up north. \u2019Course, there\u2019ll be people
+        in there. Doubt they\u2019re just going to let me march up there and nick
+        the loaves from the ovens. I\u2019ll have to watch out."
+      objectReference: {fileID: 0}
+    - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
+      propertyPath: 'dialogue.Array.data[3]'
+      value: "Right! The bakeries up north. \u2019Course, there\u2019ll be people
+        in there. Doubt they\u2019re just going to let me march up there and nick
+        the loaves from the ovens. I\u2019ll have to watch out."
+      objectReference: {fileID: 0}
+    - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
+      propertyPath: 'dialogue.Array.data[4]'
+      value: "If I am quick and nimble enough\u2026 I should be able to pinch a few
+        loaves \u2018fore they notice anything. It\u2019ll be tough, all right. But
+        I\u2019m no coward."
+      objectReference: {fileID: 0}
+    - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
+      propertyPath: 'dialogue.Array.data[5]'
+      value: "Right, then. I\u2019ll need my satchel and firecrackers. Then, I\u2019ll
+        be off."
+      objectReference: {fileID: 0}
     - target: {fileID: 5551241757291883817, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
       propertyPath: m_LocalPosition.x
       value: -110.4234
@@ -398,6 +443,44 @@ PrefabInstance:
     - target: {fileID: 2481587652522499144, guid: 53db52cdeb0139149abf39af49186767, type: 3}
       propertyPath: m_Name
       value: DialogueCanvas
+      objectReference: {fileID: 0}
+    - target: {fileID: 4886980200659874714, guid: 53db52cdeb0139149abf39af49186767, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 821
+      objectReference: {fileID: 0}
+    - target: {fileID: 4886980200659874714, guid: 53db52cdeb0139149abf39af49186767, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -512
+      objectReference: {fileID: 0}
+    - target: {fileID: 4968117565633083220, guid: 53db52cdeb0139149abf39af49186767, type: 3}
+      propertyPath: timeBetweenLetters
+      value: 0.038
+      objectReference: {fileID: 0}
+    - target: {fileID: 5881584831353485455, guid: 53db52cdeb0139149abf39af49186767, type: 3}
+      propertyPath: m_margin.x
+      value: -858.8462
+      objectReference: {fileID: 0}
+    - target: {fileID: 5881584831353485455, guid: 53db52cdeb0139149abf39af49186767, type: 3}
+      propertyPath: m_margin.z
+      value: -852.8329
+      objectReference: {fileID: 0}
+    - target: {fileID: 5881584831353485455, guid: 53db52cdeb0139149abf39af49186767, type: 3}
+      propertyPath: m_VerticalAlignment
+      value: 512
+      objectReference: {fileID: 0}
+    - target: {fileID: 6851117440300904816, guid: 53db52cdeb0139149abf39af49186767, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6851117440300904816, guid: 53db52cdeb0139149abf39af49186767, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -199
+      objectReference: {fileID: 0}
+    - target: {fileID: 8532144848338903360, guid: 53db52cdeb0139149abf39af49186767, type: 3}
+      propertyPath: m_text
+      value: 'Proceed
+
+'
       objectReference: {fileID: 0}
     - target: {fileID: 8626424438255401377, guid: 53db52cdeb0139149abf39af49186767, type: 3}
       propertyPath: m_Pivot.x
@@ -492,6 +575,28 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 8626424438255401377, guid: 53db52cdeb0139149abf39af49186767, type: 3}
   m_PrefabInstance: {fileID: 1107766044}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1822356616 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 371001386845367481, guid: 53db52cdeb0139149abf39af49186767, type: 3}
+  m_PrefabInstance: {fileID: 1107766044}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+--- !u!114 &2128355804 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5881584831353485455, guid: 53db52cdeb0139149abf39af49186767, type: 3}
+  m_PrefabInstance: {fileID: 1107766044}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
