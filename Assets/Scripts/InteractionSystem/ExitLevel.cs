@@ -22,11 +22,6 @@ public class ExitLevel: MonoBehaviour
         playerInteract = FindFirstObjectByType<Interact>();
     }
 
-    private void Update()
-    {
-        events.CheckInteractPressedEvent();
-    }
-
     public void SetPlayerNear(bool b)
     {
         playerNear = b;

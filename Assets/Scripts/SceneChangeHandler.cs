@@ -21,10 +21,6 @@ public class SceneChangeHandler : MonoBehaviour
         events = FindAnyObjectByType<EventManager>();
         events.sceneChange += SaveSceneName;
     }
-    private void Update()
-    {
-        events.CheckSceneChangeEvent();
-    }
 
     public void ChangeScene(string sceneName)
     {

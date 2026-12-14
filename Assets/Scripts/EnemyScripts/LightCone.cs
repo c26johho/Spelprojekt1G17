@@ -43,7 +43,6 @@ public class LightCone : MonoBehaviour
     [Header("Control values for detection. \n---DO NOT TOUCH---")] 
     [SerializeField] private float detectionTimer;
     [SerializeField] private float graceTimer;
-
     public float facingDirection { get; private set; }
     private bool canSeePlayer = false;
     private bool isChasing;

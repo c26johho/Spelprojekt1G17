@@ -155,7 +155,8 @@ public class EnemyMovementHandler : MonoBehaviour
             {
                 if (cone.facingDirection == orgDir)
                 {
-                    turning = StartCoroutine(cone.TurnFacingDirection(cone.facingDirection + 90, cone.GetSearchSpeed));
+                    turning = StartCoroutine(cone.TurnFacingDirection(cone.facingDirection + leftTurn, cone.GetSearchSpeed));
+                    Debug.Log("Should start turning left");
                 }
                 yield return null;
             }
@@ -163,11 +164,13 @@ public class EnemyMovementHandler : MonoBehaviour
             {
                 if (cone.facingDirection == orgDir + leftTurn)
                 {
-                    turning = StartCoroutine(cone.TurnFacingDirection(cone.facingDirection - 180, cone.GetSearchSpeed  * 2));
+                    Debug.Log("Should start turning right");
+                    turning = StartCoroutine(cone.TurnFacingDirection(cone.facingDirection + rightTurn, cone.GetSearchSpeed  * 2));
                 }
                 yield return null;
 
             }
+            Debug.LogWarning(searchTimer);
         }
         if (searchTimer <= 0)
         {

@@ -30,8 +30,6 @@ public class PointsTracker : MonoBehaviour
 
     private void Update()
     {
-        events.CheckScoreIncreaseEvent();
-        events.CheckSaveScoreEvent();
         textObject.text = points.currentLevelPoints.ToString();
     }
 }
