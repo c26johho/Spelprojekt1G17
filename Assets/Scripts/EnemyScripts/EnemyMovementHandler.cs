@@ -56,9 +56,8 @@ public class EnemyMovementHandler : MonoBehaviour
         {
             searching = StartCoroutine(TurnToSearch());
         }
-
-
         inspectorState = state;
+        
     }
 
     private void FixedUpdate()
