@@ -48,10 +48,7 @@ MonoBehaviour:
   textBox: {fileID: 0}
   nextButton: {fileID: 0}
   dialogue:
-  - "\u201CTerrible, just terrible\u2026\u201D \u201C... took him right in front
-    of me...\"  \u201C... doomed if I can\u2019t find another job\u2026\u201D \u201C...
-    I\u2019ve barely any shillings\u2026\u201D \u201C... starve before winter\u2019s
-    set in\u2026\u201D"
+  - 
   - Test
   - End
   onStartDialogue:
