@@ -1,31 +1,37 @@
 fileFormatVersion: 2
-guid: b61293f98d92cb74dab880d4f98a4969
+guid: aa121cdd3a949054780062a9519923be
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 5964871326049070172
-    second: ServingtonWalkFrontSpriteSheet_0
+      213: -2556922103835161338
+    second: TimothySprintSideSpriteSheet_0
   - first:
-      213: -7316901611018694644
-    second: ServingtonWalkFrontSpriteSheet_1
+      213: 5013459070875732639
+    second: TimothySprintSideSpriteSheet_1
   - first:
-      213: 1543668260265674879
-    second: ServingtonWalkFrontSpriteSheet_2
+      213: -4326267769536198110
+    second: TimothySprintSideSpriteSheet_2
   - first:
-      213: 6715286831456340703
-    second: ServingtonWalkFrontSpriteSheet_3
+      213: 5461028583144100331
+    second: TimothySprintSideSpriteSheet_3
   - first:
-      213: 2663572835162214560
-    second: ServingtonWalkFrontSpriteSheet_4
+      213: 8029273648380337917
+    second: TimothySprintSideSpriteSheet_4
   - first:
-      213: 7048237020486891081
-    second: ServingtonWalkFrontSpriteSheet_5
+      213: 7149370943261128043
+    second: TimothySprintSideSpriteSheet_5
   - first:
-      213: 8783260919367925906
-    second: ServingtonWalkFrontSpriteSheet_6
+      213: -8023580153132003087
+    second: TimothySprintSideSpriteSheet_6
   - first:
-      213: -4808946085205265146
-    second: ServingtonWalkFrontSpriteSheet_7
+      213: 1978149072503498373
+    second: TimothySprintSideSpriteSheet_7
+  - first:
+      213: -344570789990317665
+    second: TimothySprintSideSpriteSheet_8
+  - first:
+      213: -8214557251282438359
+    second: TimothySprintSideSpriteSheet_9
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -121,7 +127,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: ServingtonWalkFrontSpriteSheet_0
+      name: TimothySprintSideSpriteSheet_0
       rect:
         serializedVersion: 2
         x: 0
@@ -136,14 +142,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: c5c61182eda77c250800000000000000
-      internalID: 5964871326049070172
+      spriteID: 60d8f8ac4ecf38cd0800000000000000
+      internalID: -2556922103835161338
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ServingtonWalkFrontSpriteSheet_1
+      name: TimothySprintSideSpriteSheet_1
       rect:
         serializedVersion: 2
         x: 512
@@ -158,14 +164,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: c005fba50c4257a90800000000000000
-      internalID: -7316901611018694644
+      spriteID: f9a02876672639540800000000000000
+      internalID: 5013459070875732639
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ServingtonWalkFrontSpriteSheet_2
+      name: TimothySprintSideSpriteSheet_2
       rect:
         serializedVersion: 2
         x: 1024
@@ -180,14 +186,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: f784e20aa163c6510800000000000000
-      internalID: 1543668260265674879
+      spriteID: 22ac299926206f3c0800000000000000
+      internalID: -4326267769536198110
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ServingtonWalkFrontSpriteSheet_3
+      name: TimothySprintSideSpriteSheet_3
       rect:
         serializedVersion: 2
         x: 1536
@@ -202,14 +208,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: fda40d94bcd713d50800000000000000
-      internalID: 6715286831456340703
+      spriteID: be11f86009879cb40800000000000000
+      internalID: 5461028583144100331
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ServingtonWalkFrontSpriteSheet_4
+      name: TimothySprintSideSpriteSheet_4
       rect:
         serializedVersion: 2
         x: 2048
@@ -224,14 +230,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 0a05931a169e6f420800000000000000
-      internalID: 2663572835162214560
+      spriteID: dfe5d10a7d5bd6f60800000000000000
+      internalID: 8029273648380337917
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ServingtonWalkFrontSpriteSheet_5
+      name: TimothySprintSideSpriteSheet_5
       rect:
         serializedVersion: 2
         x: 2560
@@ -246,14 +252,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 946f0ea1a3e50d160800000000000000
-      internalID: 7048237020486891081
+      spriteID: b6534907efaa73360800000000000000
+      internalID: 7149370943261128043
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ServingtonWalkFrontSpriteSheet_6
+      name: TimothySprintSideSpriteSheet_6
       rect:
         serializedVersion: 2
         x: 3072
@@ -268,14 +274,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 2900f7c354964e970800000000000000
-      internalID: 8783260919367925906
+      spriteID: 1f051b98c5486a090800000000000000
+      internalID: -8023580153132003087
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ServingtonWalkFrontSpriteSheet_7
+      name: TimothySprintSideSpriteSheet_7
       rect:
         serializedVersion: 2
         x: 3584
@@ -290,8 +296,52 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 605b55fa301334db0800000000000000
-      internalID: -4808946085205265146
+      spriteID: 586e65bc91cc37b10800000000000000
+      internalID: 1978149072503498373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TimothySprintSideSpriteSheet_8
+      rect:
+        serializedVersion: 2
+        x: 4096
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f91c6ae21b6d73bf0800000000000000
+      internalID: -344570789990317665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TimothySprintSideSpriteSheet_9
+      rect:
+        serializedVersion: 2
+        x: 4608
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 927733ad3b7000e80800000000000000
+      internalID: -8214557251282438359
       vertices: []
       indices: 
       edges: []
@@ -300,7 +350,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 5b1fb2d8bc6a2dd4f9c9ea422644fe9c
+    spriteID: 956c3b7c4fefb224b850aa9ef6f9c49f
     internalID: 0
     vertices: []
     indices: 
@@ -310,16 +360,18 @@ TextureImporter:
     spriteCustomMetadata:
       entries:
       - key: SpriteEditor.SliceSettings
-        value: '{"sliceOnImport":false,"gridCellCount":{"x":8.0,"y":1.0},"gridSpriteSize":{"x":512.0,"y":512.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":10.0,"y":1.0},"gridSpriteSize":{"x":512.0,"y":512.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      ServingtonWalkFrontSpriteSheet_0: 5964871326049070172
-      ServingtonWalkFrontSpriteSheet_1: -7316901611018694644
-      ServingtonWalkFrontSpriteSheet_2: 1543668260265674879
-      ServingtonWalkFrontSpriteSheet_3: 6715286831456340703
-      ServingtonWalkFrontSpriteSheet_4: 2663572835162214560
-      ServingtonWalkFrontSpriteSheet_5: 7048237020486891081
-      ServingtonWalkFrontSpriteSheet_6: 8783260919367925906
-      ServingtonWalkFrontSpriteSheet_7: -4808946085205265146
+      TimothySprintSideSpriteSheet_0: -2556922103835161338
+      TimothySprintSideSpriteSheet_1: 5013459070875732639
+      TimothySprintSideSpriteSheet_2: -4326267769536198110
+      TimothySprintSideSpriteSheet_3: 5461028583144100331
+      TimothySprintSideSpriteSheet_4: 8029273648380337917
+      TimothySprintSideSpriteSheet_5: 7149370943261128043
+      TimothySprintSideSpriteSheet_6: -8023580153132003087
+      TimothySprintSideSpriteSheet_7: 1978149072503498373
+      TimothySprintSideSpriteSheet_8: -344570789990317665
+      TimothySprintSideSpriteSheet_9: -8214557251282438359
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
