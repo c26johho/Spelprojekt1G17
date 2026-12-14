@@ -5,7 +5,6 @@ using UnityEngine.InputSystem;
 public class Interact : MonoBehaviour
 {
     private EventManager events;
-    private bool doorInteract, itemInteract, exitInteract;
 
     private void OnEnable()
     {
@@ -15,22 +14,7 @@ public class Interact : MonoBehaviour
     public void PlayerInteract(InputAction.CallbackContext ctx)
     {
         if (!ctx.started) return;
-        if (exitInteract)
-        {
-            events.PublishInteractPressedEvent();
-        }
-        else if (itemInteract)
-        {
-            Debug.Log("Item");
-        }
-        else if (doorInteract)
-        {
-            Debug.Log("Door");
-        }
+        events.PublishInteractPressedEvent();
     }
 
-    public void SetExitInteract(bool b)
-    {
-        exitInteract = b;
-    }
 }

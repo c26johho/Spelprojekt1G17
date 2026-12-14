@@ -34,8 +34,6 @@ public class Dialogue : MonoBehaviour
         
         // Move to the next item in the list of dialogue-lines
         currentIndex++;
-        Debug.Log(currentIndex);
-        Debug.Log(dialogue.Count + "Dialogue Count");
         // If we're not at the end of the list yet: update text in text-box
         if (currentIndex < dialogue.Count)
         {

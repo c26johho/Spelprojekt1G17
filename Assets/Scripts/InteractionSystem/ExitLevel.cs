@@ -20,7 +20,6 @@ public class ExitLevel: MonoBehaviour
         events = FindFirstObjectByType<EventManager>();
         events.interactPress += LeaveLevel;
         playerInteract = FindFirstObjectByType<Interact>();
-        playerInteract.SetExitInteract(true);
     }
 
     private void Update()
@@ -39,13 +38,7 @@ public class ExitLevel: MonoBehaviour
         {
             if (!finalLevel)
                 sceneChangeHandler.ChangeSceneAndSaveScore(nextSceneName);
-            else Ending();
+            else sceneChangeHandler.EndingSceneChange();
         }
-    }
-
-    private void Ending()
-    {
-        if (playerNear)
-            sceneChangeHandler.EndingSceneChange();
     }
 }

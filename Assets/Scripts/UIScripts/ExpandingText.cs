@@ -58,6 +58,8 @@ public class ExpandingText : MonoBehaviour
     {
         active = true;
         textObject.maxVisibleCharacters = 0;
+        Debug.Log(active + " status of active");
+        Debug.Log(textObject.maxVisibleCharacters + " amount of visibleCharacters");
     }
 
     public void Skip()
