@@ -745,12 +745,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   cone: {fileID: 7977520726862415574}
+  animator: {fileID: 8724771430241838081}
   pathfinding:
     chaseSpeed: 1.26
     returnSpeed: 1.11
   railMovement:
     speed: 0.53
     path: {fileID: 0}
+  sprites:
+    upSprite: {fileID: 3669977199640464281, guid: ada9d7fdad53b144b8c33c60adb87aaa, type: 3}
+    downSprite: {fileID: -8841442187220976997, guid: ada9d7fdad53b144b8c33c60adb87aaa, type: 3}
+    sideSprite: {fileID: 8993535629870984871, guid: ada9d7fdad53b144b8c33c60adb87aaa, type: 3}
   inspectorState: 0
   facingDirection: 0
   playerSpotted:

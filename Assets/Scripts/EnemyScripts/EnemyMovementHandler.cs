@@ -13,16 +13,19 @@ public class EnemyMovementHandler : MonoBehaviour
     public AILerp aiLerp { get; private set; }
     public  AIDestinationSetter aiDest { get; private set; }
     [SerializeField] private LightCone cone;
-
+    [SerializeField] private Animator animator;
     public Pathfinding pathfinding;
     public Rail railMovement;
+    public Sprites sprites;
     public ChaseState state { get; private set; }
     public ChaseState inspectorState;
     public FacingDirection facingDirection;
     private float searchTimer;
     private bool isChasing;
     private Coroutine searching, turning;
+    private SpriteRenderer sprite;
 
+    
     public UnityEvent playerSpotted;
     private void Awake()
     {
@@ -37,6 +40,7 @@ public class EnemyMovementHandler : MonoBehaviour
     private void Start()
     {
         playerSpotted.AddListener(OnPlayerSpotted);
+        sprite = animator.gameObject.GetComponent<SpriteRenderer>();
     }
 
     private void Update()
@@ -58,7 +62,8 @@ public class EnemyMovementHandler : MonoBehaviour
             searching = StartCoroutine(TurnToSearch());
         }
         inspectorState = state;
-        
+        AnimationUpdate();
+        facingDirection = GetFacingDirectionFromDeg(cone.facingDirection);
     }
 
     private void FixedUpdate()
@@ -70,6 +75,40 @@ public class EnemyMovementHandler : MonoBehaviour
             }
     }
 
+    private void AnimationUpdate()
+    {
+        animator.SetFloat("velocityX", GetVelocity().x);
+        if (GetVelocity().x < 0)
+        {
+            sprite.flipX = true;
+        }
+        else sprite.flipX = false;
+        animator.SetFloat("velocityY", GetVelocity().y);
+        if (GetVelocity().Equals(Vector2.zero))
+            animator.SetBool("notMoving", true);
+        else animator.SetBool("notMoving", false);
+        if (animator.GetBool("notMoving"))
+        {
+            switch (facingDirection)
+            {
+                case FacingDirection.Up:
+                    sprite.sprite = sprites.upSprite;
+                    break;
+                case FacingDirection.Down:
+                    sprite.sprite = sprites.downSprite;
+                    break;
+                default :
+                    sprite.sprite = sprites.sideSprite;
+                    break;
+            }
+
+            if (facingDirection == FacingDirection.Left)
+            {
+                sprite.flipX = true;
+            }
+            else sprite.flipX = false;
+        }
+    }
     private void OnPlayerSpotted()
     {
         isChasing = true;
@@ -158,7 +197,7 @@ public class EnemyMovementHandler : MonoBehaviour
             }
             else if (searchTimer < 4f && searchTimer >= 2f)
             {
-                if (cone.facingDirection == orgDir)
+                if (cone.facingDirection.Equals(orgDir))
                 {
                     turning = StartCoroutine(cone.TurnFacingDirection(cone.facingDirection + leftTurn, cone.GetSearchSpeed));
                 }
@@ -166,13 +205,14 @@ public class EnemyMovementHandler : MonoBehaviour
             }
             else
             {
-                if (cone.facingDirection == orgDir + leftTurn)
+                if (cone.facingDirection.Equals(orgDir + leftTurn))
                 {
                     turning = StartCoroutine(cone.TurnFacingDirection(cone.facingDirection + rightTurn, cone.GetSearchSpeed  * 2));
                 }
                 yield return null;
-
             }
+
+            facingDirection = GetFacingDirectionFromDeg(cone.facingDirection);
         }
         if (searchTimer <= 0)
         {
@@ -284,27 +324,69 @@ public class EnemyMovementHandler : MonoBehaviour
 
         return facingDirection;
     }
-    public float GetMoveDir()
+    private Vector2 GetMoveDir()
     {
         if (state == ChaseState.Patrolling)
         {
-            return DirToDeg(railM.faceDir); ;
-        }
-        else if (state == ChaseState.Searching)
-        {
-            
+            return railM.direction;
         }
         else
         {
-            return DirToDeg(GetLerpDir());
+            GetLerpDir();
+            switch (facingDirection)
+            {
+                case FacingDirection.Right:
+                    return new Vector2(1, 0);
+                case FacingDirection.Left:
+                    return new Vector2(-1, 0);
+                case FacingDirection.Up:
+                    return new Vector2(0, 1);
+                case FacingDirection.Down:
+                    return new Vector2(0, -1);
+                default:
+                    return new Vector2(0, 0);
+            }
         }
-
-        return DirToDeg(facingDirection);
     }
 
+    private FacingDirection GetFacingDirectionFromDeg(float deg)
+    {
+        deg %= 360;
+        if (deg < 45 && deg > 315)
+        {
+            return FacingDirection.Up;
+        }
+
+        if (deg >= 45 && deg <= 135)
+        {
+            return FacingDirection.Left;
+        }
+
+        if (deg > 135 && deg < 215)
+        {
+            return FacingDirection.Down;
+        }
+
+        return FacingDirection.Right;
+    }
     public bool GetIsChasing()
     {
         return isChasing;
+    }
+
+    private Vector2 GetVelocity()
+    {
+        if (state == ChaseState.Patrolling)
+        {
+            return GetMoveDir() * railMovement.speed;
+        }
+
+        if (state == ChaseState.Returning)
+        {
+            return GetMoveDir() * pathfinding.returnSpeed;
+        }
+        return GetMoveDir() * pathfinding.chaseSpeed;
+        
     }
     [Serializable]
     public class Pathfinding
@@ -322,7 +404,14 @@ public class EnemyMovementHandler : MonoBehaviour
                  "Set 'Loop' in the LineRenderer component to make the object move in a closed loop.")]
         [SerializeField] public LineRenderer path;
     }
-    
+
+    [Serializable]
+    public class Sprites
+    {
+        [SerializeField] public Sprite upSprite;
+        [SerializeField] public Sprite downSprite;
+        [SerializeField] public Sprite sideSprite;
+    }
 }
 
 public enum ChaseState
