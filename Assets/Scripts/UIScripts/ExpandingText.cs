@@ -46,9 +46,23 @@ public class ExpandingText : MonoBehaviour
         if (t >= timeBetweenLetters)
         {
             timer = 0;
-            if (text.text[text.maxVisibleCharacters].Equals(' '))
+            if (text.text[text.maxVisibleCharacters].Equals(' ') ||
+                text.text[text.maxVisibleCharacters].Equals('"') &&
+                text.maxVisibleCharacters != text.text.Length)
                 text.maxVisibleCharacters++;
             text.maxVisibleCharacters++;
         }
+    }
+
+    public void ResetVisibleCharacters()
+    {
+        active = true;
+        text.maxVisibleCharacters = 0;
+    }
+
+    public void Skip()
+    {
+        text.maxVisibleCharacters = text.text.Length;
+        active = false;
     }
 }
