@@ -10,9 +10,11 @@ public class Dialogue : MonoBehaviour
     [SerializeField] private Button nextButton;
     [SerializeField] List<string> dialogue;
 
+    [Header("Text for last button")] 
+    [SerializeField] private string lastButtonText;
+    [Header("Events")]
     [SerializeField] private UnityEvent onStartDialogue;
     [SerializeField] private UnityEvent onEndDialogue;
-
     private int currentIndex = -1;
     private ExpandingText expanding;
     private void OnEnable()
@@ -32,10 +34,17 @@ public class Dialogue : MonoBehaviour
         
         // Move to the next item in the list of dialogue-lines
         currentIndex++;
+        Debug.Log(currentIndex);
+        Debug.Log(dialogue.Count + "Dialogue Count");
         // If we're not at the end of the list yet: update text in text-box
         if (currentIndex < dialogue.Count)
         {
             textBox.text = dialogue[currentIndex];
+            if (currentIndex == dialogue.Count - 1)
+            {
+                TMPro.TextMeshProUGUI buttonText = nextButton.GetComponentInChildren<TMPro.TextMeshProUGUI>();
+                buttonText.text = lastButtonText;
+            }
         }
         // If we are at the end of the list: run the onEndDialogue-event, reset the index (so that the dialogue can be restarted) and remove this dialog from the next-button
         else
