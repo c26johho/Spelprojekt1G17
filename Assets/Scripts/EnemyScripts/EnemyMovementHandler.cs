@@ -49,10 +49,11 @@ public class EnemyMovementHandler : MonoBehaviour
             }
             else
             {
-                searching = StartCoroutine(TurnToSearch());
+                if (cone.facingDirection % 90 == 0)
+                    searching = StartCoroutine(TurnToSearch());
             }
         }
-        else if (state == ChaseState.Distracted && aiLerp.reachedDestination)
+        else if (state == ChaseState.Distracted && aiLerp.reachedDestination && cone.facingDirection % 90 == 0)
         {
             searching = StartCoroutine(TurnToSearch());
         }
@@ -83,8 +84,12 @@ public class EnemyMovementHandler : MonoBehaviour
         if (searching != null)
         {
             StopCoroutine(searching);
+            searching = null;
             if (turning != null)
+            {
                 StopCoroutine(turning);
+                turning = null;
+            }
         }
         if (newTarget.gameObject.CompareTag("Player"))
         {
@@ -156,7 +161,6 @@ public class EnemyMovementHandler : MonoBehaviour
                 if (cone.facingDirection == orgDir)
                 {
                     turning = StartCoroutine(cone.TurnFacingDirection(cone.facingDirection + leftTurn, cone.GetSearchSpeed));
-                    Debug.Log("Should start turning left");
                 }
                 yield return null;
             }
@@ -164,13 +168,11 @@ public class EnemyMovementHandler : MonoBehaviour
             {
                 if (cone.facingDirection == orgDir + leftTurn)
                 {
-                    Debug.Log("Should start turning right");
                     turning = StartCoroutine(cone.TurnFacingDirection(cone.facingDirection + rightTurn, cone.GetSearchSpeed  * 2));
                 }
                 yield return null;
 
             }
-            Debug.LogWarning(searchTimer);
         }
         if (searchTimer <= 0)
         {
