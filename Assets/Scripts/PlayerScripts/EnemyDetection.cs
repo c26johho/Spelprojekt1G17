@@ -36,7 +36,6 @@ public class EnemyDetection : MonoBehaviour
 
     private void Rays()
     {
-        RaycastHit2D[] rays;
         foreach (KeyValuePair<GameObject, EnemyMovementHandler> enemy in enemiesInRange)
         {
             RaycastHit2D ray = Physics2D.Raycast(

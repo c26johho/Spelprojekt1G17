@@ -1,27 +1,47 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
+using Pathfinding;
 using UnityEngine;
 
-public class ItemInteract : MonoBehaviour, IInteractable
+public class HideInItem : MonoBehaviour
 {
 
     [SerializeField] private GameObject playerObject;
     [SerializeField] private SpriteRenderer sprite;
     [SerializeField] private bool playerCanHide;
-    public bool playerNear, playerHidden;
+    public bool playerNear, playerHidden, enemySeesPlayer;
     private EventManager events;
+    private List<AIDestinationSetter> enemies;
     private void OnEnable()
     {
+        enemies = new List<AIDestinationSetter>();
         playerHidden = false;
         events = FindFirstObjectByType<EventManager>();
+        enemies = GameObject.Find("---Enemies---")
+            .GetComponentsInChildren<AIDestinationSetter>()
+            .ToList();
     }
 
     private void Start()
     {
-        Debug.Log(playerCanHide);
         if (playerCanHide)
         {
             events.interactPress += HidePlayer;
         }
+    }
+
+    private void Update()
+    {
+        if (playerNear)
+            foreach (var enemyDest in enemies)
+            {
+                if (enemyDest.target != null &&
+                    enemyDest.target.CompareTag("Player"))
+                {
+                    enemySeesPlayer = true;
+                }
+            }
     }
 
     private void OnDisable()
@@ -36,7 +56,7 @@ public class ItemInteract : MonoBehaviour, IInteractable
 
     private void HidePlayer()
     {
-        if (playerNear || playerHidden)
+        if ( !enemySeesPlayer && (playerNear || playerHidden))
         {
             playerObject.SetActive(playerHidden);
             playerHidden = !playerHidden;
@@ -50,12 +70,10 @@ public class ItemInteract : MonoBehaviour, IInteractable
             }
         }
     }
-    public void Interact()
-    {
-        Debug.Log("This is an item");
-    }
     public string GetPrompt()
     {
-        return "";
+        if (enemySeesPlayer)
+            return "Unavailable, player is spotted!";
+        return "Press [E] to Hide";
     }
 }

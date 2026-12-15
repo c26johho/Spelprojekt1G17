@@ -33,7 +33,6 @@ public class FourDirTopDown : MonoBehaviour
     private Rigidbody2D rb;
     private Vector2 moveInput;
     private Vector2 inputDirection;
-    private string animationDirection;
     private bool isSprinting;
     public bool staminaDepleted { get; private set; }
     private float currentStamina, rechargeTimer;
@@ -69,7 +68,6 @@ public class FourDirTopDown : MonoBehaviour
     private void Update()
     {
         UpdateSprintStamina();
-        Debug.Log(rb.linearVelocity);
     }
 
     private void AnimationUpdate()
@@ -109,36 +107,6 @@ public class FourDirTopDown : MonoBehaviour
             default:
                 return Vector2.zero;
         }
-    }
-    private Vector2 GetDirection(Vector2 input)
-    {
-        Vector2 moveDirection = Vector2.zero;
-        //Up
-        if (input.y > 0)
-        {
-            animationDirection = "Up";
-            moveDirection = new Vector2(0, 1);
-        }
-        //Down
-        else if (input.y < 0)
-        {
-            animationDirection = "Down";
-            moveDirection = new Vector2(0, -1);
-        }
-        //Right
-        else if (input.x > 0)
-        {
-            animationDirection = "Right";
-            moveDirection = new Vector2(1, 0);
-        }
-        //Left
-        else if (input.x < 0)
-        {
-            animationDirection = "Left";
-            moveDirection = new Vector2(-1, 0);
-        }
-
-        return moveDirection;
     }
 
     public void Sprint(InputAction.CallbackContext context)

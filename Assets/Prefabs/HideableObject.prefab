@@ -138,6 +138,7 @@ MonoBehaviour:
   playerObject: {fileID: 0}
   sprite: {fileID: 2172887289967779030}
   playerCanHide: 1
+  enemies: {fileID: 3774365666412624785, guid: 0191116b9a8f85345a3409efd09df8c3, type: 3}
   playerNear: 0
   playerHidden: 0
 --- !u!1 &2158362784570669401
