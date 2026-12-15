@@ -48,13 +48,18 @@ public class AudioLayerManager : MonoBehaviour
 	[Pure]
 	private bool IsIntense()
 	{
+		if (enemies == null)
+		{
+			return false;
+		}
+
 		return enemies
 			.Any(enemy => states.Contains(enemy.state));
 	}
 
 	private void Update()
 	{
-		if (manual)
+		if (manual || !music || !layer)
 		{
 			return;
 		}
@@ -81,7 +86,7 @@ public class AudioLayerManager : MonoBehaviour
 
 	private void OnGUI()
 	{
-		if (!showDebugUi)
+		if (!showDebugUi || !layer)
 		{
 			return;
 		}
