@@ -268,12 +268,16 @@ PrefabInstance:
       value: DialogueCanvas
       objectReference: {fileID: 0}
     - target: {fileID: 4886980200659874714, guid: 53db52cdeb0139149abf39af49186767, type: 3}
+      propertyPath: m_Pivot.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4886980200659874714, guid: 53db52cdeb0139149abf39af49186767, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 631
+      value: 842
       objectReference: {fileID: 0}
     - target: {fileID: 4886980200659874714, guid: 53db52cdeb0139149abf39af49186767, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -497
+      value: -509
       objectReference: {fileID: 0}
     - target: {fileID: 4968117565633083220, guid: 53db52cdeb0139149abf39af49186767, type: 3}
       propertyPath: timeBetweenLetters
@@ -586,7 +590,7 @@ PrefabInstance:
       objectReference: {fileID: 1141018235}
     - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
       propertyPath: dialogue.Array.size
-      value: 12
+      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
       propertyPath: 'dialogue.Array.data[0]'
@@ -615,29 +619,31 @@ PrefabInstance:
     - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
       propertyPath: 'dialogue.Array.data[5]'
       value: "Martha: Forgive me. Promise me\u2026 you won\u2019t let the world\u2026
-        tear you down. "
+        tear you down."
       objectReference: {fileID: 0}
     - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
       propertyPath: 'dialogue.Array.data[6]'
-      value: "Timothy: \u2026 I promise. Just don\u2019t go, please!"
+      value: "Timothy: \u2026 I promise. But there's nothing left. Nothing!"
       objectReference: {fileID: 0}
     - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
       propertyPath: 'dialogue.Array.data[7]'
-      value: "Martha: You have to\u2026 carry on."
-      objectReference: {fileID: 0}
-    - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
-      propertyPath: 'dialogue.Array.data[8]'
-      value: "Timothy: How? There\u2019s nothing left. Nothing!"
-      objectReference: {fileID: 0}
-    - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
-      propertyPath: 'dialogue.Array.data[9]'
       value: "Martha: Then find it, Timmy. And don\u2019t you let go\u2026 of it.
         That\u2019s what makes\u2026 this world good and just. Love\u2026 and care.
         Not money\u2026 not guns."
       objectReference: {fileID: 0}
     - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
-      propertyPath: 'dialogue.Array.data[10]'
+      propertyPath: 'dialogue.Array.data[8]'
       value: "Timothy: \u2026 I\u2019ll try."
+      objectReference: {fileID: 0}
+    - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
+      propertyPath: 'dialogue.Array.data[9]'
+      value: "Martha: That\u2019s my boy. You\u2019ll be alright, dearie. You\u2019ll
+        be\u2026"
+      objectReference: {fileID: 0}
+    - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
+      propertyPath: 'dialogue.Array.data[10]'
+      value: "Martha: That\u2019s my boy. You\u2019ll be alright, dearie. You\u2019ll
+        be\u2026"
       objectReference: {fileID: 0}
     - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
       propertyPath: 'dialogue.Array.data[11]'
