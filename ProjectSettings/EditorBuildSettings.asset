@@ -45,7 +45,7 @@ EditorBuildSettings:
     path: Assets/Scenes/JohanTest/JohanUnderThreshold.unity
     guid: 5c6ed75f6247e8e4592fb4045d4b5445
   - enabled: 1
-    path: Assets/Scenes/Sara_Dialogue/aahneartheslums.unity
+    path: Assets/Scenes/Sara_Dialogue/badending2.unity
     guid: 6f75338601c79ab4c98f7a405ebaa05c
   - enabled: 1
     path: Assets/Scenes/Sara_Dialogue/Intro.unity
