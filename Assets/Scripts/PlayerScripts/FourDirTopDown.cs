@@ -3,12 +3,20 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using System.Linq;
+using Unity.Collections.LowLevel.Unsafe;
+using Unity.VisualScripting;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Interactions;
 
 
 public class FourDirTopDown : MonoBehaviour
 {
+    [Header("Animations")] 
+    [SerializeField] private Animator animator;
+
+    [SerializeField] private RuntimeAnimatorController walkController;
+    [SerializeField] private RuntimeAnimatorController sprintController;
+    [SerializeField] private SpriteRenderer spriteRenderer;
     [Header("Movement")]
     [Tooltip("The players default movement speed")]
     [SerializeField] private float sneakSpeed;
@@ -36,6 +44,7 @@ public class FourDirTopDown : MonoBehaviour
     private InputAction lastPressed, leftAction, rightAction, upAction, downAction;
     private void Awake()
     {
+        inputDirection = Vector2.zero;
         rb = GetComponent<Rigidbody2D>();
         rb.gravityScale = 0;
         rb.freezeRotation = true;
@@ -58,24 +67,18 @@ public class FourDirTopDown : MonoBehaviour
     private void Update()
     {
         UpdateSprintStamina();
+        AnimationUpdate();
     }
 
-    public void OnMove(InputAction.CallbackContext context)
+    private void AnimationUpdate()
     {
-        if (context.started)
-        {
-            if (!inputs.Contains(context.action.activeControl.name))
-            {
-                inputs.Add(context.action.activeControl.name);
-            }
-        }
-        if (context.canceled)
-        {
-            inputs.Remove(context.action.activeControl.name);
-        }
+        animator.runtimeAnimatorController = isSprinting ? sprintController : walkController;
+        animator.SetFloat("velocityX", rb.linearVelocityX);
+        animator.SetFloat("velocityY", rb.linearVelocityY);
         
-        moveInput = context.ReadValue<Vector2>().normalized;
-        inputDirection = GetDirectionFromList();
+        animator.SetBool("notMoving", rb.linearVelocity == Vector2.zero);
+        animator.SetBool("isSprinting", isSprinting);
+        spriteRenderer.flipX = rb.linearVelocityX < 0;
     }
     public void OnMoveDirectional(InputAction.CallbackContext ctx)
     {

@@ -696,6 +696,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1e56e5eb6d1d8e6478b12d501eb00360, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FourDirTopDown
+  animator: {fileID: 6012790845903005340}
+  walkController: {fileID: 9100000, guid: 46a613bba2505574d88a1a84c4d8ef40, type: 2}
+  sprintController: {fileID: 0}
+  spriteRenderer: {fileID: 5767055471039923657}
   sneakSpeed: 2
   sprintSpeed: 4
   maxSprintStamina: 3
@@ -872,7 +876,7 @@ Animator:
   m_GameObject: {fileID: 8217467663635020825}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 46a613bba2505574d88a1a84c4d8ef40, type: 2}
+  m_Controller: {fileID: 9100000, guid: 531a4c3e784c247419b07f39b98c250e, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
