@@ -347,7 +347,7 @@ PrefabInstance:
       objectReference: {fileID: 1822356616}
     - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
       propertyPath: dialogue.Array.size
-      value: 6
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
       propertyPath: 'dialogue.Array.data[0]'
@@ -367,15 +367,13 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
       propertyPath: 'dialogue.Array.data[3]'
-      value: "Right! The bakeries up north. \u2019Course, there\u2019ll be people
-        in there. Doubt they\u2019re just going to let me march up there and nick
-        the loaves from the ovens. I\u2019ll have to watch out."
+      value: "Right, then. I\u2019ll need my satchel and firecrackers. Then, I\u2019ll
+        be off."
       objectReference: {fileID: 0}
     - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
       propertyPath: 'dialogue.Array.data[4]'
-      value: "If I am quick and nimble enough\u2026 I should be able to pinch a few
-        loaves \u2018fore they notice anything. It\u2019ll be tough, all right. But
-        I\u2019m no coward."
+      value: "Right, then. I\u2019ll need my satchel and firecrackers. Then, I\u2019ll
+        be off."
       objectReference: {fileID: 0}
     - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
       propertyPath: 'dialogue.Array.data[5]'
