@@ -361,6 +361,38 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 145
       objectReference: {fileID: 0}
+    - target: {fileID: 8532144848338903360, guid: 53db52cdeb0139149abf39af49186767, type: 3}
+      propertyPath: m_text
+      value: Next
+      objectReference: {fileID: 0}
+    - target: {fileID: 8532144848338903360, guid: 53db52cdeb0139149abf39af49186767, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: edb6abb465a35ca4f8aed522d31cbb56, type: 2}
+    - target: {fileID: 8532144848338903360, guid: 53db52cdeb0139149abf39af49186767, type: 3}
+      propertyPath: m_fontColor.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8532144848338903360, guid: 53db52cdeb0139149abf39af49186767, type: 3}
+      propertyPath: m_fontColor.g
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8532144848338903360, guid: 53db52cdeb0139149abf39af49186767, type: 3}
+      propertyPath: m_fontColor.r
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8532144848338903360, guid: 53db52cdeb0139149abf39af49186767, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: -2981563954060576162, guid: edb6abb465a35ca4f8aed522d31cbb56, type: 2}
+    - target: {fileID: 8532144848338903360, guid: 53db52cdeb0139149abf39af49186767, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4278190080
+      objectReference: {fileID: 0}
+    - target: {fileID: 8532144848338903360, guid: 53db52cdeb0139149abf39af49186767, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8626424438255401377, guid: 53db52cdeb0139149abf39af49186767, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -555,6 +587,17 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1294713555 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8212434645568190014, guid: 849242d8f87b32c449e6e738769a8e0e, type: 3}
+  m_PrefabInstance: {fileID: 302208468}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1dfe95a8ea8bd1d49a0af6a1278f6167, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SceneChangeHandler
 --- !u!1001 &1308148706
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -576,6 +619,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 622780794}
     - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
+      propertyPath: lastButtonText
+      value: Proceed
+      objectReference: {fileID: 0}
+    - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
       propertyPath: dialogue.Array.size
       value: 1
       objectReference: {fileID: 0}
@@ -586,6 +633,18 @@ PrefabInstance:
         Swansborough.  As he rounds the corner, he is met with a grotesque scene.
         \n First, he sees the blood. Then, the bodies. \n One is still moving as
         he approaches.
+      objectReference: {fileID: 0}
+    - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
+      propertyPath: onEndDialogue.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1294713555}
+    - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
+      propertyPath: onEndDialogue.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: ChangeScene
+      objectReference: {fileID: 0}
+    - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
+      propertyPath: onEndDialogue.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_StringArgument
+      value: aahending
       objectReference: {fileID: 0}
     - target: {fileID: 5551241757291883817, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
       propertyPath: m_LocalPosition.x
