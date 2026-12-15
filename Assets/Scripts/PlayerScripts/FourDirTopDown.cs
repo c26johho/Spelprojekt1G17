@@ -62,23 +62,25 @@ public class FourDirTopDown : MonoBehaviour
             else
                 rb.linearVelocity = GetDirectionFromList() * sprintSpeed;
         }
+        AnimationUpdate();
+
     }
 
     private void Update()
     {
         UpdateSprintStamina();
-        AnimationUpdate();
+        Debug.Log(rb.linearVelocity);
     }
 
     private void AnimationUpdate()
     {
         animator.runtimeAnimatorController = isSprinting ? sprintController : walkController;
+        spriteRenderer.flipX = rb.linearVelocityX < 0;
         animator.SetFloat("velocityX", rb.linearVelocityX);
         animator.SetFloat("velocityY", rb.linearVelocityY);
         
         animator.SetBool("notMoving", rb.linearVelocity == Vector2.zero);
         animator.SetBool("isSprinting", isSprinting);
-        spriteRenderer.flipX = rb.linearVelocityX < 0;
     }
     public void OnMoveDirectional(InputAction.CallbackContext ctx)
     {

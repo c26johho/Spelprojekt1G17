@@ -6,6 +6,7 @@
  * with prior written permission from the copyright holder.
  */
 
+using System.Collections.Generic;
 using System.Diagnostics.Contracts;
 using System.Linq;
 using UnityEngine;
@@ -16,6 +17,7 @@ public class AudioLayerManager : MonoBehaviour
 	public AudioSource music;
 	public AudioSource layer;
 	public bool showDebugUi = false;
+	public List<ChaseState> states;
 
 	private EnemyMovementHandler[] enemies;
 	private bool manual = false;
@@ -47,7 +49,7 @@ public class AudioLayerManager : MonoBehaviour
 	private bool IsIntense()
 	{
 		return enemies
-			.Any(enemy => enemy.state == ChaseState.Chasing);
+			.Any(enemy => states.Contains(enemy.state));
 	}
 
 	private void Update()

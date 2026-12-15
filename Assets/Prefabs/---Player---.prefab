@@ -722,6 +722,7 @@ MonoBehaviour:
   instantiationTransform: {fileID: 0}
   distractionLifeTime: 30
   radius: 7
+  audioSource: {fileID: 0}
   onDistractionUse:
     m_PersistentCalls:
       m_Calls: []
