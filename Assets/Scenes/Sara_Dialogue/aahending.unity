@@ -269,11 +269,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4886980200659874714, guid: 53db52cdeb0139149abf39af49186767, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 637
+      value: 843
       objectReference: {fileID: 0}
     - target: {fileID: 4886980200659874714, guid: 53db52cdeb0139149abf39af49186767, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -490
+      value: -512
       objectReference: {fileID: 0}
     - target: {fileID: 4968117565633083220, guid: 53db52cdeb0139149abf39af49186767, type: 3}
       propertyPath: timeBetweenLetters
@@ -603,10 +603,9 @@ PrefabInstance:
       propertyPath: 'dialogue.Array.data[0]'
       value: "PASTRY PLUNDERER ON THE LOOSE \\n REWARD: 100\xA3 \\n DURING THE LATEST
         WEEK, SEVERAL BAKERIES IN SWANSBOROUGH HAVE BEEN AFFECTED BY A BURGLAR. THIS
-        INDIVIDUAL REMARKS HIMSELF THROUGH STEALING ONLY BAKED GOODS, SEEMINGLY UNINTERESTED
-        IN ITEMS OF VALUE. IF YOU POSSESS INFORMATION THAT MIGHT HELP LOCATE THIS
-        PERSON, CONTACT THE SWANSBOROUGH POLICE DEPARTMENT ON BARLEY AVENUE, SWANSBOROUGH,
-        GILLINGHAM."
+        INDIVIDUAL REMARKS HIMSELF THROUGH STEALING ONLY BAKED GOODS. IF YOU POSSESS
+        INFORMATION THAT MIGHT HELP LOCATE THIS PERSON, CONTACT THE SWANSBOROUGH
+        POLICE DEPARTMENT ON BARLEY AVENUE, SWANSBOROUGH, GILLINGHAM."
       objectReference: {fileID: 0}
     - target: {fileID: 5551241757291883817, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
       propertyPath: m_LocalPosition.x

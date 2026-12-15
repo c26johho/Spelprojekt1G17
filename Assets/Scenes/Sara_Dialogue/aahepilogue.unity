@@ -415,9 +415,9 @@ PrefabInstance:
         steer the world in a desirable direction, many need to grip its reins. But
         while holding them, how many will cooperate? Will the Earth split into two,
         or three, or thousands? \\n  It is a question only time will answer. For
-        now, there is only a lonely boy on the banks of a dirty river. He watches
-        as the year's first snowflakes fall down, like ashes from the dead. \\n He
-        cares. He remembers."
+        now, there is only a lonely boy on the banks of a dirty river, watching as
+        the year's first snowflakes fall down, like ashes from the dead. \\n He cares.
+        He remembers."
       objectReference: {fileID: 0}
     - target: {fileID: 5551241757291883817, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
       propertyPath: m_LocalPosition.x

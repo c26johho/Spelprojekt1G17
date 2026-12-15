@@ -322,7 +322,7 @@ PrefabInstance:
       objectReference: {fileID: 1279662818}
     - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
       propertyPath: dialogue.Array.size
-      value: 14
+      value: 12
       objectReference: {fileID: 0}
     - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
       propertyPath: 'dialogue.Array.data[0]'
@@ -352,48 +352,50 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
       propertyPath: 'dialogue.Array.data[5]'
-      value: "Justice: It depends. Am I the concept of justice, arriving with my
-        scales and sword to settle undecided scores? That depends on the day. Besides,
-        that description is far more fitting for a certain, ahem\u2026 associate
-        of mine at the police station down the street."
+      value: "Justice: Good question. Am I the concept of justice, arriving with
+        my scales and sword to settle undecided scores? That depends on the day.
+        Besides, that description is far more fitting for a certain, ahem\u2026 associate
+        of mine at the police station down the street. \\n But am I the famed, yet
+        unknown face behind the shunned but delightfully irresistible tabloid by
+        the name of The Silent Quill? That, I can confirm I am."
       objectReference: {fileID: 0}
     - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
       propertyPath: 'dialogue.Array.data[6]'
-      value: But am I the famed, yet unknown face behind the shunned but delightfully
-        irresistible tabloid by the name of The Silent Quill? That, I can confirm
-        I am.
-      objectReference: {fileID: 0}
-    - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
-      propertyPath: 'dialogue.Array.data[7]'
       value: "Timothy: But\u2026 what are you doing here?"
       objectReference: {fileID: 0}
     - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
-      propertyPath: 'dialogue.Array.data[8]'
+      propertyPath: 'dialogue.Array.data[7]'
       value: "Justice: What, indeed. I have been following your moves for a while,
         Timothy. And I\u2019ve been rather impressed with my finds. You\u2019re behind
         the bakery thefts, aren't you?"
       objectReference: {fileID: 0}
     - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
-      propertyPath: 'dialogue.Array.data[9]'
+      propertyPath: 'dialogue.Array.data[8]'
       value: "Timothy: \u2026 Are you here to hand me over to, what was it, your
         associate at the copper\u2019s office? Is that what this is?"
       objectReference: {fileID: 0}
     - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
-      propertyPath: 'dialogue.Array.data[10]'
+      propertyPath: 'dialogue.Array.data[9]'
       value: "Justice: Goodness, no. I\u2019m here to help you. I understand that
         I can never truly relate to your plight, and that which you must have lived
         through, you and your people. But I do believe in a better future. So let
-        me make a proposition. "
+        me make a proposition. The Silent Quill has resources. You want to scrub
+        away the unfortunate events of the past weeks in order for your people to
+        truly thrive. I can make that happen."
+      objectReference: {fileID: 0}
+    - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
+      propertyPath: 'dialogue.Array.data[10]'
+      value: "Timothy: ... Alright. I\u2019ll accept your offer."
       objectReference: {fileID: 0}
     - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
       propertyPath: 'dialogue.Array.data[11]'
-      value: The Silent Quill has contacts. Resources. You want to scrub away the
-        unfortunate events of the past weeks in order for your people to truly thrive.
-        I can make that happen.
+      value: 'Justice: Splendid. I shall get to work immediately. Your business will
+        be bustling in no time!'
       objectReference: {fileID: 0}
     - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
       propertyPath: 'dialogue.Array.data[12]'
-      value: "Timothy: ... Alright. I\u2019ll accept your offer."
+      value: 'Justice: Splendid. I shall get to work immediately. Your business will
+        be bustling in no time!'
       objectReference: {fileID: 0}
     - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
       propertyPath: 'dialogue.Array.data[13]'
