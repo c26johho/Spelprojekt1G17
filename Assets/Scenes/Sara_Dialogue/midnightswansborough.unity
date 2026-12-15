@@ -479,8 +479,8 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
       propertyPath: 'dialogue.Array.data[2]'
-      value: Timothy makes his way through the crowded alleys (sound of footsteps
-        here?), until he spots a weeping woman kneeling by a fire.
+      value: Timothy makes his way through the crowded alleys, until he spots a weeping
+        woman kneeling by a fire.
       objectReference: {fileID: 0}
     - target: {fileID: 5551241757291883817, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
       propertyPath: m_LocalPosition.x
