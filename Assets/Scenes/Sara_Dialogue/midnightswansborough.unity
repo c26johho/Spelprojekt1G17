@@ -466,10 +466,10 @@ PrefabInstance:
       objectReference: {fileID: 1821087575}
     - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
       propertyPath: 'dialogue.Array.data[0]'
-      value: 'The chilly evening has draped the sordid slums in fog and darkness.
+      value: The chilly evening has draped the sordid slums in fog and darkness.
         The narrow streets are lined with shuddering bodies. Though the hour is late,
         the residents have not yet entered the realm of sleep, and their displeased
-        voices rise over the dirty streets in a cacophony of despair. '
+        voices rise over the dirty streets in a cacophony of despair.
       objectReference: {fileID: 0}
     - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
       propertyPath: 'dialogue.Array.data[1]'
