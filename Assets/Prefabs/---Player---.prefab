@@ -698,7 +698,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FourDirTopDown
   animator: {fileID: 6012790845903005340}
   walkController: {fileID: 9100000, guid: 46a613bba2505574d88a1a84c4d8ef40, type: 2}
-  sprintController: {fileID: 0}
+  sprintController: {fileID: 9100000, guid: 531a4c3e784c247419b07f39b98c250e, type: 2}
   spriteRenderer: {fileID: 5767055471039923657}
   sneakSpeed: 2
   sprintSpeed: 4
