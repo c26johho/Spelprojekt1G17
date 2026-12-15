@@ -14,18 +14,19 @@ public class EnemyDetection : MonoBehaviour
     
     private Dictionary<GameObject, EnemyMovementHandler> enemies;
     private List<KeyValuePair<GameObject, EnemyMovementHandler>> enemiesInRange;
-    public float faceDir;
-    public float rayDeg;
+    public float faceDir = 0;
+    public float rayDeg = 0;
     private void Start()
     {
         enemiesInRange = new List<KeyValuePair<GameObject, EnemyMovementHandler>>();
         enemies = new Dictionary<GameObject, EnemyMovementHandler>();
         foreach (GameObject enemy in GameObject.FindGameObjectsWithTag("Enemy"))
         {
-            enemies.Add(enemy, enemy.GetComponent<EnemyMovementHandler>());
+            EnemyMovementHandler movementHandler = enemy.GetComponent<EnemyMovementHandler>();
+            if (movementHandler != null)
+                enemies.Add(enemy, movementHandler);
         }
-
-        Debug.Log(enemies);
+        Debug.Log(enemies.Count + " enemies Dict count");
     }
 
     private void Update()
@@ -43,7 +44,23 @@ public class EnemyDetection : MonoBehaviour
                 enemy.Key.transform.position - transform.position,
                 maxRayDistance,
                 layerMask);
-            faceDir = enemy.Value.GetFacingDirection();
+
+            if (ray.collider != null)
+            {
+                if ((enemy.Key.transform.position - transform.position).magnitude <= detectionRange &&
+                    ray.collider.CompareTag("Enemy"))
+                {
+                    enemy.Value.SetTarget(transform);
+                    Debug.DrawRay(transform.position, ray.point - (Vector2)transform.position, Color.red);
+                }
+                else 
+                    Debug.DrawRay(transform.position, ray.point - (Vector2)transform.position, Color.blue);
+
+            }
+            
+            
+            
+            /*faceDir = enemy.Value.GetFacingDirection();
             float coneAngleDiv2 = enemy.Value.GetConeAngle() / 2f;
             rayDeg = Mathf.Atan(
                 (enemy.Value.transform.position.y - transform.position.y) /
@@ -66,7 +83,7 @@ public class EnemyDetection : MonoBehaviour
                 Debug.DrawRay(transform.position,
                     enemy.Key.transform.position - transform.position,
                     Color.mediumVioletRed);
-            }
+            }*/
         }
     }
 

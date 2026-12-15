@@ -21,6 +21,7 @@ public class FourDirTopDown : MonoBehaviour
     [Tooltip("The players default movement speed")]
     [SerializeField] private float sneakSpeed;
     [SerializeField] private float sprintSpeed;
+    
     [Header("Sprint")]
     [SerializeField] private float maxSprintStamina;
     [SerializeField] private float sprintStaminaCost;
