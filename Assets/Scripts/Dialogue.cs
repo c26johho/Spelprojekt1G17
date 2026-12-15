@@ -19,12 +19,11 @@ public class Dialogue : MonoBehaviour
     [SerializeField] private UnityEvent onEndDialogue;
     private int currentIndex = -1;
     private ExpandingText expanding;
-    private TMPro.TextMeshProUGUI buttonText;
     private void OnEnable()
     {
-        nextButton.onClick.AddListener(FillText);
         expanding = textBox.GetComponent<ExpandingText>();
-        buttonText = nextButton.GetComponentInChildren<TMPro.TextMeshProUGUI>();
+        if (expanding != null)
+            nextButton.onClick.AddListener(FillText);
     }
     
     public void NextDialogue()
@@ -44,10 +43,12 @@ public class Dialogue : MonoBehaviour
             textBox.text = dialogue[currentIndex];
             if (currentIndex == 0)
             {
+                TMPro.TextMeshProUGUI buttonText = nextButton.GetComponentInChildren<TMPro.TextMeshProUGUI>();
                 buttonText.text = defaultButtonText;
             }
             if (currentIndex == dialogue.Count - 1)
             {
+                TMPro.TextMeshProUGUI buttonText = nextButton.GetComponentInChildren<TMPro.TextMeshProUGUI>();
                 buttonText.text = lastButtonText;
             }
         }
