@@ -26,7 +26,8 @@ public class FourDirTopDown : MonoBehaviour
     private Vector2 moveInput;
     private Vector2 inputDirection;
     private string animationDirection;
-    private bool isSprinting, staminaDepleted;
+    private bool isSprinting;
+    public bool staminaDepleted { get; private set; }
     private float currentStamina, rechargeTimer;
     private Coroutine sprinting, recharging;
     private List<string> inputs;
@@ -185,6 +186,10 @@ public class FourDirTopDown : MonoBehaviour
         }
     }
 
+    public float GetCurrentStaminaPercentage()
+    {
+        return currentStamina / maxSprintStamina;
+    }
     IEnumerator SpendStamina()
     {
         while (currentStamina > 0)
