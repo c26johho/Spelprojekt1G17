@@ -10,6 +10,8 @@ public class Dialogue : MonoBehaviour
     [SerializeField] private Button nextButton;
     [SerializeField] List<string> dialogue;
 
+    [Header("Default text button")] [SerializeField]
+    private string defaultButtonText;
     [Header("Text for last button")] 
     [SerializeField] private string lastButtonText;
     [Header("Events")]
@@ -17,12 +19,14 @@ public class Dialogue : MonoBehaviour
     [SerializeField] private UnityEvent onEndDialogue;
     private int currentIndex = -1;
     private ExpandingText expanding;
+    private TMPro.TextMeshProUGUI buttonText;
     private void OnEnable()
     {
         nextButton.onClick.AddListener(FillText);
         expanding = textBox.GetComponent<ExpandingText>();
+        buttonText = nextButton.GetComponentInChildren<TMPro.TextMeshProUGUI>();
     }
-
+    
     public void NextDialogue()
     {
         // If dialogue wasn't started: run the onStartDialogue-event, and add this dialogue to the Next-Button
@@ -38,9 +42,12 @@ public class Dialogue : MonoBehaviour
         if (currentIndex < dialogue.Count)
         {
             textBox.text = dialogue[currentIndex];
+            if (currentIndex == 0)
+            {
+                buttonText.text = defaultButtonText;
+            }
             if (currentIndex == dialogue.Count - 1)
             {
-                TMPro.TextMeshProUGUI buttonText = nextButton.GetComponentInChildren<TMPro.TextMeshProUGUI>();
                 buttonText.text = lastButtonText;
             }
         }
