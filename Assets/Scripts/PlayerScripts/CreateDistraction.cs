@@ -17,6 +17,8 @@ public class CreateDistraction : MonoBehaviour
     [Tooltip("The detection radius for enemies")]
     [SerializeField] private float radius;
 
+    [Header("Audio Source")]
+    [SerializeField] private AudioSource audioSource;
     public UnityEvent onDistractionUse;
     private GameObject instance;
     private float timer;
