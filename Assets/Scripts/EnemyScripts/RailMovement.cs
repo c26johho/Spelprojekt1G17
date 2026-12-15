@@ -6,6 +6,7 @@ public class RailMovement : MonoBehaviour
     [SerializeField] public LineRenderer path;
     public float speed { get; set; }
     public FacingDirection faceDir { get; private set; }
+    public Vector2 direction { get; private set; }
     public bool active { get; set; }
     public bool hasReturned { get; set; } = true;
     private int index;
@@ -53,8 +54,7 @@ public class RailMovement : MonoBehaviour
                     moving = true;
             }
         }
-        /*animator.SetFloat("velocityX", velocity.x);
-        animator.SetFloat("velocityY", velocity.y);*/
+        
     }
     /// <summary>
     /// Uses the GetDir() method to get the direction the object is supposed to move along.
@@ -175,13 +175,12 @@ public class RailMovement : MonoBehaviour
     /// the difference between the next vertex and the current/last visited. 
     /// </summary>
     /// <returns></returns>
-    private Vector3 GetDir(int currIdx, int nextIdx)
+    private Vector2 GetDir(int currIdx, int nextIdx)
     {
-        Vector3 nextVertex = GetVertex(nextIdx);
-        Vector3 currentVertex = GetVertex(currIdx);
-        nextVertex.z = 0;
-        currentVertex.z = 0;
-        return (nextVertex - currentVertex).normalized;
+        Vector2 nextVertex = GetVertex(nextIdx);
+        Vector2 currentVertex = GetVertex(currIdx);
+        direction = (nextVertex - currentVertex).normalized;
+        return direction;
     }
     /// <summary>
     /// Saves the direction the object is moving towards as a variable that can be used in other applications.
@@ -225,6 +224,7 @@ public class RailMovement : MonoBehaviour
     {
         return GetFacingDirection(GetDir(0, 1));
     }
+    
 } 
 public enum FacingDirection
 {
