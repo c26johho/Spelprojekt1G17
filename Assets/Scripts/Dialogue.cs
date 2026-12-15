@@ -19,12 +19,6 @@ public class Dialogue : MonoBehaviour
     [SerializeField] private UnityEvent onEndDialogue;
     private int currentIndex = -1;
     private ExpandingText expanding;
-    private void OnEnable()
-    {
-        expanding = textBox.GetComponent<ExpandingText>();
-        if (expanding != null)
-            nextButton.onClick.AddListener(FillText);
-    }
     
     public void NextDialogue()
     {
@@ -61,9 +55,5 @@ public class Dialogue : MonoBehaviour
             nextButton?.onClick.RemoveListener(NextDialogue);
         }
     }
-
-    private void FillText()
-    {
-        expanding.Skip();
-    }
+    
 }

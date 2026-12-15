@@ -2,13 +2,15 @@ using System;
 using System.Collections;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 [RequireComponent(typeof(TextMeshProUGUI))]
 public class ExpandingText : MonoBehaviour
 {
     [Tooltip("The time between each letter being written out to the player")]
     [SerializeField, Range(0, 1f)] private float timeBetweenLetters;
-    
+
+    [SerializeField] private Button button;
     public TextMeshProUGUI textObject { get; private set; }
     private float timer;
     private bool active;
@@ -17,6 +19,7 @@ public class ExpandingText : MonoBehaviour
     {
         textObject = GetComponent<TextMeshProUGUI>();
         textObject.maxVisibleCharacters = 0;
+        button.onClick.AddListener(ResetVisibleCharacters);
     }
 
     private void Update()
@@ -26,7 +29,10 @@ public class ExpandingText : MonoBehaviour
             timer += Time.deltaTime;
             RollOutText(timer);
             if (textObject.maxVisibleCharacters == textObject.text.Length)
+            {
                 active = false;
+                timer = 0;
+            }
         }
     }
 
@@ -43,6 +49,7 @@ public class ExpandingText : MonoBehaviour
 
     private void RollOutText(float t)
     {
+        
         if (t >= timeBetweenLetters)
         {
             timer = 0;
@@ -53,18 +60,12 @@ public class ExpandingText : MonoBehaviour
             textObject.maxVisibleCharacters++;
         }
     }
-
+    
     public void ResetVisibleCharacters()
     {
         active = true;
         textObject.maxVisibleCharacters = 0;
         Debug.Log(active + " status of active");
         Debug.Log(textObject.maxVisibleCharacters + " amount of visibleCharacters");
-    }
-
-    public void Skip()
-    {
-        textObject.maxVisibleCharacters = textObject.text.Length;
-        active = false;
     }
 }
