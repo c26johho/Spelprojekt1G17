@@ -11,7 +11,7 @@ public class HideInItem : MonoBehaviour
     [SerializeField] private SpriteRenderer sprite;
     [SerializeField] private TMPro.TextMeshProUGUI textObject;
     [SerializeField] private bool playerCanHide;
-    
+    [SerializeField] private List<Sprite> sprites;
     public bool playerNear, playerHidden, enemySeesPlayer;
     private EventManager events;
     private List<AIDestinationSetter> enemies;
@@ -51,8 +51,8 @@ public class HideInItem : MonoBehaviour
                 }
             }
         }
-
         ShowText();
+        UpdateSprite();
     }
 
     private void OnDisable()
@@ -73,13 +73,25 @@ public class HideInItem : MonoBehaviour
             playerHidden = !playerHidden;
             if (playerHidden)
             {
-                sprite.color = Color.green;
+                UpdateSprite();
             }
             else
             {
-                sprite.color = Color.white;
-                textObject.text = GetPrompt();
+                UpdateSprite();
             }
+        }
+    }
+
+    private void UpdateSprite()
+    {
+        switch (playerHidden)
+        {
+            case true :
+                sprite.sprite = sprites[1];
+                break;
+            default:
+                sprite.sprite = sprites[0];
+                break;
         }
     }
     private string GetPrompt()

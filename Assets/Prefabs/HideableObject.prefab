@@ -139,6 +139,9 @@ MonoBehaviour:
   sprite: {fileID: 2172887289967779030}
   textObject: {fileID: 3222753447673052326}
   playerCanHide: 1
+  sprites:
+  - {fileID: 5063703847080779244, guid: 70dfbb6ff2787b64da4988332247cdc0, type: 3}
+  - {fileID: 8716130741937636267, guid: 2167537b140978e4c9dd97904c6c4321, type: 3}
   playerNear: 0
   playerHidden: 0
   enemySeesPlayer: 0
@@ -169,7 +172,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.75, y: 0.75, z: 0.75}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 1910267741103031287}
@@ -223,7 +226,7 @@ SpriteRenderer:
   m_SortingLayer: 2
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 6940457417680337584, guid: 91e8cfe258b120849aaae354647d178c, type: 3}
+  m_Sprite: {fileID: 5063703847080779244, guid: 70dfbb6ff2787b64da4988332247cdc0, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0

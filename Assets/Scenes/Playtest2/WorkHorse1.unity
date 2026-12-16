@@ -1302,7 +1302,7 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4088021f8b357dc43bbd3d13404fcefd, type: 3}
---- !u!43 &871392160
+--- !u!43 &868253902
 Mesh:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1522,6 +1522,10 @@ PrefabInstance:
     - target: {fileID: 6613728876548497098, guid: 38ea97d9cec58bf40b83430bb1510002, type: 3}
       propertyPath: cooldownTimer
       value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6613728876548497098, guid: 38ea97d9cec58bf40b83430bb1510002, type: 3}
+      propertyPath: spriteRotation
+      value: -82
       objectReference: {fileID: 0}
     - target: {fileID: 6613728876548497098, guid: 38ea97d9cec58bf40b83430bb1510002, type: 3}
       propertyPath: onDistractionUse.m_PersistentCalls.m_Calls.Array.size
