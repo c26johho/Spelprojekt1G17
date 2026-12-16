@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 2167537b140978e4c9dd97904c6c4321
+guid: 70dfbb6ff2787b64da4988332247cdc0
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 8716130741937636267
-    second: HidingPotTimmyFull_0
+      213: 5063703847080779244
+    second: HidingPotEmpty_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -96,17 +96,43 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: HidingPotTimmyFull_0
+      name: HidingPotEmpty_0
       rect:
         serializedVersion: 2
         x: 54
         y: 0
         width: 148
-        height: 252
+        height: 243
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +141,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: ba30e01dabae5f870800000000000000
-      internalID: 8716130741937636267
+      spriteID: ced570df1d3e54640800000000000000
+      internalID: 5063703847080779244
       vertices: []
       indices: 
       edges: []
@@ -135,7 +161,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      HidingPotTimmyFull_0: 8716130741937636267
+      HidingPotEmpty_0: 5063703847080779244
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
