@@ -5,14 +5,10 @@ using UnityEngine;
 public class LastScene: ScriptableObject
 {
     public string lastScene;
+    public string currentScene;
 
     private void Awake()
     {
-        
-    }
-
-    public void SaveLastScene(string sceneName)
-    {
-        
+        currentScene = "";
     }
 }

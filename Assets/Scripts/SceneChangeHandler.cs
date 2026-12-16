@@ -22,6 +22,19 @@ public class SceneChangeHandler : MonoBehaviour
         events.sceneChange += SaveSceneName;
     }
 
+    private void Start()
+    {
+        Debug.Log("LastScene: " + lastSceneHolder);
+        Debug.Log("PointsSystem: " + pointsSystem);
+        Debug.Log("GameObject Scene: " + gameObject.scene.name);
+        lastSceneHolder.currentScene = this.gameObject.scene.name;
+    }
+
+    private void OnDisable()
+    {
+        events.sceneChange -= SaveSceneName;
+    }
+
     public void ChangeScene(string sceneName)
     {
         SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Single);
