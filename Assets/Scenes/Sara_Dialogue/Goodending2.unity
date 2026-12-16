@@ -1088,7 +1088,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
       propertyPath: 'dialogue.Array.data[0]'
-      value: 'Martha: Can you believe it, Timmy? A life outside of those blasted
+      value: 'Mattie: Can you believe it, Timmy? A life outside of those blasted
         slums? I never thought it would happen! And it is all thanks to you, dear.'
       objectReference: {fileID: 0}
     - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}

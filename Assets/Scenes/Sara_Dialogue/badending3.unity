@@ -1345,7 +1345,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
       propertyPath: 'dialogue.Array.data[1]'
-      value: "Martha: I\u2019m sorry, darling. They\u2026 they came for us. Some
+      value: "Mattie: I\u2019m sorry, darling. They\u2026 they came for us. Some
         ran, but others\u2013"
       objectReference: {fileID: 0}
     - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
@@ -1354,18 +1354,18 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
       propertyPath: 'dialogue.Array.data[3]'
-      value: "Martha: You\u2019ve a good heart. But there\u2019s nothing you can
+      value: "Mattie: You\u2019ve a good heart. But there\u2019s nothing you can
         do now. \\n That wretch, Milton. He saw your poster. Said he was going to\u2026
         get the coppers. We\u2019d be rich, he said. Tried to stop him. \\n Couldn\u2019t.
         He\u2026 he went anyway. When they came\u2026people fought. Then\u2026"
       objectReference: {fileID: 0}
     - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
       propertyPath: 'dialogue.Array.data[4]'
-      value: 'Timothy: No, no, no. Please, Martha, stay with me.'
+      value: 'Timothy: No, no, no. Please, Mattie, stay with me.'
       objectReference: {fileID: 0}
     - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
       propertyPath: 'dialogue.Array.data[5]'
-      value: "Martha: Forgive me. Promise me\u2026 you won\u2019t let the world\u2026
+      value: "Mattie: Forgive me. Promise me\u2026 you won\u2019t let the world\u2026
         tear you down."
       objectReference: {fileID: 0}
     - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
@@ -1374,7 +1374,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
       propertyPath: 'dialogue.Array.data[7]'
-      value: "Martha: Then find it, Timmy. And don\u2019t you let go\u2026 of it.
+      value: "Mattie: Then find it, Timmy. And don\u2019t you let go\u2026 of it.
         That\u2019s what makes\u2026 this world good and just. Love\u2026 and care.
         Not money\u2026 not guns."
       objectReference: {fileID: 0}
