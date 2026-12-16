@@ -1,4 +1,6 @@
+using System;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class ResetRestartButton : MonoBehaviour
 {
@@ -6,13 +8,13 @@ public class ResetRestartButton : MonoBehaviour
     
     private SceneChangeHandler handler;
 
+    private void Start()
+    {
+        handler = FindAnyObjectByType<SceneChangeHandler>();
+    }
+    
     public void RestartLevel()
     {
         handler.ChangeScene(lastScene.currentScene);
-    }
-
-    public void QuitToMenu()
-    {
-        handler.ChangeScene("MainMenu");
     }
 }
