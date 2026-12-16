@@ -221,7 +221,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5881584831353485455, guid: 53db52cdeb0139149abf39af49186767, type: 3}
       propertyPath: m_margin.x
-      value: -865.83044
+      value: -679.2267
       objectReference: {fileID: 0}
     - target: {fileID: 5881584831353485455, guid: 53db52cdeb0139149abf39af49186767, type: 3}
       propertyPath: m_margin.y
@@ -229,11 +229,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5881584831353485455, guid: 53db52cdeb0139149abf39af49186767, type: 3}
       propertyPath: m_margin.z
-      value: -859.47144
+      value: -662.7809
       objectReference: {fileID: 0}
     - target: {fileID: 5881584831353485455, guid: 53db52cdeb0139149abf39af49186767, type: 3}
       propertyPath: m_fontStyle
-      value: 2
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 8626424438255401377, guid: 53db52cdeb0139149abf39af49186767, type: 3}
       propertyPath: m_Pivot.x
