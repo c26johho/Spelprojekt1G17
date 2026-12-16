@@ -630,19 +630,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
       propertyPath: 'dialogue.Array.data[1]'
-      value: "... Pinching it is, then. Not like it\u2019s the first time. But from
-        where?"
+      value: "Timothy: ... Pinching it is, then. Not like it\u2019s the first time.
+        But from where?"
       objectReference: {fileID: 0}
     - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
       propertyPath: 'dialogue.Array.data[2]'
-      value: "Right! The bakeries up north. \u2019Course, there\u2019ll be people
-        in there. Doubt they\u2019re just going to let me march up there and nick
-        the loaves from the ovens. I\u2019ll have to watch out."
+      value: "Timothy: Right! The bakeries up north. \u2019Course, there\u2019ll
+        be people in there. Doubt they\u2019re just going to let me march up there
+        and nick the loaves from the ovens. I\u2019ll have to watch out."
       objectReference: {fileID: 0}
     - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
       propertyPath: 'dialogue.Array.data[3]'
-      value: "Right, then. I\u2019ll need my satchel and firecrackers. Then, I\u2019ll
-        be off."
+      value: "Timothy: Right, then. I\u2019ll need my satchel and firecrackers. Then,
+        I\u2019ll be off."
       objectReference: {fileID: 0}
     - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
       propertyPath: 'dialogue.Array.data[4]'
@@ -1503,7 +1503,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5881584831353485455, guid: 53db52cdeb0139149abf39af49186767, type: 3}
       propertyPath: m_text
-      value: "hpuhaoeiughaoidughoiueghaoidughoa8weghaisudghoaiwuegh\xF6ajioshdgoiauwheg\xF6lakjushdgliauwnhg\xF6lkauishdgoilauheglouiahglkajshdglaiwughelaksudghoiaweg\xA8\n\xE5paowiejgpaosidgpowiegjaposidgaoijdspogiajwepgoiajsdgaweg"
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 5881584831353485455, guid: 53db52cdeb0139149abf39af49186767, type: 3}
       propertyPath: m_margin.x

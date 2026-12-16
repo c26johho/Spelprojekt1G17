@@ -864,18 +864,18 @@ PrefabInstance:
       value: The chilly evening has draped the sordid slums in fog and darkness.
         The narrow streets are lined with shuddering bodies. Though the hour is late,
         the residents have not yet entered the realm of sleep, and their displeased
-        voices rise over the dirty streets in a cacophony of despair.
+        voices rise over the dirty streets in a cacophony of despair...
       objectReference: {fileID: 0}
     - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
       propertyPath: 'dialogue.Array.data[1]'
-      value: "\u201CTerrible, just terrible\u2026\u201D  \\n \u201C... doomed if
-        I can\u2019t find another job\u2026\u201D \\n  \"... starve before winter\u2019s
-        set in\u2026\u201D"
+      value: "\u201CTerrible, just terrible\u2026\u201D  \\n \\n \u201C... doomed
+        if I can\u2019t find another job\u2026\u201D \\n \\n \"... starve before
+        winter\u2019s set in\u2026\u201D"
       objectReference: {fileID: 0}
     - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
       propertyPath: 'dialogue.Array.data[2]'
-      value: Timothy makes his way through the crowded alleys, until he spots a weeping
-        woman kneeling by a fire.
+      value: Timothy makes his way through the crowded alleys, \n until he spots
+        a weeping woman kneeling by a fire.
       objectReference: {fileID: 0}
     - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
       propertyPath: 'dialogue.Array.data[3]'
@@ -1417,15 +1417,15 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
-  m_fontSizeBase: 36
+  m_fontSize: 45
+  m_fontSizeBase: 45
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 2
+  m_fontStyle: 3
   m_HorizontalAlignment: 2
-  m_VerticalAlignment: 256
+  m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
@@ -1456,7 +1456,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: -753.4543, y: -411.7688, z: -748.3297, w: -9.537933}
+  m_margin: {x: -753.4543, y: -308.1767, z: -748.3297, w: -300.09402}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
