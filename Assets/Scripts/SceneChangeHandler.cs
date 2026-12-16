@@ -24,9 +24,6 @@ public class SceneChangeHandler : MonoBehaviour
 
     private void Start()
     {
-        Debug.Log("LastScene: " + lastSceneHolder);
-        Debug.Log("PointsSystem: " + pointsSystem);
-        Debug.Log("GameObject Scene: " + gameObject.scene.name);
         lastSceneHolder.currentScene = this.gameObject.scene.name;
     }
 
