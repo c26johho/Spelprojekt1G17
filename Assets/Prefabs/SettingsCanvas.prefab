@@ -710,7 +710,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &7872383615080611962
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2090,7 +2090,7 @@ GameObject:
   - component: {fileID: 3857949564608136194}
   - component: {fileID: 2890917931816645365}
   - component: {fileID: 3807608639243805230}
-  - component: {fileID: 2108786697748584531}
+  - component: {fileID: 7721591251860159785}
   m_Layer: 5
   m_Name: RestartButton
   m_TagString: Untagged
@@ -2200,10 +2200,10 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 2108786697748584531}
-        m_TargetAssemblyTypeName: SceneChangeHandler, Assembly-CSharp
-        m_MethodName: ChangeScene
-        m_Mode: 5
+      - m_Target: {fileID: 7721591251860159785}
+        m_TargetAssemblyTypeName: ResetRestartButton, Assembly-CSharp
+        m_MethodName: RestartLevel
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -2212,7 +2212,7 @@ MonoBehaviour:
           m_StringArgument: IntroTest
           m_BoolArgument: 0
         m_CallState: 2
---- !u!114 &2108786697748584531
+--- !u!114 &7721591251860159785
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2221,11 +2221,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 5198522359804192086}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1dfe95a8ea8bd1d49a0af6a1278f6167, type: 3}
+  m_Script: {fileID: 11500000, guid: 21bcef6ae4fb58c4bbf62dcfffeeaf95, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SceneChangeHandler
-  pointsSystem: {fileID: 0}
-  lastSceneHolder: {fileID: 0}
+  m_EditorClassIdentifier: Assembly-CSharp::ResetRestartButton
+  lastScene: {fileID: 11400000, guid: fbda99d1b3e2b5740aaa32fd49679ee1, type: 2}
 --- !u!1 &5299837652087570992
 GameObject:
   m_ObjectHideFlags: 0
@@ -2284,7 +2283,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.084905684, g: 0.07191437, b: 0.043654338, a: 0.392}
+  m_Color: {r: 0.084905684, g: 0.07191437, b: 0.043654338, a: 0.8156863}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -3108,7 +3107,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -140}
+  m_AnchoredPosition: {x: 0, y: -122}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &8968543015276269824
