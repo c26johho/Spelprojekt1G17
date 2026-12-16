@@ -16,6 +16,8 @@ public class CreateDistraction : MonoBehaviour
     [SerializeField] private float distractionLifeTime = 0;
     [Tooltip("The detection radius for enemies")]
     [SerializeField] private float radius;
+    [Tooltip("Cooldown timer for distraction use")]
+    [SerializeField] private float cooldownTimer;
     public UnityEvent onDistractionUse;
     private GameObject instance;
     private float timer;
@@ -23,6 +25,7 @@ public class CreateDistraction : MonoBehaviour
     private bool outOfDistraction;
     private void Start()
     {
+        timer = cooldownTimer;
         if (instantiationTransform == null)
             instantiationTransform = transform;
         if (onDistractionUse.GetPersistentEventCount() != 2)
@@ -31,8 +34,15 @@ public class CreateDistraction : MonoBehaviour
         }
     }
 
+    private void Update()
+    {
+        timer = timer > 0 ? timer -= Time.deltaTime : timer = 0;
+    }
+
     private void InstantiateDistractionPrefab()
     {
+        if (timer > 0) return;
+        timer = cooldownTimer;
         onDistractionUse.Invoke();
         if (!GameObject.Find("---Distractions---"))
         {
