@@ -34,7 +34,7 @@ public class FourDirTopDown : MonoBehaviour
     private Rigidbody2D rb;
     private Vector2 moveInput;
     private Vector2 inputDirection;
-    private bool isSprinting;
+    public bool isSprinting { get; private set; }
     public bool staminaDepleted { get; private set; }
     private float currentStamina, rechargeTimer;
     private Coroutine sprinting, recharging;
