@@ -221,6 +221,10 @@ PrefabInstance:
       value: -861.8384
       objectReference: {fileID: 0}
     - target: {fileID: 5881584831353485455, guid: 53db52cdeb0139149abf39af49186767, type: 3}
+      propertyPath: m_fontStyle
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5881584831353485455, guid: 53db52cdeb0139149abf39af49186767, type: 3}
       propertyPath: m_VerticalAlignment
       value: 512
       objectReference: {fileID: 0}
