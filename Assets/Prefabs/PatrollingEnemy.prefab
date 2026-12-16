@@ -290,12 +290,17 @@ MonoBehaviour:
   sounds:
   - name: Footsteps
     clips:
-    - {fileID: 8300000, guid: 67248963261d56740b009733d410e2b9, type: 3}
-    - {fileID: 8300000, guid: a8c55dff913dc894bbabb94214fbe08e, type: 3}
-    volumeMin: 0.8
-    volumeMax: 1
-    pitchMin: 0.879
-    pitchMax: 1.077
+    - {fileID: 8300000, guid: b8d35de39624d4459ad6f9e742332272, type: 3}
+    - {fileID: 8300000, guid: 2078b7be0d54b488991bfd638eac3339, type: 3}
+    - {fileID: 8300000, guid: 6bf8e1cbd7d404a19b2327e4d941d715, type: 3}
+    - {fileID: 8300000, guid: f76fc19e3a4794b65844a702a7bd388e, type: 3}
+    - {fileID: 8300000, guid: 190a733af28a1438091d4ff19ebcea69, type: 3}
+    - {fileID: 8300000, guid: e66e2ebc0234c4ed48c4ca39ba758e27, type: 3}
+    - {fileID: 8300000, guid: f777640390c9a465590e60412f533892, type: 3}
+    volumeMin: 0.756
+    volumeMax: 0.98
+    pitchMin: 0.942
+    pitchMax: 1.105
     avoidRepeat: 1
   output: {fileID: -6902243249777458362, guid: 196cff2ae92a114448f7cbf7e3f7d13b, type: 2}
   volume: 1
