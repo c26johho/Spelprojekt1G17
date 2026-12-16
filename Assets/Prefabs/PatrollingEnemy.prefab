@@ -208,7 +208,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 1496766901
-  m_SortingLayer: 3
+  m_SortingLayer: 5
   m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: 6940457417680337584, guid: 91e8cfe258b120849aaae354647d178c, type: 3}
@@ -487,8 +487,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LightCone
   rayDistance: 7.25
-  angle: 90
-  numberOfRays: 30
+  angle: 89
+  numberOfRays: 15
   turnSpeed: 180
   searchSpeed: 90
   timeBeforeChase: 2
@@ -751,6 +751,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   cone: {fileID: 7977520726862415574}
   animator: {fileID: 8724771430241838081}
+  lateSpawn: 0
   pathfinding:
     chaseSpeed: 1.26
     returnSpeed: 1.11

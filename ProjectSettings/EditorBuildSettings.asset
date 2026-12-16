@@ -9,8 +9,20 @@ EditorBuildSettings:
     path: Assets/Scenes/Playtest2/MainMenu.unity
     guid: 2620d05ec6a36414480713ccd5fdddde
   - enabled: 1
+    path: Assets/Scenes/Sara_Dialogue/Intro.unity
+    guid: 6498d6703bdf94942b24e3e24a2d0693
+  - enabled: 1
+    path: Assets/Scenes/Sara_Dialogue/Betweenintroandlvl1.unity
+    guid: 04f65b475f4de1f4abc6751dda35a2ba
+  - enabled: 1
     path: Assets/Scenes/Playtest2/WorkHorse1.unity
     guid: abf495fcb5c6d6443a5f22df1e29c766
+  - enabled: 1
+    path: Assets/Scenes/Sara_Dialogue/Postlevelone1.unity
+    guid: 2ccf782470233f2488d76161898ae5ad
+  - enabled: 1
+    path: Assets/Scenes/Sara_Dialogue/Postlevelone2.unity
+    guid: 99278b3f778bd5447be993aaef111048
   - enabled: 0
     path: Assets/Scenes/ArvidTest.unity
     guid: b597b46e4b879a6408b74cb624401b12
@@ -54,12 +66,6 @@ EditorBuildSettings:
     path: Assets/Scenes/Sara_Dialogue/badending2.unity
     guid: 6f75338601c79ab4c98f7a405ebaa05c
   - enabled: 1
-    path: Assets/Scenes/Sara_Dialogue/Intro.unity
-    guid: 6498d6703bdf94942b24e3e24a2d0693
-  - enabled: 1
-    path: Assets/Scenes/Sara_Dialogue/Betweenintroandlvl1.unity
-    guid: 04f65b475f4de1f4abc6751dda35a2ba
-  - enabled: 1
     path: Assets/Scenes/Sara_Dialogue/Postleveltwo.unity
     guid: 32830f84519d467469f005d9181b76a6
   - enabled: 1
@@ -80,15 +86,6 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Sara_Dialogue/Goodending3.unity
     guid: 805f5ad23d262d148bd96871c3a9d8cc
-  - enabled: 1
-    path: Assets/Scenes/Sara_Dialogue/Postlevelone1.unity
-    guid: 2ccf782470233f2488d76161898ae5ad
-  - enabled: 1
-    path: Assets/Scenes/Sara_Dialogue/Postlevelone2.unity
-    guid: 99278b3f778bd5447be993aaef111048
-  - enabled: 1
-    path: Assets/Scenes/Playtest2/WorkHorse1.unity
-    guid: abf495fcb5c6d6443a5f22df1e29c766
   m_configObjects:
     com.unity.input.settings: {fileID: 11400000, guid: bf3794be9a2e30e4d9efb3b770bb92b4, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
