@@ -20,6 +20,7 @@ public class ExpandingText : MonoBehaviour
         textObject = GetComponent<TextMeshProUGUI>();
         textObject.maxVisibleCharacters = 0;
         button.onClick.AddListener(ResetVisibleCharacters);
+        textObject.text.TrimEnd();
     }
 
     private void Update()
@@ -39,7 +40,6 @@ public class ExpandingText : MonoBehaviour
     private void OnEnable()
     {
         StartShowingText();
-        textObject.text.TrimEnd();
     }
 
     private void StartShowingText()
