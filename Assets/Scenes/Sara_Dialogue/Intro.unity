@@ -2504,6 +2504,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: BackgroundStreet_0
       objectReference: {fileID: 0}
+    - target: {fileID: 6259944864851775348, guid: 63400bbf0e2bf9e41b932131656eaa54, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.93
+      objectReference: {fileID: 0}
+    - target: {fileID: 6259944864851775348, guid: 63400bbf0e2bf9e41b932131656eaa54, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.93
+      objectReference: {fileID: 0}
+    - target: {fileID: 6259944864851775348, guid: 63400bbf0e2bf9e41b932131656eaa54, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.93
+      objectReference: {fileID: 0}
+    - target: {fileID: 6259944864851775348, guid: 63400bbf0e2bf9e41b932131656eaa54, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

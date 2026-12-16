@@ -1362,7 +1362,6 @@ GameObject:
   - component: {fileID: 966321615}
   - component: {fileID: 966321614}
   - component: {fileID: 966321613}
-  - component: {fileID: 966321616}
   m_Layer: 5
   m_Name: StartButton
   m_TagString: Untagged
@@ -1434,7 +1433,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 966321616}
+      - m_Target: {fileID: 465845022}
         m_TargetAssemblyTypeName: SceneChangeHandler, Assembly-CSharp
         m_MethodName: ChangeScene
         m_Mode: 5
@@ -1443,7 +1442,7 @@ MonoBehaviour:
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: WorkHorse1
+          m_StringArgument: Intro
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &966321614
@@ -1484,20 +1483,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 966321611}
   m_CullTransparentMesh: 1
---- !u!114 &966321616
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 966321611}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1dfe95a8ea8bd1d49a0af6a1278f6167, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SceneChangeHandler
-  pointsSystem: {fileID: 0}
-  lastSceneHolder: {fileID: 0}
 --- !u!1 &1030111948
 GameObject:
   m_ObjectHideFlags: 0
@@ -2446,7 +2431,6 @@ GameObject:
   - component: {fileID: 1455076081}
   - component: {fileID: 1455076080}
   - component: {fileID: 1455076079}
-  - component: {fileID: 1455076078}
   m_Layer: 5
   m_Name: QuitButton
   m_TagString: Untagged
@@ -2474,20 +2458,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: -390}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1455076078
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1455076076}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1dfe95a8ea8bd1d49a0af6a1278f6167, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SceneChangeHandler
-  pointsSystem: {fileID: 0}
-  lastSceneHolder: {fileID: 0}
 --- !u!114 &1455076079
 MonoBehaviour:
   m_ObjectHideFlags: 0
