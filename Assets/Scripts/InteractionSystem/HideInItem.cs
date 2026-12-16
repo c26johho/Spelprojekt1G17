@@ -15,6 +15,10 @@ public class HideInItem : MonoBehaviour
     private List<AIDestinationSetter> enemies;
     private void OnEnable()
     {
+        if (playerObject == null)
+        {
+            Debug.LogError("'Body' in ---Player--- needs to be inserted into each HideableObject");
+        }
         enemies = new List<AIDestinationSetter>();
         playerHidden = false;
         events = FindFirstObjectByType<EventManager>();

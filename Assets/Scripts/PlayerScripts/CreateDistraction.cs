@@ -16,9 +16,6 @@ public class CreateDistraction : MonoBehaviour
     [SerializeField] private float distractionLifeTime = 0;
     [Tooltip("The detection radius for enemies")]
     [SerializeField] private float radius;
-
-    [Header("Audio Source")]
-    [SerializeField] private AudioSource audioSource;
     public UnityEvent onDistractionUse;
     private GameObject instance;
     private float timer;
@@ -28,6 +25,10 @@ public class CreateDistraction : MonoBehaviour
     {
         if (instantiationTransform == null)
             instantiationTransform = transform;
+        if (onDistractionUse.GetPersistentEventCount() != 2)
+        {
+            Debug.LogWarning("Create Distraction in ---Player---/Body needs to have the ---UI---/CounterCanvas/DistractionCounter/DistractionAmount\ndragged into it with the functions UICounter.AddToCounter(-1) and UICounter.CompareCounter");
+        }
     }
 
     private void InstantiateDistractionPrefab()
