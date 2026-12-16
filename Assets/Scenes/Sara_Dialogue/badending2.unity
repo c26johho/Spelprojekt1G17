@@ -119,115 +119,6 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!1001 &96535140
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 622780793}
-    m_Modifications:
-    - target: {fileID: 2759825967983570820, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
-      propertyPath: m_Name
-      value: Dialogue
-      objectReference: {fileID: 0}
-    - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
-      propertyPath: dialogue.Array.size
-      value: 9
-      objectReference: {fileID: 0}
-    - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
-      propertyPath: 'dialogue.Array.data[0]'
-      value: 'Timothy: Oh, God. Mattie, please just hold on.'
-      objectReference: {fileID: 0}
-    - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
-      propertyPath: 'dialogue.Array.data[1]'
-      value: "Martha: I\u2019m sorry, darling. They\u2026 they came for us. Some
-        ran, but others\u2013"
-      objectReference: {fileID: 0}
-    - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
-      propertyPath: 'dialogue.Array.data[2]'
-      value: "Timothy: Don\u2019t talk, Mattie. Please, I can fix this."
-      objectReference: {fileID: 0}
-    - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
-      propertyPath: 'dialogue.Array.data[3]'
-      value: "Martha: You\u2019ve a good heart. But there\u2019s nothing you can
-        do now. \\n That wretch, Milton. He saw your poster. Said he was going to\u2026
-        get the coppers. We\u2019d be rich, he said. Tried to stop him. \\n Couldn\u2019t.
-        He\u2026 he went anyway. When they came\u2026people fought. Then\u2026"
-      objectReference: {fileID: 0}
-    - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
-      propertyPath: 'dialogue.Array.data[4]'
-      value: 'Timothy: No, no, no. Please, Martha, stay with me.'
-      objectReference: {fileID: 0}
-    - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
-      propertyPath: 'dialogue.Array.data[5]'
-      value: "Martha: Forgive me. Promise me\u2026 you won\u2019t let the world\u2026
-        tear you down."
-      objectReference: {fileID: 0}
-    - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
-      propertyPath: 'dialogue.Array.data[6]'
-      value: "Timothy: \u2026 I promise. But there's nothing left. Nothing!"
-      objectReference: {fileID: 0}
-    - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
-      propertyPath: 'dialogue.Array.data[7]'
-      value: "Martha: Then find it, Timmy. And don\u2019t you let go\u2026 of it.
-        That\u2019s what makes\u2026 this world good and just. Love\u2026 and care.
-        Not money\u2026 not guns."
-      objectReference: {fileID: 0}
-    - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
-      propertyPath: 'dialogue.Array.data[8]'
-      value: "Timothy: \u2026 I\u2019ll try."
-      objectReference: {fileID: 0}
-    - target: {fileID: 5551241757291883817, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 510.8186
-      objectReference: {fileID: 0}
-    - target: {fileID: 5551241757291883817, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 476.8988
-      objectReference: {fileID: 0}
-    - target: {fileID: 5551241757291883817, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5551241757291883817, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5551241757291883817, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5551241757291883817, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5551241757291883817, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5551241757291883817, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5551241757291883817, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5551241757291883817, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
---- !u!4 &96535141 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 5551241757291883817, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
-  m_PrefabInstance: {fileID: 96535140}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &302208468
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -443,6 +334,10 @@ PrefabInstance:
       value: -501
       objectReference: {fileID: 0}
     - target: {fileID: 4968117565633083220, guid: 53db52cdeb0139149abf39af49186767, type: 3}
+      propertyPath: button
+      value: 
+      objectReference: {fileID: 622780794}
+    - target: {fileID: 4968117565633083220, guid: 53db52cdeb0139149abf39af49186767, type: 3}
       propertyPath: timeBetweenLetters
       value: 0.038
       objectReference: {fileID: 0}
@@ -588,9 +483,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8626424438255401377, guid: 53db52cdeb0139149abf39af49186767, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1308148707}
-    - targetCorrespondingSourceObject: {fileID: 8626424438255401377, guid: 53db52cdeb0139149abf39af49186767, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 96535141}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 53db52cdeb0139149abf39af49186767, type: 3}
 --- !u!224 &622780793 stripped
@@ -760,7 +652,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
       propertyPath: onEndDialogue.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_StringArgument
-      value: aahending
+      value: badending3
       objectReference: {fileID: 0}
     - target: {fileID: 5551241757291883817, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
       propertyPath: m_LocalPosition.x
