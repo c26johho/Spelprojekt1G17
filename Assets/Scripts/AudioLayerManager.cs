@@ -16,7 +16,6 @@ public class AudioLayerManager : MonoBehaviour
 	public GameObject enemyContainer;
 	public AudioSource music;
 	public AudioSource layer;
-	public bool showDebugUi = false;
 	public List<ChaseState> states;
 
 	private EnemyMovementHandler[] enemies;
@@ -82,54 +81,5 @@ public class AudioLayerManager : MonoBehaviour
 		}
 
 		lastCheck = current;
-	}
-
-	private void OnGUI()
-	{
-		if (!showDebugUi || !layer)
-		{
-			return;
-		}
-
-		var position = new Rect(20f, 0f, 150f, 140f);
-		position.y = (Screen.height / 2f) - (position.height / 2f);
-
-		GUI.BeginGroup(position);
-		{
-			position.x = 0;
-			position.y = 0;
-			GUI.Box(position, "Audio layer");
-
-			position.x = 10f;
-			position.y = 20f;
-			position.height = 20f;
-			position.width -= position.x * 2f;
-			GUI.Label(position, "Status: " + (manual ? $"<b>{!layer.mute}</b>" : (!layer.mute).ToString()));
-
-			position.y += 15f;
-			float time = music.time % (60f / 110f);
-			GUI.Label(position, $"Time: {time:F3}" + (time < 0.1f ? " *" : string.Empty));
-
-			position.y += 25f;
-			if (GUI.Button(position, "Add"))
-			{
-				manual = true;
-				AddLayer();
-			}
-
-			position.y += 25f;
-			if (GUI.Button(position, "Remove"))
-			{
-				manual = true;
-				RemoveLayer();
-			}
-
-			position.y += 25f;
-			if (GUI.Button(position, "Reset"))
-			{
-				manual = false;
-			}
-		}
-		GUI.EndGroup();
 	}
 }

@@ -280,6 +280,10 @@ PrefabInstance:
       value: -509
       objectReference: {fileID: 0}
     - target: {fileID: 4968117565633083220, guid: 53db52cdeb0139149abf39af49186767, type: 3}
+      propertyPath: button
+      value: 
+      objectReference: {fileID: 1141018235}
+    - target: {fileID: 4968117565633083220, guid: 53db52cdeb0139149abf39af49186767, type: 3}
       propertyPath: timeBetweenLetters
       value: 0.038
       objectReference: {fileID: 0}
@@ -557,6 +561,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 849242d8f87b32c449e6e738769a8e0e, type: 3}
+--- !u!114 &1695564525 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8212434645568190014, guid: 849242d8f87b32c449e6e738769a8e0e, type: 3}
+  m_PrefabInstance: {fileID: 1695564524}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1dfe95a8ea8bd1d49a0af6a1278f6167, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SceneChangeHandler
 --- !u!114 &1879415575 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5881584831353485455, guid: 53db52cdeb0139149abf39af49186767, type: 3}
@@ -588,6 +603,14 @@ PrefabInstance:
       propertyPath: nextButton
       value: 
       objectReference: {fileID: 1141018235}
+    - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
+      propertyPath: lastButtonText
+      value: Proceed
+      objectReference: {fileID: 0}
+    - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
+      propertyPath: defaultButtonText
+      value: Next
+      objectReference: {fileID: 0}
     - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
       propertyPath: dialogue.Array.size
       value: 9
@@ -649,6 +672,18 @@ PrefabInstance:
       propertyPath: 'dialogue.Array.data[11]'
       value: "Martha: That\u2019s my boy. You\u2019ll be alright, dearie. You\u2019ll
         be\u2026"
+      objectReference: {fileID: 0}
+    - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
+      propertyPath: onEndDialogue.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1695564525}
+    - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
+      propertyPath: onEndDialogue.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: ChangeScene
+      objectReference: {fileID: 0}
+    - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
+      propertyPath: onEndDialogue.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_StringArgument
+      value: badending4
       objectReference: {fileID: 0}
     - target: {fileID: 5551241757291883817, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
       propertyPath: m_LocalPosition.x

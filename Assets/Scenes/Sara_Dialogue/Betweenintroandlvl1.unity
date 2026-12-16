@@ -346,6 +346,14 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1822356616}
     - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
+      propertyPath: lastButtonText
+      value: Proceed
+      objectReference: {fileID: 0}
+    - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
+      propertyPath: defaultButtonText
+      value: Next
+      objectReference: {fileID: 0}
+    - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
       propertyPath: dialogue.Array.size
       value: 4
       objectReference: {fileID: 0}
@@ -533,6 +541,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -512
       objectReference: {fileID: 0}
+    - target: {fileID: 4968117565633083220, guid: 53db52cdeb0139149abf39af49186767, type: 3}
+      propertyPath: button
+      value: 
+      objectReference: {fileID: 1822356616}
     - target: {fileID: 4968117565633083220, guid: 53db52cdeb0139149abf39af49186767, type: 3}
       propertyPath: timeBetweenLetters
       value: 0.038
