@@ -52,14 +52,14 @@ TagManager:
   - name: WalkInFront
     uniqueID: 4116616213
     locked: 0
-  - name: Player
-    uniqueID: 1496766901
-    locked: 0
   - name: CollisionLow
     uniqueID: 2888583463
     locked: 0
   - name: CollisionHigh
     uniqueID: 1436144137
+    locked: 0
+  - name: Player
+    uniqueID: 1496766901
     locked: 0
   - name: WalkBehind
     uniqueID: 3954906013
