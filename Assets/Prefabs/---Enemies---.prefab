@@ -108,6 +108,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8282880320061529267, guid: b8bd3473ec830c245a6b6968ea960be6, type: 3}
+      propertyPath: m_ApplyToSortingLayers.Array.size
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8282880320061529267, guid: b8bd3473ec830c245a6b6968ea960be6, type: 3}
+      propertyPath: 'm_ApplyToSortingLayers.Array.data[4]'
+      value: -1406383833
+      objectReference: {fileID: 0}
     - target: {fileID: 8448729563026930589, guid: b8bd3473ec830c245a6b6968ea960be6, type: 3}
       propertyPath: m_Name
       value: PatrollingEnemy
