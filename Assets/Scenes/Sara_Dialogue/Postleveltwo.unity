@@ -392,6 +392,14 @@ PrefabInstance:
         Silent Quill wish those tasked with investigating this affair all the luck
         in the world. \\n - D. Justice, investigator and part-time journalist "
       objectReference: {fileID: 0}
+    - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
+      propertyPath: onEndDialogue.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 8212434645568190014, guid: 849242d8f87b32c449e6e738769a8e0e, type: 3}
+    - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
+      propertyPath: onEndDialogue.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: ChangeScene
+      objectReference: {fileID: 0}
     - target: {fileID: 5551241757291883817, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
       propertyPath: m_LocalPosition.x
       value: 338.68323

@@ -232,6 +232,10 @@ PrefabInstance:
       value: -494
       objectReference: {fileID: 0}
     - target: {fileID: 4968117565633083220, guid: 53db52cdeb0139149abf39af49186767, type: 3}
+      propertyPath: button
+      value: 
+      objectReference: {fileID: 2054425373}
+    - target: {fileID: 4968117565633083220, guid: 53db52cdeb0139149abf39af49186767, type: 3}
       propertyPath: timeBetweenLetters
       value: 0.038
       objectReference: {fileID: 0}
@@ -408,6 +412,18 @@ PrefabInstance:
         truly succeed in this endeavour, we have to consider whether or not we will
         need to shed the shackles of tradition in order to embrace the future. We
         have all we need, ladies and gentlemen. We only need link the pieces together. "
+      objectReference: {fileID: 0}
+    - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
+      propertyPath: onEndDialogue.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 8212434645568190014, guid: 849242d8f87b32c449e6e738769a8e0e, type: 3}
+    - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
+      propertyPath: onEndDialogue.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: ChangeScene
+      objectReference: {fileID: 0}
+    - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
+      propertyPath: onEndDialogue.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_StringArgument
+      value: Goodending2
       objectReference: {fileID: 0}
     - target: {fileID: 5551241757291883817, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
       propertyPath: m_LocalPosition.x
