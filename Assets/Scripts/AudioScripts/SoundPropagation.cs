@@ -139,14 +139,22 @@ public class SoundPropagation : MonoBehaviour
         if (listenerComponent != null) ears = listenerComponent.transform;
         else Debug.LogWarning("SoundPropagation: no AudioListener in the scene.", this);
 
-        if (graph == null) Debug.LogWarning("SoundPropagation: no DiffractionGraph in the scene.", this);
+        if (graph == null) Debug.LogWarning("SoundPropagation: no DiffractionGraph in the scene. Import prefab SoundGraph into Scene", this);
         else
         {
             wallFilter = new ContactFilter2D();
             wallFilter.SetLayerMask(graph.wallMask);
             wallFilter.useTriggers = false;
         }
-        if (listener == null) Debug.LogWarning("SoundPropagation: Listener is not set. Drag the player into it.", this);
+
+        if (listener == null)
+        {
+            listener = GameObject.Find("---Player---").transform;
+            if (listener == null)
+            {
+                Debug.LogWarning("No player found in Scene. Import prefab '---Player---'", this);
+            }
+        }
 
         lastStepPosition = transform.position;
     }
