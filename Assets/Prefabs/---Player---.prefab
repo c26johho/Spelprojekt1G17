@@ -1046,7 +1046,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FootstepAudio
   stepClips:
-  - {fileID: 8300000, guid: 721db68289ffe4f4faed4efb84a009d3, type: 3}
   - {fileID: 8300000, guid: 2eb6cfe06e7010e43bb0a4ca0dc8b92f, type: 3}
   - {fileID: 8300000, guid: 7ddfa265550a4cd4e8be291f00c96d8b, type: 3}
   - {fileID: 8300000, guid: 38832cfdd543ea840822621d0dd8058b, type: 3}
@@ -1059,8 +1058,8 @@ MonoBehaviour:
   avoidRepeat: 1
   volumeMin: 0.667
   volumeMax: 0.774
-  pitchMin: 0.972
-  pitchMax: 1.125
+  pitchMin: 1
+  pitchMax: 1.205
   audioSource: {fileID: 0}
 --- !u!114 &4739210623152969704
 MonoBehaviour:
@@ -1075,7 +1074,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   RunClips:
-  - {fileID: 8300000, guid: 721db68289ffe4f4faed4efb84a009d3, type: 3}
   - {fileID: 8300000, guid: 2eb6cfe06e7010e43bb0a4ca0dc8b92f, type: 3}
   - {fileID: 8300000, guid: 7ddfa265550a4cd4e8be291f00c96d8b, type: 3}
   - {fileID: 8300000, guid: 38832cfdd543ea840822621d0dd8058b, type: 3}
@@ -1088,8 +1086,8 @@ MonoBehaviour:
   avoidRepeat: 1
   volumeMin: 0.769
   volumeMax: 0.917
-  pitchMin: 1.125
-  pitchMax: 1.379
+  pitchMin: 1.292
+  pitchMax: 1.634
   audioSource: {fileID: 0}
 --- !u!1 &8586309450852445770
 GameObject:
