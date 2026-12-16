@@ -9,7 +9,9 @@ public class HideInItem : MonoBehaviour
 
     [SerializeField] private GameObject playerObject;
     [SerializeField] private SpriteRenderer sprite;
+    [SerializeField] private TMPro.TextMeshProUGUI textObject;
     [SerializeField] private bool playerCanHide;
+    
     public bool playerNear, playerHidden, enemySeesPlayer;
     private EventManager events;
     private List<AIDestinationSetter> enemies;
@@ -38,6 +40,8 @@ public class HideInItem : MonoBehaviour
     private void Update()
     {
         if (playerNear)
+        {
+            
             foreach (var enemyDest in enemies)
             {
                 if (enemyDest.target != null &&
@@ -46,6 +50,9 @@ public class HideInItem : MonoBehaviour
                     enemySeesPlayer = true;
                 }
             }
+        }
+
+        ShowText();
     }
 
     private void OnDisable()
@@ -71,13 +78,20 @@ public class HideInItem : MonoBehaviour
             else
             {
                 sprite.color = Color.white;
+                textObject.text = GetPrompt();
             }
         }
     }
-    public string GetPrompt()
+    private string GetPrompt()
     {
-        if (enemySeesPlayer)
-            return "Unavailable, player is spotted!";
-        return "Press [E] to Hide";
+        if (!playerHidden)
+            return enemySeesPlayer ? "Unavailable, player is spotted!" : "Press [E] to Hide";
+        return "Press [E] to Leave";
+    }
+
+    private void ShowText()
+    {
+        textObject.gameObject.SetActive(playerNear || playerHidden);
+        textObject.text = playerNear || playerHidden ? GetPrompt() : "";
     }
 }
