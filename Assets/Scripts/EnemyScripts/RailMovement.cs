@@ -9,12 +9,11 @@ public class RailMovement : MonoBehaviour
     public Vector2 direction { get; private set; }
     public bool active { get; set; }
     public bool hasReturned { get; set; } = true;
-    private int index;
+    public int index { get; set; }
     private Transform tf;
     private float timer, distanceRemaining;
     private bool waiting, moving, movingForwards;
-    private bool right, left, up, down;
-    private Animator animator;
+    
     /// <summary>
     /// On awake, set the objects transform to the first vertex of the path. Setting movingForwards, moving and active
     /// to true means that the object starts to move on the first frame and continues until told otherwise.
@@ -27,12 +26,7 @@ public class RailMovement : MonoBehaviour
         moving = true;
         active = true;
     }
-
-    private void Start()
-    {
-        tf.position = GetVertex(index);
-    }
-
+    
     /// <summary>
     /// Every frame, check if active = true. If so, check if moving = true. If both are true, move the object according
     /// to the function Move(). If moving = false, it means the object is currently still and should remain still until
@@ -166,7 +160,7 @@ public class RailMovement : MonoBehaviour
     /// </summary>
     /// <param name="idx"></param>
     /// <returns></returns>
-    private Vector3 GetVertex(int idx)
+    public Vector3 GetVertex(int idx)
     {
         return path.GetPosition(idx);
     }

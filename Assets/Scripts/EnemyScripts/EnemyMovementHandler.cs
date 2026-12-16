@@ -14,6 +14,9 @@ public class EnemyMovementHandler : MonoBehaviour
     public  AIDestinationSetter aiDest { get; private set; }
     [SerializeField] private LightCone cone;
     [SerializeField] private Animator animator;
+    [Header("Late Spawn")]
+    [SerializeField] private bool lateSpawn;
+    
     public Pathfinding pathfinding;
     public Rail railMovement;
     public Sprites sprites;
@@ -25,8 +28,9 @@ public class EnemyMovementHandler : MonoBehaviour
     private Coroutine searching, turning;
     private SpriteRenderer sprite;
 
-    
     public UnityEvent playerSpotted;
+    
+
     private void Awake()
     {
         railM = GetComponent<RailMovement>();
@@ -39,6 +43,9 @@ public class EnemyMovementHandler : MonoBehaviour
 
     private void Start()
     {
+        if (!lateSpawn)
+            transform.position = railM.GetVertex(railM.index);
+        else LateSpawn();
         playerSpotted.AddListener(OnPlayerSpotted);
         sprite = animator.gameObject.GetComponent<SpriteRenderer>();
     }
@@ -113,12 +120,24 @@ public class EnemyMovementHandler : MonoBehaviour
     {
         isChasing = true;
     }
+
+    private void LateSpawn()
+    {
+        PathfindToRail();
+        railM.path = railMovement.path;
+    }
+    private void PathfindToRail()
+    {
+        ActivatePathfinding();
+        CreateReturnPoint(railMovement.path.GetPosition(0));
+        ReturnToPath();
+    }
     
 //Start of chasing
     public void SetTarget(Transform newTarget)
     {
         ActivatePathfinding();
-        CreateReturnPoint();
+        CreateReturnPoint(transform.position);
         aiDest.target = newTarget;
         if (searching != null)
         {
@@ -151,18 +170,18 @@ public class EnemyMovementHandler : MonoBehaviour
         }
         
     }
-    private void CreateReturnPoint()
+
+    private void CreateReturnPoint(Vector2 location)
     {
         if (aiDest.returnPoint != null) return;
         aiDest.returnPoint = new GameObject("ReturnPoint_" + this.gameObject.name);
         aiDest.returnPoint.tag = "ReturnPoint";
         aiDest.returnPoint.transform.SetPositionAndRotation(
             new Vector3(
-                Mathf.Floor(transform.position.x) + 0.5f,
-                Mathf.Floor(transform.position.y) + 0.5f), 
+                Mathf.Floor(location.x) + 0.5f,
+                Mathf.Floor(location.y) + 0.5f), 
             transform.rotation);
     }
-
     private void LostLineOfSight()
     {
         CreateLastSeenPoint();
@@ -242,13 +261,13 @@ public class EnemyMovementHandler : MonoBehaviour
         ReturnToPath();
     }
 // Activations    
-    private void ActivatePathfinding()
+    public void ActivatePathfinding()
     {
         aiLerp.enabled = true;
         railM.active = false;
         railM.hasReturned = false;
     }
-    private void ActivateRailMovement()
+    public void ActivateRailMovement()
     {
         aiLerp.enabled = false;
         railM.active = true;
