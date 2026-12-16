@@ -376,7 +376,7 @@ public class EnemyMovementHandler : MonoBehaviour
     {
         this.inspectorDeg = deg;
         deg %= 360;
-        if (deg < 45 && deg > 315)
+        if (deg < 45 || deg > 315)
         {
             return FacingDirection.Up;
         }
