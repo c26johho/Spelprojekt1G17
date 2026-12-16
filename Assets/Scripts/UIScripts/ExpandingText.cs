@@ -39,6 +39,7 @@ public class ExpandingText : MonoBehaviour
     private void OnEnable()
     {
         StartShowingText();
+        textObject.text.TrimEnd();
     }
 
     private void StartShowingText()
@@ -49,7 +50,6 @@ public class ExpandingText : MonoBehaviour
 
     private void RollOutText(float t)
     {
-        
         if (t >= timeBetweenLetters)
         {
             timer = 0;
@@ -65,7 +65,5 @@ public class ExpandingText : MonoBehaviour
     {
         active = true;
         textObject.maxVisibleCharacters = 0;
-        Debug.Log(active + " status of active");
-        Debug.Log(textObject.maxVisibleCharacters + " amount of visibleCharacters");
     }
 }

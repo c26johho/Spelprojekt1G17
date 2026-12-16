@@ -34,7 +34,7 @@ public class Dialogue : MonoBehaviour
         // If we're not at the end of the list yet: update text in text-box
         if (currentIndex < dialogue.Count)
         {
-            textBox.text = dialogue[currentIndex];
+            textBox.text = dialogue[currentIndex].TrimEnd();
             if (currentIndex == 0)
             {
                 TMPro.TextMeshProUGUI buttonText = nextButton.GetComponentInChildren<TMPro.TextMeshProUGUI>();
