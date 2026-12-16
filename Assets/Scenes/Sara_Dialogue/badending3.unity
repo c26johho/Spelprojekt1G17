@@ -303,6 +303,10 @@ PrefabInstance:
       propertyPath: m_margin.z
       value: -857.0868
       objectReference: {fileID: 0}
+    - target: {fileID: 5881584831353485455, guid: 53db52cdeb0139149abf39af49186767, type: 3}
+      propertyPath: m_fontStyle
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8626424438255401377, guid: 53db52cdeb0139149abf39af49186767, type: 3}
       propertyPath: m_Pivot.x
       value: 0
