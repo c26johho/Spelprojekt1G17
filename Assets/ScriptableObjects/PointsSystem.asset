@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 23405b7b375806848b035a418141708a, type: 3}
   m_Name: PointsSystem
   m_EditorClassIdentifier: Assembly-CSharp::PointsSystem
-  textObject: {fileID: 0}
   threshold: 500
   breadTypes:
     bread: 50
     victorianPudding: 150
     lemonTart: 250
+  pointTotal: 0

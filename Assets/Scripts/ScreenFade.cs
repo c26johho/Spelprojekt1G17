@@ -13,13 +13,15 @@ public class ScreenFade : MonoBehaviour
     private SpriteRenderer spriteRenderer;
     private void Awake()
     {
-        enabled = true;
         spriteRenderer = GetComponent<SpriteRenderer>();
     }
 
     private void OnEnable()
     {
-        if (shouldNotFadeIn) return;
+        if (shouldNotFadeIn)
+        {
+            return;
+        }
         Fade(true);
     }
 

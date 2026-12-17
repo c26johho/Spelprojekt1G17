@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5234738321203644984}
   - component: {fileID: 8212434645568190014}
+  - component: {fileID: 2995975746760640387}
   m_Layer: 0
   m_Name: SceneChangeHandler
   m_TagString: Untagged
@@ -47,6 +48,33 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SceneChangeHandler
   pointsSystem: {fileID: 11400000, guid: e99022f9aec5e034d95083d828575161, type: 2}
   lastSceneHolder: {fileID: 11400000, guid: fbda99d1b3e2b5740aaa32fd49679ee1, type: 2}
+--- !u!114 &2995975746760640387
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 831665621313560844}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f56ba5a0dbc387d4fad03a1e5c25093b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UnityEventOnEnabled
+  customEvent:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 3557098472042189163}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
 --- !u!1 &3557098472042189163
 GameObject:
   m_ObjectHideFlags: 0
@@ -152,4 +180,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScreenFade
   duration: 1
-  shouldFadeIn: 0
+  shouldNotFadeIn: 0
