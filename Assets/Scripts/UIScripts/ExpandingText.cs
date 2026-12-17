@@ -20,7 +20,7 @@ public class ExpandingText : MonoBehaviour
         textObject = GetComponent<TextMeshProUGUI>();
         textObject.maxVisibleCharacters = 0;
         button.onClick.AddListener(ResetVisibleCharacters);
-        textObject.text.TrimEnd();
+        textObject.text = textObject.text.TrimEnd();
     }
 
     private void Update()
@@ -53,11 +53,16 @@ public class ExpandingText : MonoBehaviour
         if (t >= timeBetweenLetters)
         {
             timer = 0;
-            if (textObject.text[textObject.maxVisibleCharacters].Equals(' ') ||
-                textObject.text[textObject.maxVisibleCharacters].Equals('"') &&
-                textObject.maxVisibleCharacters != textObject.text.Length)
+            if (textObject.maxVisibleCharacters < textObject.text.Length)
+            {
+                if (textObject.text[textObject.maxVisibleCharacters].Equals(' ') ||
+                    textObject.text[textObject.maxVisibleCharacters].Equals('"'))
+                {
+                    textObject.maxVisibleCharacters++;
+                }
+
                 textObject.maxVisibleCharacters++;
-            textObject.maxVisibleCharacters++;
+            }
         }
     }
     
