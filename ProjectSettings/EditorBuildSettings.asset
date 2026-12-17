@@ -63,10 +63,10 @@ EditorBuildSettings:
     path: Assets/Scenes/JohanTest/JohanLevel3.unity
     guid: f49a5f55521df4e468b33d7a8ed3b3c9
   - enabled: 1
-    path: Assets/Scenes/JohanTest/JohanOverThreshold.unity
+    path: Assets/Scenes/Playtest2/OverThreshold.unity
     guid: 6350a6aa265cc1e42b0ef90f7f1be620
   - enabled: 1
-    path: Assets/Scenes/JohanTest/JohanUnderThreshold.unity
+    path: Assets/Scenes/Playtest2/UnderThreshold.unity
     guid: 5c6ed75f6247e8e4592fb4045d4b5445
   - enabled: 0
     path: Assets/Scenes/Sara_Dialogue/badending2.unity

@@ -56,18 +56,6 @@ PrefabInstance:
       propertyPath: m_LocalScale.z
       value: 1.5
       objectReference: {fileID: 0}
-    - target: {fileID: 7224366922844286338, guid: b8bd3473ec830c245a6b6968ea960be6, type: 3}
-      propertyPath: railMovement.speed
-      value: 1.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 7224366922844286338, guid: b8bd3473ec830c245a6b6968ea960be6, type: 3}
-      propertyPath: pathfinding.chaseSpeed
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 7224366922844286338, guid: b8bd3473ec830c245a6b6968ea960be6, type: 3}
-      propertyPath: pathfinding.returnSpeed
-      value: 1.5
-      objectReference: {fileID: 0}
     - target: {fileID: 7772204874785400344, guid: b8bd3473ec830c245a6b6968ea960be6, type: 3}
       propertyPath: m_LocalPosition.x
       value: -5.46144
