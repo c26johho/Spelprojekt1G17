@@ -108,6 +108,8 @@ public class SoundPropagation : MonoBehaviour
     AudioSource pathSource, wallSource;
     AudioLowPassFilter lowPass;
     Transform ears;
+    private FollowingCamera followingCamera;
+    private bool followingCameraExists;
     ContactFilter2D wallFilter;
     readonly List<SoundPath> paths = new List<SoundPath>();
     readonly RaycastHit2D[] rayHits = new RaycastHit2D[16];
@@ -136,7 +138,11 @@ public class SoundPropagation : MonoBehaviour
     void Start()
     {
         var listenerComponent = FindFirstObjectByType<AudioListener>();
-        if (listenerComponent != null) ears = listenerComponent.transform;
+        if (listenerComponent != null)
+        {
+            ears = listenerComponent.transform;
+            
+        }
         else Debug.LogWarning("SoundPropagation: no AudioListener in the scene.", this);
 
         if (graph == null) Debug.LogWarning("SoundPropagation: no DiffractionGraph in the scene. Import prefab SoundGraph into Scene", this);
@@ -149,7 +155,7 @@ public class SoundPropagation : MonoBehaviour
 
         if (listener == null)
         {
-            listener = GameObject.Find("---Player---").transform;
+            listener = GameObject.Find("Main Camera").transform;
             if (listener == null)
             {
                 Debug.LogWarning("No player found in Scene. Import prefab '---Player---'", this);
@@ -228,7 +234,11 @@ public class SoundPropagation : MonoBehaviour
     void Update()
     {
         if (listener == null || ears == null || graph == null) return;
-
+        if (followingCameraExists)
+        {
+            Debug.Log(ears.position + " Ears position");
+            ears.position = followingCamera.transform.position;
+        }
         // Applied every frame so they can be tweaked live in the Inspector.
         pathSource.spatialize = wallSource.spatialize = useSpatializer;
 

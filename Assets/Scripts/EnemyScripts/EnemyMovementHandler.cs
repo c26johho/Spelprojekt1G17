@@ -5,6 +5,7 @@ using Pathfinding;
 using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.Serialization;
 
 [RequireComponent(typeof(RailMovement),typeof(AILerp), typeof(AIDestinationSetter))]
 public class EnemyMovementHandler : MonoBehaviour
@@ -14,6 +15,9 @@ public class EnemyMovementHandler : MonoBehaviour
     public  AIDestinationSetter aiDest { get; private set; }
     [SerializeField] private LightCone cone;
     [SerializeField] private Animator animator;
+    [SerializeField] private SpriteRenderer idleRenderer;
+    [SerializeField] private SpriteRenderer walkRenderer;
+
     [Header("Late Spawn")]
     [SerializeField] private bool lateSpawn;
     
@@ -26,10 +30,8 @@ public class EnemyMovementHandler : MonoBehaviour
     private float searchTimer;
     private bool isChasing;
     private Coroutine searching, turning;
-    private SpriteRenderer sprite;
-
     public UnityEvent playerSpotted;
-    
+    public float inspectorDeg;
 
     private void Awake()
     {
@@ -47,7 +49,6 @@ public class EnemyMovementHandler : MonoBehaviour
             transform.position = railM.GetVertex(railM.index);
         else LateSpawn();
         playerSpotted.AddListener(OnPlayerSpotted);
-        sprite = animator.gameObject.GetComponent<SpriteRenderer>();
     }
 
     private void Update()
@@ -87,33 +88,36 @@ public class EnemyMovementHandler : MonoBehaviour
         animator.SetFloat("velocityX", GetVelocity().x);
         if (GetVelocity().x < 0)
         {
-            sprite.flipX = true;
+            walkRenderer.flipX = true;
         }
-        else sprite.flipX = false;
+        else walkRenderer.flipX = false;
         animator.SetFloat("velocityY", GetVelocity().y);
         if (GetVelocity().Equals(Vector2.zero))
             animator.SetBool("notMoving", true);
         else animator.SetBool("notMoving", false);
         if (animator.GetBool("notMoving"))
         {
+            walkRenderer.enabled = false;
+            idleRenderer.enabled = true;
             switch (facingDirection)
             {
                 case FacingDirection.Up:
-                    sprite.sprite = sprites.upSprite;
+                    idleRenderer.sprite = sprites.upSprite;
                     break;
                 case FacingDirection.Down:
-                    sprite.sprite = sprites.downSprite;
+                    idleRenderer.sprite = sprites.downSprite;
                     break;
                 default :
-                    sprite.sprite = sprites.sideSprite;
+                    idleRenderer.sprite = sprites.sideSprite;
                     break;
             }
 
-            if (facingDirection == FacingDirection.Left)
-            {
-                sprite.flipX = true;
-            }
-            else sprite.flipX = false;
+            idleRenderer.flipX = facingDirection == FacingDirection.Left;
+        }
+        else
+        {
+            walkRenderer.enabled = true;
+            idleRenderer.enabled = false;
         }
     }
     private void OnPlayerSpotted()
@@ -370,8 +374,9 @@ public class EnemyMovementHandler : MonoBehaviour
 
     private FacingDirection GetFacingDirectionFromDeg(float deg)
     {
+        this.inspectorDeg = deg;
         deg %= 360;
-        if (deg < 45 && deg > 315)
+        if (deg < 45 || deg > 315)
         {
             return FacingDirection.Up;
         }
@@ -395,6 +400,8 @@ public class EnemyMovementHandler : MonoBehaviour
 
     private Vector2 GetVelocity()
     {
+        if (state == ChaseState.Searching)
+            return Vector2.zero;
         if (state == ChaseState.Patrolling)
         {
             return GetMoveDir() * railMovement.speed;

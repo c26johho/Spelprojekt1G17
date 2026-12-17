@@ -11,8 +11,12 @@ public class CreateDistraction : MonoBehaviour
     [SerializeField] private GameObject prefabToInstantiate;
     [Tooltip("The transform the instance should be created at. Default the transform of the object creating the instance.")]
     [SerializeField] private Transform instantiationTransform;
-    [Tooltip("If set to 0 it will 'live' indefinitely until another script destroys it")] 
+
+    
     [Header("Values")]
+    [Tooltip("The rotation of the sprite of the distraction")]
+    [SerializeField] private float spriteRotation;
+    [Tooltip("If set to 0 it will 'live' indefinitely until another script destroys it")]
     [SerializeField] private float distractionLifeTime = 0;
     [Tooltip("The detection radius for enemies")]
     [SerializeField] private float radius;
@@ -23,6 +27,7 @@ public class CreateDistraction : MonoBehaviour
     private float timer;
     private GameObject folder;
     private bool outOfDistraction;
+    private Quaternion distractionRotation;
     private void Start()
     {
         timer = cooldownTimer;
@@ -54,7 +59,7 @@ public class CreateDistraction : MonoBehaviour
             new Vector3(
                 Mathf.Floor(instantiationTransform.position.x) + 0.5f,
                 Mathf.Floor(instantiationTransform.position.y) + 0.5f), 
-            instantiationTransform.rotation);
+            GetRotationOfSprite());
         instance.transform.SetParent(folder.transform);
         SetInstanceStats();
         // if instanceLifeTime is more than zero, destroy the instance after that much time
@@ -79,5 +84,10 @@ public class CreateDistraction : MonoBehaviour
     public void DisableDistraction()
     {
         outOfDistraction = true;
+    }
+
+    private Quaternion GetRotationOfSprite()
+    {
+        return Quaternion.AngleAxis(spriteRotation, Vector3.forward);
     }
 }
