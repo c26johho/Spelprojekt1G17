@@ -26,7 +26,7 @@ public class Dialogue : MonoBehaviour
         if (currentIndex < 0)
         {
             onStartDialogue?.Invoke();
-            //nextButton?.onClick.AddListener(NextDialogue);
+            nextButton?.onClick.AddListener(NextDialogue);
         }
         // Move to the next item in the list of dialogue-lines
         currentIndex++;
