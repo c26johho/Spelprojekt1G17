@@ -15,7 +15,7 @@ EditorBuildSettings:
     path: Assets/Scenes/Sara_Dialogue/Betweenintroandlvl1.unity
     guid: 04f65b475f4de1f4abc6751dda35a2ba
   - enabled: 1
-    path: Assets/Scenes/Playtest2/WorkHorse1.unity
+    path: Assets/Scenes/Playtest2/Level1.unity
     guid: abf495fcb5c6d6443a5f22df1e29c766
   - enabled: 1
     path: Assets/Scenes/Sara_Dialogue/Postlevelone1.unity
