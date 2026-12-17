@@ -66,6 +66,11 @@ public class FourDirTopDown : MonoBehaviour
 
     }
 
+    private void OnEnable()
+    {
+        StartCoroutine(RechargeStamina());
+    }
+
     private void Update()
     {
         UpdateSprintStamina();
@@ -182,7 +187,6 @@ public class FourDirTopDown : MonoBehaviour
             currentStamina += Time.deltaTime * sprintStaminaRecharge;
             yield return null;
         }
-
         currentStamina = maxSprintStamina;
     }
 }
