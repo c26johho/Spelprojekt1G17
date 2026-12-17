@@ -14,7 +14,7 @@ public class SceneChangeHandler : MonoBehaviour
     [SerializeField] private PointsSystem pointsSystem;
     [SerializeField] private LastScene lastSceneHolder;
     private EventManager events;
-    
+    private ScreenFade screenFade;
     
     private void OnEnable()
     {
@@ -25,6 +25,7 @@ public class SceneChangeHandler : MonoBehaviour
     private void Start()
     {
         lastSceneHolder.currentScene = this.gameObject.scene.name;
+        screenFade = GetComponentInChildren<ScreenFade>();
     }
 
     private void OnDisable()
@@ -34,6 +35,7 @@ public class SceneChangeHandler : MonoBehaviour
 
     public void ChangeScene(string sceneName)
     {
+        screenFade.Fade(false);
         SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Single);
         events.PublishSceneChangeEvent();
     }
