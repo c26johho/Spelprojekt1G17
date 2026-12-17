@@ -67,5 +67,8 @@ TagManager:
   - name: UI
     uniqueID: 1220254097
     locked: 0
+  - name: Fade
+    uniqueID: 3255612205
+    locked: 0
   m_RenderingLayers:
   - Default
