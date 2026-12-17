@@ -101,11 +101,11 @@ public class RailMovement : MonoBehaviour
         if (distRem < 0.01f)
         {
             index++;
-            InitiateWait(index);
             if (index >= path.positionCount)
             {
                 index = 0;
             }
+            InitiateWait(index);
             if (index + 1 >= path.positionCount)
             {
                 if (path.loop)
@@ -132,12 +132,12 @@ public class RailMovement : MonoBehaviour
         if (distRem < 0.01f)
         {
             index--;
-            InitiateWait(index);
             if (index <= 0)
             {
                 index = 0;
                 movingForwards = true;
             }
+            InitiateWait(index);
         }
     }
     
@@ -219,7 +219,11 @@ public class RailMovement : MonoBehaviour
     {
         return GetFacingDirection(GetDir(0, 1));
     }
-    
+
+    public bool GetMoving()
+    {
+        return moving;
+    }
 } 
 public enum FacingDirection
 {
