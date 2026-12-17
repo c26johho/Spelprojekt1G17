@@ -351,25 +351,23 @@ public class EnemyMovementHandler : MonoBehaviour
     {
         if (state == ChaseState.Patrolling)
         {
-            return railM.direction;
+            return railM.GetMoving() ? railM.direction : Vector2.zero;
         }
-        else
+        GetLerpDir();
+        switch (facingDirection)
         {
-            GetLerpDir();
-            switch (facingDirection)
-            {
-                case FacingDirection.Right:
-                    return new Vector2(1, 0);
-                case FacingDirection.Left:
-                    return new Vector2(-1, 0);
-                case FacingDirection.Up:
-                    return new Vector2(0, 1);
-                case FacingDirection.Down:
-                    return new Vector2(0, -1);
-                default:
-                    return new Vector2(0, 0);
-            }
+            case FacingDirection.Right:
+                return new Vector2(1, 0);
+            case FacingDirection.Left:
+                return new Vector2(-1, 0);
+            case FacingDirection.Up:
+                return new Vector2(0, 1);
+            case FacingDirection.Down:
+                return new Vector2(0, -1);
+            default:
+                return new Vector2(0, 0);
         }
+        
     }
 
     private FacingDirection GetFacingDirectionFromDeg(float deg)
