@@ -9,6 +9,7 @@ TagManager:
   - ReturnPoint
   - LastSeen
   - Bread
+  - FeetCollider
   layers:
   - Default
   - TransparentFX
@@ -25,8 +26,8 @@ TagManager:
   - Enemy
   - CollisionLow
   - Distraction
-  - 
-  - 
+  - FeetCollider
+  - HideableObject
   - 
   - 
   - 
