@@ -438,24 +438,25 @@ PrefabInstance:
       value: "SILENT QUILL SPECIAL: PECULIAR THEFTS PERPLEX LOCAL POLICE \\n When
         one thinks of a thief or burglar, the image that is conjured up in one's
         mind is that of a figure clad in dark garments, tiptoeing through the night
-        with their pockets full of jewels and riches. \\n Yet that is not the case
-        for a pair of unlucky bakeries on St. Laurence Street; Hearthside Haven and
-        Belle\u2019s Boulangerie. In a most puzzling course of events which are still
-        being investigated by local authorities, a noticeable amount of pastries,
+        with their pockets full of jewels and riches. \\n \\n Yet that is not the
+        case for a pair of unlucky bakeries on St. Laurence Street; Hearthside Haven
+        and Belle\u2019s Boulangerie. In a most puzzling course of events which are
+        still being investigated by local authorities, a noticeable amount of pastries,
         loaves and cakes have disappeared from these two confectioneries, astonishingly
-        enough while the bakers resided in the buildings! \\n Naturally, as the present
+        enough while the buildings were being guarded! \\n \\nNaturally, as the present
         constables and officers at the scene were able to attest to, the masters
         and mistresses of the ovens were, indeed, at the top of the list of suspects.
-        This hypothesis has, however, since the time of its suggestion, been disproven.
-        A preposterous idea, is it not? That these people would need resort to such
-        drastic measures as eating the very product of their hard work, in such a
-        prosperous age? \\n Our sources also claim that nothing else but the baked
-        goods disappeared from the locales. Makes you wonder, doesn\u2019t it, good
-        people? What manner of burglar would use their skills of dexterity and deceit
-        to merely rob a bakery of its produce?  It is a peculiar case indeed, dear
-        readers. But, hopefully, it shall not remain a mystery for ever. We at the
-        Silent Quill wish those tasked with investigating this affair all the luck
-        in the world. \\n - D. Justice, investigator and part-time journalist "
+        \\n \\n This hypothesis has, however, since the time of its suggestion, been
+        disproven. A preposterous idea, is it not? That these people would need resort
+        to such drastic measures as eating the very product of their hard work, in
+        such a prosperous age? \\n \\n Our sources also claim that nothing else but
+        the baked goods disappeared from the locales. Makes you wonder, doesn\u2019t
+        it, good people? What manner of burglar would use their skills of dexterity
+        and deceit to merely rob a bakery of its produce? \\n \\n It is a peculiar
+        case indeed, dear readers. But, hopefully, it shall not remain a mystery
+        for ever. We at the Silent Quill wish those tasked with investigating this
+        affair all the luck in the world. \\n - D. Justice, investigator and part-time
+        journalist "
       objectReference: {fileID: 0}
     - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
       propertyPath: onEndDialogue.m_PersistentCalls.m_Calls.Array.data[0].m_Target
@@ -677,11 +678,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5881584831353485455, guid: 53db52cdeb0139149abf39af49186767, type: 3}
       propertyPath: m_fontSize
-      value: 25
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 5881584831353485455, guid: 53db52cdeb0139149abf39af49186767, type: 3}
       propertyPath: m_margin.w
-      value: -540.9995
+      value: -530.04364
       objectReference: {fileID: 0}
     - target: {fileID: 5881584831353485455, guid: 53db52cdeb0139149abf39af49186767, type: 3}
       propertyPath: m_margin.x
@@ -689,7 +690,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5881584831353485455, guid: 53db52cdeb0139149abf39af49186767, type: 3}
       propertyPath: m_margin.y
-      value: -489.6725
+      value: -485.7141
       objectReference: {fileID: 0}
     - target: {fileID: 5881584831353485455, guid: 53db52cdeb0139149abf39af49186767, type: 3}
       propertyPath: m_margin.z
@@ -717,7 +718,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5881584831353485455, guid: 53db52cdeb0139149abf39af49186767, type: 3}
       propertyPath: m_fontSizeBase
-      value: 25
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 5881584831353485455, guid: 53db52cdeb0139149abf39af49186767, type: 3}
       propertyPath: m_sharedMaterial
