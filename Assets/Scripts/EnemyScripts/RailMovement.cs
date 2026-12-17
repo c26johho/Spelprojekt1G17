@@ -1,4 +1,5 @@
 using System;
+using UnityEditor.Rendering;
 using UnityEngine;
 
 public class RailMovement : MonoBehaviour
@@ -37,6 +38,7 @@ public class RailMovement : MonoBehaviour
     {
         if (active)
         {
+            
             if (moving && hasReturned)
             {
                 Move();
@@ -82,7 +84,7 @@ public class RailMovement : MonoBehaviour
             transform.position,
             GetVertex(nextIdx),
             (velocity * Time.deltaTime).magnitude);
-        distanceRemaining = (GetVertex(nextIdx) - transform.position).magnitude;
+        distanceRemaining = ((Vector2)GetVertex(nextIdx) - (Vector2)transform.position).magnitude;
     }
 
     /// <summary>
@@ -98,13 +100,12 @@ public class RailMovement : MonoBehaviour
     {
         if (distRem < 0.01f)
         {
-            
             index++;
+            InitiateWait(index);
             if (index >= path.positionCount)
             {
                 index = 0;
             }
-            InitiateWait(index);
             if (index + 1 >= path.positionCount)
             {
                 if (path.loop)
@@ -137,7 +138,6 @@ public class RailMovement : MonoBehaviour
                 index = 0;
                 movingForwards = true;
             }
-
         }
     }
     
@@ -151,6 +151,7 @@ public class RailMovement : MonoBehaviour
         float waitTime = GetVertex(waitIndex).z;
         if (waitTime > 0)
         {
+            Debug.Log(gameObject.name + " is Waiting for " + waitTime);
             timer = waitTime;
             moving = false;
         }
