@@ -26,7 +26,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Playtest2/Level2.unity
     guid: cda7d4e11ba5d6d4f8be2972ea9ea517
-  - enabled: 0
+  - enabled: 1
     path: Assets/Scenes/Sara_Dialogue/Postleveltwo.unity
     guid: 32830f84519d467469f005d9181b76a6
   - enabled: 0
@@ -68,25 +68,25 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Playtest2/UnderThreshold.unity
     guid: 5c6ed75f6247e8e4592fb4045d4b5445
-  - enabled: 0
+  - enabled: 1
     path: Assets/Scenes/Sara_Dialogue/badending2.unity
     guid: 6f75338601c79ab4c98f7a405ebaa05c
-  - enabled: 0
+  - enabled: 1
     path: Assets/Scenes/Sara_Dialogue/badending1.unity
     guid: 7a55aad76e24d4c45b44ac046b6485b1
-  - enabled: 0
+  - enabled: 1
     path: Assets/Scenes/Sara_Dialogue/badending3.unity
     guid: c699efe7a4be15f46b98dc1646360aac
-  - enabled: 0
+  - enabled: 1
     path: Assets/Scenes/Sara_Dialogue/badending4.unity
     guid: c40d885ed9dbe21409c1ee4c7d163de3
-  - enabled: 0
+  - enabled: 1
     path: Assets/Scenes/Sara_Dialogue/Goodending1.unity
     guid: 9ae82d84b11e48947a063cd5a5e1d49c
-  - enabled: 0
+  - enabled: 1
     path: Assets/Scenes/Sara_Dialogue/Goodending2.unity
     guid: eeb680a620b669c4682e9d17cefb53a0
-  - enabled: 0
+  - enabled: 1
     path: Assets/Scenes/Sara_Dialogue/Goodending3.unity
     guid: 805f5ad23d262d148bd96871c3a9d8cc
   m_configObjects:

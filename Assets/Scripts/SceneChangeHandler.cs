@@ -54,11 +54,11 @@ public class SceneChangeHandler : MonoBehaviour
         pointsSystem.SaveScore();
         if (pointsSystem.pointTotal < pointsSystem.getThreshold)
         {
-            ChangeScene("UnderThreshold");
+            ChangeScene("badending1");
         }
         else
         {
-            ChangeScene("OverThreshold");
+            ChangeScene("Goodending1");
         }
         pointsSystem.ResetTotal();
     }
