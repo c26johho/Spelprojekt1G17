@@ -290,7 +290,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5881584831353485455, guid: 53db52cdeb0139149abf39af49186767, type: 3}
       propertyPath: m_margin.w
-      value: -441.71747
+      value: -534.90625
       objectReference: {fileID: 0}
     - target: {fileID: 5881584831353485455, guid: 53db52cdeb0139149abf39af49186767, type: 3}
       propertyPath: m_margin.x
@@ -298,7 +298,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5881584831353485455, guid: 53db52cdeb0139149abf39af49186767, type: 3}
       propertyPath: m_margin.y
-      value: -408.2246
+      value: -490.6609
       objectReference: {fileID: 0}
     - target: {fileID: 5881584831353485455, guid: 53db52cdeb0139149abf39af49186767, type: 3}
       propertyPath: m_margin.z
@@ -459,28 +459,29 @@ PrefabInstance:
     - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
       propertyPath: 'dialogue.Array.data[0]'
       value: "SILENT QUILL SPECIAL: SURPRISING RESIDENTS TO OVERTAKE INFAMOUS BAKERY
-        \\n It is not with a little amount of frustration that the owners of a beloved
-        bakery have been forced to put their business up for sale, after a number
-        of odd and exasperating thefts have left them with hardly any coin in their
-        coffers, and a reputation more tarnished than a street beggar\u2019s garments.\\n
-        It quickly became clear that few wished to bid upon the locale, and so it
-        was quickly sold \u2013 nay, given, almost \u2013 to a rather astonishing
-        crowd. \\n The people in question were largely consisting of many of the
-        unfortunate workers that lost their jobs in the hazardous fires in the factories
-        on Harbour Lane merely a couple of weeks ago. \\n Indeed, the bakery known
-        as Hearthside Haven shall henceforth be registered under a new ownership,
-        namely a highly exalted Martha Clarke. \\n \u201CIt is like a dream come
-        true\u201D, a very enthusiastic Mrs. Clarke told our journalists. \\n This
-        shift of ownership is sure to be the source of changes in our beloved city,
-        but which kinds? That, dear readers, remains to be seen. For our society
-        has been transforming for many years, but what will be remembered? What will
-        change it for better, for worse? We are so obsessed with our rules, our borders
-        and structures that it is a miracle we have made any progress at all. But
-        despite it all, we have. For it is in our very nature, dear readers, to constantly
-        strive forward, to achieve that which we deem meaningful. \\n In order to
-        truly succeed in this endeavour, we have to consider whether or not we will
-        need to shed the shackles of tradition in order to embrace the future. We
-        have all we need, ladies and gentlemen. We only need link the pieces together."
+        \\n \\n It is not with a little amount of frustration that the owners of
+        a beloved bakery have been forced to put their business up for sale, after
+        a number of odd and exasperating thefts have left them with hardly any coin
+        in their coffers, and a reputation more tarnished than a street beggar\u2019s
+        garments.\\n \\n It quickly became clear that few wished to bid upon the
+        locale, and so it was quickly sold \u2013 nay, given, almost \u2013 to a
+        rather astonishing crowd. \\n \\n The people in question were largely consisting
+        of many of the unfortunate workers that lost their jobs in the hazardous
+        fires in the factories on Harbour Lane merely a couple of weeks ago. \\n
+        \\n Indeed, the bakery known as Hearthside Haven shall henceforth be registered
+        under a new ownership, namely a highly exalted Martha Clarke. \\n \u201CIt
+        is like a dream come true\u201D, the very enthusiastic Mrs. Clarke in question
+        told our journalists. \\n \\n This shift of ownership is sure to be the source
+        of changes in our beloved city, but which kinds? That, dear readers, remains
+        to be seen. For our society has been transforming for many years, but what
+        will be remembered? What will change it for better, for worse? We are so
+        obsessed with our rules, our borders and structures that it is a miracle
+        we have made any progress at all. But despite it all, we have. For it is
+        in our very nature, dear readers, to constantly strive forward, to achieve
+        that which we deem meaningful. \\n \\n Yet, in order to truly succeed in
+        this endeavour, we have to consider whether or not we will need to shed the
+        shackles of tradition in order to embrace the future. We have all we need,
+        ladies and gentlemen. We only need link the pieces together."
       objectReference: {fileID: 0}
     - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
       propertyPath: onEndDialogue.m_PersistentCalls.m_Calls.Array.data[0].m_Target
