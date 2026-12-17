@@ -879,10 +879,10 @@ MonoBehaviour:
   walkRenderer: {fileID: 866626531513161776}
   lateSpawn: 0
   pathfinding:
-    chaseSpeed: 1.26
-    returnSpeed: 1.11
+    chaseSpeed: 3
+    returnSpeed: 1.5
   railMovement:
-    speed: 0.53
+    speed: 1.5
     path: {fileID: 0}
   sprites:
     upSprite: {fileID: 3669977199640464281, guid: ada9d7fdad53b144b8c33c60adb87aaa, type: 3}
