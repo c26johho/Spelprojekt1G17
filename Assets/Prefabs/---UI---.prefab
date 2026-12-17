@@ -637,7 +637,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2914242815498755389}
-  m_LocalRotation: {x: -0, y: -0, z: 0.43678644, w: 0.8995653}
+  m_LocalRotation: {x: 0, y: 0, z: 0.2164396, w: 0.97629607}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0.5967118, y: 0.5967118, z: 0.5967118}
   m_ConstrainProportionsScale: 1
@@ -677,7 +677,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -1660761858345613354, guid: dab11bbc7a8c8ff4181220c065b00d26, type: 3}
+  m_Sprite: {fileID: 3119982680203064344, guid: c4d2fe5d47ebc3a4eb3ca9040d58423a, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1064,6 +1064,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OnScreenTimer
   timer: 60
+  enemies: []
+  paths: []
 --- !u!1 &4270881769606584806
 GameObject:
   m_ObjectHideFlags: 0
@@ -1089,9 +1091,9 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4270881769606584806}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: -0.42261827, w: 0.9063079}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.48, y: 0.48, z: 0.48}
+  m_LocalScale: {x: 0.20037101, y: 0.82911, z: 0.82911}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 6762405391184559681}
@@ -1122,14 +1124,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.24705882, g: 0.99607843, b: 0, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
+  m_Sprite: {fileID: 7502572591197340437, guid: d8327dc7081e3444e9ae2ebc427afdee, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
