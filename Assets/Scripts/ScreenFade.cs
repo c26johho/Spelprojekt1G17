@@ -5,17 +5,13 @@ using UnityEngine;
 [RequireComponent(typeof(SpriteRenderer))]
 public class ScreenFade : MonoBehaviour
 {
+    [SerializeField] private SpriteRenderer spriteRenderer;
     [SerializeField] private float duration;
     
     [Header("Set if scene should NOT fade in")]
     [SerializeField] private bool shouldNotFadeIn;
     
-    private SpriteRenderer spriteRenderer;
-    private void Awake()
-    {
-        spriteRenderer = GetComponent<SpriteRenderer>();
-    }
-
+    
     private void OnEnable()
     {
         if (shouldNotFadeIn)
@@ -27,6 +23,7 @@ public class ScreenFade : MonoBehaviour
 
     public void Fade(bool fadeIn)
     {
+        spriteRenderer.enabled = true;
         StartCoroutine(fadeIn ? FadeScreen(0) : FadeScreen(1));
     }
     IEnumerator FadeScreen(float targetAlpha)

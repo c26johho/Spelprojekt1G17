@@ -26,9 +26,8 @@ public class Dialogue : MonoBehaviour
         if (currentIndex < 0)
         {
             onStartDialogue?.Invoke();
-            nextButton?.onClick.AddListener(NextDialogue);
+            //nextButton?.onClick.AddListener(NextDialogue);
         }
-        
         // Move to the next item in the list of dialogue-lines
         currentIndex++;
         // If we're not at the end of the list yet: update text in text-box
@@ -54,6 +53,11 @@ public class Dialogue : MonoBehaviour
             currentIndex = -1;
             nextButton?.onClick.RemoveListener(NextDialogue);
         }
+    }
+
+    public TMPro.TextMeshProUGUI GetTextBox()
+    {
+        return textBox;
     }
     
 }
