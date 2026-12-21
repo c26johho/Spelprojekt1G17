@@ -31,6 +31,10 @@
 # Rider cache directory
 .idea/
 
+# Claude
+.claude/
+.agents/
+
 # Gradle cache directory
 .gradle/
 
