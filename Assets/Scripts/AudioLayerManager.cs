@@ -16,7 +16,6 @@ public class AudioLayerManager : MonoBehaviour
 	public GameObject enemyContainer;
 	public AudioSource music;
 	public AudioSource layer;
-	[Range(0f, 1f)] public float initialVolume = 0.25f;
 	public List<ChaseState> states;
 
 	private EnemyMovementHandler[] enemies;
@@ -25,10 +24,8 @@ public class AudioLayerManager : MonoBehaviour
 
 	private void Start()
 	{
-		music.volume = initialVolume;
 		music.Play();
 
-		layer.volume = initialVolume;
 		layer.mute = true;
 		layer.Play();
 
