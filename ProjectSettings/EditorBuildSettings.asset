@@ -24,7 +24,7 @@ EditorBuildSettings:
     path: Assets/Scenes/Sara_Dialogue/Postlevelone2.unity
     guid: 99278b3f778bd5447be993aaef111048
   - enabled: 1
-    path: Assets/Scenes/Playtest2/Level2.unity
+    path: Assets/Scenes/Playtest2/Level3.unity
     guid: cda7d4e11ba5d6d4f8be2972ea9ea517
   - enabled: 1
     path: Assets/Scenes/Sara_Dialogue/Postleveltwo.unity
@@ -48,7 +48,7 @@ EditorBuildSettings:
     path: Assets/Scenes/JohanTest/DebugTest.unity
     guid: 5b386bff42001884e940da0d9cd4dd05
   - enabled: 1
-    path: Assets/Scenes/Playtest2/Level3.unity
+    path: Assets/Scenes/Playtest2/Level2.unity
     guid: 8f5e5837ee13ea442ba847a46a61a350
   - enabled: 1
     path: Assets/Scenes/JohanTest/JohanFail.unity
