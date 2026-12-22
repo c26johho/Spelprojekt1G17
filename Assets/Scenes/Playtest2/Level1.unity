@@ -2407,22 +2407,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 869717134309694340, guid: 38ea97d9cec58bf40b83430bb1510002, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.65
-      objectReference: {fileID: 0}
-    - target: {fileID: 2267548827544934430, guid: 38ea97d9cec58bf40b83430bb1510002, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.12
-      objectReference: {fileID: 0}
-    - target: {fileID: 2887076403055527131, guid: 38ea97d9cec58bf40b83430bb1510002, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.65
-      objectReference: {fileID: 0}
-    - target: {fileID: 4676507441443130024, guid: 38ea97d9cec58bf40b83430bb1510002, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.65
-      objectReference: {fileID: 0}
     - target: {fileID: 6024566316449711398, guid: 38ea97d9cec58bf40b83430bb1510002, type: 3}
       propertyPath: m_ActionEvents.Array.data[7].m_PersistentCalls.m_Calls.Array.data[0].m_Mode
       value: 0
@@ -2442,18 +2426,6 @@ PrefabInstance:
     - target: {fileID: 6024566316449711398, guid: 38ea97d9cec58bf40b83430bb1510002, type: 3}
       propertyPath: m_ActionEvents.Array.data[7].m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_BoolArgument
       value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6137561861610451498, guid: 38ea97d9cec58bf40b83430bb1510002, type: 3}
-      propertyPath: m_Offset.y
-      value: 0.65
-      objectReference: {fileID: 0}
-    - target: {fileID: 6613728876548497098, guid: 38ea97d9cec58bf40b83430bb1510002, type: 3}
-      propertyPath: cooldownTimer
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 6613728876548497098, guid: 38ea97d9cec58bf40b83430bb1510002, type: 3}
-      propertyPath: spriteRotation
-      value: -82
       objectReference: {fileID: 0}
     - target: {fileID: 6613728876548497098, guid: 38ea97d9cec58bf40b83430bb1510002, type: 3}
       propertyPath: onDistractionUse.m_PersistentCalls.m_Calls.Array.size
@@ -2519,6 +2491,10 @@ PrefabInstance:
       propertyPath: m_TagString
       value: FeetCollider
       objectReference: {fileID: 0}
+    - target: {fileID: 7962161241933951364, guid: 38ea97d9cec58bf40b83430bb1510002, type: 3}
+      propertyPath: m_Offset.y
+      value: 0.65
+      objectReference: {fileID: 0}
     - target: {fileID: 8957282233280471255, guid: 38ea97d9cec58bf40b83430bb1510002, type: 3}
       propertyPath: m_LocalPosition.x
       value: -16.72
@@ -2559,10 +2535,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 9042524099923471124, guid: 38ea97d9cec58bf40b83430bb1510002, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.65
-      objectReference: {fileID: 0}
     - target: {fileID: 9065358723540575291, guid: 38ea97d9cec58bf40b83430bb1510002, type: 3}
       propertyPath: m_Name
       value: ---Player---
@@ -2576,7 +2548,7 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 38ea97d9cec58bf40b83430bb1510002, type: 3}
---- !u!43 &1208439810
+--- !u!43 &1137528560
 Mesh:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

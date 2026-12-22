@@ -416,7 +416,7 @@ MonoBehaviour:
   lightSource: {fileID: 8282880320061529267}
   collisionMask:
     serializedVersion: 2
-    m_Bits: 768
+    m_Bits: 896
   detectionTimer: 0
   graceTimer: 0
 --- !u!1 &5164158715748448439
