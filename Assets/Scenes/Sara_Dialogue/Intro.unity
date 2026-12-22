@@ -651,19 +651,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5881584831353485455, guid: 53db52cdeb0139149abf39af49186767, type: 3}
       propertyPath: m_margin.w
-      value: -417.71887
+      value: -401.4399
       objectReference: {fileID: 0}
     - target: {fileID: 5881584831353485455, guid: 53db52cdeb0139149abf39af49186767, type: 3}
       propertyPath: m_margin.x
-      value: -657.8324
+      value: -685.18115
       objectReference: {fileID: 0}
     - target: {fileID: 5881584831353485455, guid: 53db52cdeb0139149abf39af49186767, type: 3}
       propertyPath: m_margin.y
-      value: 190.39914
+      value: 133.19316
       objectReference: {fileID: 0}
     - target: {fileID: 5881584831353485455, guid: 53db52cdeb0139149abf39af49186767, type: 3}
       propertyPath: m_margin.z
-      value: -656.2921
+      value: -693.2456
       objectReference: {fileID: 0}
     - target: {fileID: 5881584831353485455, guid: 53db52cdeb0139149abf39af49186767, type: 3}
       propertyPath: m_fontStyle
@@ -1533,7 +1533,7 @@ MonoBehaviour:
   m_fontSizeMax: 72
   m_fontStyle: 3
   m_HorizontalAlignment: 2
-  m_VerticalAlignment: 512
+  m_VerticalAlignment: 256
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
@@ -1564,7 +1564,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: -753.4543, y: -308.1767, z: -748.3297, w: -300.09402}
+  m_margin: {x: -549.916, y: -222.06447, z: -544.79193, w: -229.63853}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -1608,8 +1608,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -4.3218, y: 9.8735}
-  m_SizeDelta: {x: 191.3563, y: 80.2529}
+  m_AnchoredPosition: {x: -3.1939, y: 2.6126}
+  m_SizeDelta: {x: 139.3045, y: 65.731}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!4 &1289371716 stripped
 Transform:
@@ -2614,7 +2614,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6259944864851775348, guid: 63400bbf0e2bf9e41b932131656eaa54, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.93
+      value: 1.1612185
       objectReference: {fileID: 0}
     - target: {fileID: 6259944864851775348, guid: 63400bbf0e2bf9e41b932131656eaa54, type: 3}
       propertyPath: m_LocalScale.y
@@ -2623,6 +2623,10 @@ PrefabInstance:
     - target: {fileID: 6259944864851775348, guid: 63400bbf0e2bf9e41b932131656eaa54, type: 3}
       propertyPath: m_LocalScale.z
       value: 0.93
+      objectReference: {fileID: 0}
+    - target: {fileID: 6259944864851775348, guid: 63400bbf0e2bf9e41b932131656eaa54, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.065
       objectReference: {fileID: 0}
     - target: {fileID: 6259944864851775348, guid: 63400bbf0e2bf9e41b932131656eaa54, type: 3}
       propertyPath: m_ConstrainProportionsScale
