@@ -815,7 +815,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyDetection
   maxRayDistance: 5
-  defaultDetectionRange: 1.5
+  defaultDetectionRange: 0
   sprintingDetectionRange: 3
   layerMask:
     serializedVersion: 2
