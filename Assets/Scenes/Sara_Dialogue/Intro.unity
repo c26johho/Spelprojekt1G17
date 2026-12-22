@@ -1265,7 +1265,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
       propertyPath: dialogue.Array.size
-      value: 9
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
       propertyPath: 'dialogue.Array.data[0]'
@@ -1279,36 +1279,38 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
       propertyPath: 'dialogue.Array.data[2]'
-      value: "Timothy: What? But\u2026 Mattie, where\u2019s William?"
+      value: "Mattie: How are we going to get by? Nobody\u2019s been hiring lately. 
+        I\u2019ve hardly anything left, and now... I\u2019ll have no choice but to
+        march right into one of those blasted workhouses."
       objectReference: {fileID: 0}
     - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
       propertyPath: 'dialogue.Array.data[3]'
-      value: "Mattie: My love\u2019s all gone. Taken by that\u2026 dreadful fire.
-        I barely made it out alive myself. How are we going to get by? Nobody\u2019s
-        been hiring lately.  I\u2019ve hardly anything left, and without Will\u2026
-        I\u2019ll have no choice but to march right into one of those blasted workhouses."
-      objectReference: {fileID: 0}
-    - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
-      propertyPath: 'dialogue.Array.data[4]'
       value: "Timothy: I won\u2019t let that happen, Mattie. I won\u2019t let that
         happen to any of you."
       objectReference: {fileID: 0}
     - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
-      propertyPath: 'dialogue.Array.data[5]'
+      propertyPath: 'dialogue.Array.data[4]'
       value: "Mattie: Oh, you\u2019ve a good heart, dearie. But I\u2019m afraid there\u2019s
         not much you can do. Something like this was bound to happen, sooner or later."
       objectReference: {fileID: 0}
     - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
-      propertyPath: 'dialogue.Array.data[6]'
+      propertyPath: 'dialogue.Array.data[5]'
       value: "Timothy: I can\u2019t accept that. I won\u2019t."
       objectReference: {fileID: 0}
     - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
-      propertyPath: 'dialogue.Array.data[7]'
+      propertyPath: 'dialogue.Array.data[6]'
       value: "Mattie: I know that you\u2019re a strong lad, and that you want to
         help. But you can\u2019t keep everyone fed. I\u2019m already worried for
         you enough as it is. Don\u2019t go doing anything foolish now, all right,
         darling? This lot\u2019s desperate. When humans turn desperate, they become
         awful, Timmy, awful."
+      objectReference: {fileID: 0}
+    - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
+      propertyPath: 'dialogue.Array.data[7]'
+      value: "Timothy: Maybe. But I\u2019m not about to give up on them. What about
+        the McCoys and their lass down the street? And Cathy from upstairs\u2019s
+        got a little one on the way, damn it. We look out for each other here. Just\u2026
+        let me think about this, alright?"
       objectReference: {fileID: 0}
     - target: {fileID: 3262307728272650939, guid: 6a549059e5d259b459d1b11f9b5d0b35, type: 3}
       propertyPath: 'dialogue.Array.data[8]'
