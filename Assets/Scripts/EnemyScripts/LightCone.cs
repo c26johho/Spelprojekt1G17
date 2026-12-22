@@ -4,7 +4,6 @@ using System.Collections.Generic;
 using Pathfinding;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
-
 public class LightCone : MonoBehaviour
 {
     [Header("Values")] [Tooltip("The distance the light travels")] [SerializeField]
@@ -74,6 +73,7 @@ public class LightCone : MonoBehaviour
         {
             lightSource.pointLightOuterAngle = angle;
             lightSource.pointLightInnerAngle = angle / 3f;
+            lightSource.pointLightOuterRadius = rayDistance;
         }
         isChasing = handler.aiDest.target != null;
         seesPlayer.Clear();
