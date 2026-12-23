@@ -11,6 +11,10 @@ using UnityEngine.InputSystem.Interactions;
 
 public class FourDirTopDown : MonoBehaviour
 {
+    [Header("Managers")] 
+    [SerializeField] private InputManager inputManager;
+    [SerializeField] private SprintManager sprintManager;
+    
     [Header("Animations")] 
     [SerializeField] private Animator animator;
 
@@ -22,34 +26,16 @@ public class FourDirTopDown : MonoBehaviour
     [SerializeField] private float sneakSpeed;
     [SerializeField] private float sprintSpeed;
     
-    [Header("Sprint")]
-    [SerializeField] private float maxSprintStamina;
-    [SerializeField] private float sprintStaminaCost;
-    [SerializeField] private float sprintStaminaRecharge;
-    [SerializeField] private float sprintRechargeCooldown;
-    
-    
     public bool controlEnabled { get; set; } = true;
 
     private Rigidbody2D rb;
-    private Vector2 moveInput;
-    private Vector2 inputDirection;
-    public bool isSprinting { get; private set; }
-    public bool staminaDepleted { get; private set; }
-    private float currentStamina, rechargeTimer;
-    private Coroutine sprinting, recharging;
     private List<string> inputs;
     private float refX, refY;
-
-    private InputAction lastPressed, leftAction, rightAction, upAction, downAction;
     private void Awake()
     {
-        inputDirection = Vector2.zero;
         rb = GetComponent<Rigidbody2D>();
         rb.gravityScale = 0;
         rb.freezeRotation = true;
-        currentStamina = maxSprintStamina;
-        inputs = new List<string>();
     }
 
     // Fixed update handles movement of the Rigidbody2D
@@ -57,136 +43,28 @@ public class FourDirTopDown : MonoBehaviour
     {
         if (controlEnabled)
         {
-            if (!isSprinting)
-                rb.linearVelocity = GetDirectionFromList() * sneakSpeed;
+            if (!sprintManager.isSprinting)
+                rb.linearVelocity = inputManager.GetDirectionFromList() * sneakSpeed;
             else
-                rb.linearVelocity = GetDirectionFromList() * sprintSpeed;
+                rb.linearVelocity = inputManager.GetDirectionFromList() * sprintSpeed;
         }
         AnimationUpdate();
-
     }
-
-    private void OnEnable()
-    {
-        StartCoroutine(RechargeStamina());
-    }
-
+    
     private void Update()
     {
-        UpdateSprintStamina();
+        sprintManager.UpdateSprintStamina();
     }
 
     private void AnimationUpdate()
     {
-        animator.runtimeAnimatorController = isSprinting ? sprintController : walkController;
+        animator.runtimeAnimatorController = sprintManager.isSprinting ? sprintController : walkController;
         spriteRenderer.flipX = rb.linearVelocityX < 0;
         animator.SetFloat("velocityX", rb.linearVelocityX);
         animator.SetFloat("velocityY", rb.linearVelocityY);
         
         animator.SetBool("notMoving", rb.linearVelocity == Vector2.zero);
-        animator.SetBool("isSprinting", isSprinting);
-    }
-    public void OnMoveDirectional(InputAction.CallbackContext ctx)
-    {
-        if (ctx.started)
-        {
-            inputs.Remove(ctx.action.activeControl.name);
-            inputs.Add(ctx.action.activeControl.name);
-        }
-        if (ctx.canceled)
-        {
-            inputs.Remove(ctx.action.activeControl.name);
-        }
-    }
-    private Vector2 GetDirectionFromList()
-    {
-        switch (inputs.LastOrDefault())
-        {
-            case "a" or "leftArrow":
-                return new Vector2(-1, 0);
-            case "d" or "rightArrow":
-                return new Vector2(1, 0);
-            case "w" or "upArrow":
-                return new Vector2(0, 1);
-            case "s" or "downArrow":
-                return new Vector2(0, -1);
-            default:
-                return Vector2.zero;
-        }
+        animator.SetBool("isSprinting", sprintManager.isSprinting);
     }
 
-    public void Sprint(InputAction.CallbackContext context)
-    {
-        if (GetDirectionFromList() != Vector2.zero && !staminaDepleted)
-            isSprinting = true;
-        if (context.canceled)
-            isSprinting = false;
-    }
-
-    private void UpdateSprintStamina()
-    {
-        if (isSprinting && !staminaDepleted)
-        {
-            if (recharging != null)
-            {
-                StopCoroutine(recharging);
-                recharging = null;
-            }
-            if (sprinting == null)
-                sprinting = StartCoroutine(SpendStamina());
-            rechargeTimer = 0;
-            if (currentStamina.Equals(0))
-            {
-                isSprinting = false;
-                staminaDepleted = true;
-            }
-        }
-        else
-        {
-            if (sprinting != null)
-            {
-                StopCoroutine(sprinting);
-                sprinting = null;
-            }
-            rechargeTimer += Time.deltaTime;
-            if (rechargeTimer >= sprintRechargeCooldown &&
-                recharging == null)
-            {
-                recharging = StartCoroutine(RechargeStamina());
-            }
-
-            if (staminaDepleted)
-            {
-                if (currentStamina.Equals(maxSprintStamina))
-                {
-                    staminaDepleted = false;
-                }
-            }
-        }
-    }
-
-    public float GetCurrentStaminaPercentage()
-    {
-        return currentStamina / maxSprintStamina;
-    }
-    IEnumerator SpendStamina()
-    {
-        while (currentStamina > 0)
-        {
-            currentStamina -= Time.deltaTime * sprintStaminaCost;
-            yield return null;
-        }
-
-        currentStamina = 0;
-    }
-
-    IEnumerator RechargeStamina()
-    {
-        while (currentStamina <= maxSprintStamina)
-        {
-            currentStamina += Time.deltaTime * sprintStaminaRecharge;
-            yield return null;
-        }
-        currentStamina = maxSprintStamina;
-    }
 }

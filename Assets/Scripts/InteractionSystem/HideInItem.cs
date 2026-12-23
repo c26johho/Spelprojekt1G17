@@ -69,16 +69,10 @@ public class HideInItem : MonoBehaviour
     {
         if ( !enemySeesPlayer && (playerNear || playerHidden))
         {
+            events.PublishHidingEvent();
             playerObject.SetActive(playerHidden);
             playerHidden = !playerHidden;
-            if (playerHidden)
-            {
-                UpdateSprite();
-            }
-            else
-            {
-                UpdateSprite();
-            }
+            UpdateSprite();
         }
     }
 

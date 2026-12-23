@@ -406,6 +406,8 @@ GameObject:
   - component: {fileID: 638265823809374193}
   - component: {fileID: 6024566316449711398}
   - component: {fileID: 7517286986884390954}
+  - component: {fileID: 1124917229752935729}
+  - component: {fileID: 4133486063986728900}
   m_Layer: 9
   m_Name: PlayerInputs
   m_TagString: Untagged
@@ -483,8 +485,8 @@ MonoBehaviour:
     m_ActionName: 'Player/Interact[/Keyboard/e]'
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 912008654844121261}
-        m_TargetAssemblyTypeName: FourDirTopDown, Assembly-CSharp
+      - m_Target: {fileID: 1124917229752935729}
+        m_TargetAssemblyTypeName: InputManager, Assembly-CSharp
         m_MethodName: Sprint
         m_Mode: 0
         m_Arguments:
@@ -567,8 +569,8 @@ MonoBehaviour:
     m_ActionName: 'Player/SpawnBomb[/Keyboard/space]'
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 912008654844121261}
-        m_TargetAssemblyTypeName: FourDirTopDown, Assembly-CSharp
+      - m_Target: {fileID: 1124917229752935729}
+        m_TargetAssemblyTypeName: InputManager, Assembly-CSharp
         m_MethodName: OnMoveDirectional
         m_Mode: 0
         m_Arguments:
@@ -583,8 +585,8 @@ MonoBehaviour:
     m_ActionName: 'Player/MoveLeft[/Keyboard/a,/Keyboard/leftArrow]'
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 912008654844121261}
-        m_TargetAssemblyTypeName: FourDirTopDown, Assembly-CSharp
+      - m_Target: {fileID: 1124917229752935729}
+        m_TargetAssemblyTypeName: InputManager, Assembly-CSharp
         m_MethodName: OnMoveDirectional
         m_Mode: 0
         m_Arguments:
@@ -599,8 +601,8 @@ MonoBehaviour:
     m_ActionName: 'Player/MoveRight[/Keyboard/d,/Keyboard/rightArrow]'
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 912008654844121261}
-        m_TargetAssemblyTypeName: FourDirTopDown, Assembly-CSharp
+      - m_Target: {fileID: 1124917229752935729}
+        m_TargetAssemblyTypeName: InputManager, Assembly-CSharp
         m_MethodName: OnMoveDirectional
         m_Mode: 0
         m_Arguments:
@@ -615,8 +617,8 @@ MonoBehaviour:
     m_ActionName: 'Player/MoveUp[/Keyboard/w,/Keyboard/upArrow]'
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 912008654844121261}
-        m_TargetAssemblyTypeName: FourDirTopDown, Assembly-CSharp
+      - m_Target: {fileID: 1124917229752935729}
+        m_TargetAssemblyTypeName: InputManager, Assembly-CSharp
         m_MethodName: OnMoveDirectional
         m_Mode: 0
         m_Arguments:
@@ -686,6 +688,36 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c33a875292889954baa420f1c56f084d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interact
+--- !u!114 &1124917229752935729
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4830241698729936366}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cea781c2a07f6de4bbb544dc11ea2fee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InputManager
+  sprintManager: {fileID: 4133486063986728900}
+--- !u!114 &4133486063986728900
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4830241698729936366}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e595227334218a942b77d9a144b13e37, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SprintManager
+  playerBody: {fileID: 5342329436159921938}
+  maxSprintStamina: 3
+  sprintStaminaCost: 1
+  sprintStaminaRecharge: 0.5
+  sprintRechargeCooldown: 1
 --- !u!1 &5342329436159921938
 GameObject:
   m_ObjectHideFlags: 0
@@ -769,16 +801,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1e56e5eb6d1d8e6478b12d501eb00360, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FourDirTopDown
+  inputManager: {fileID: 1124917229752935729}
+  sprintManager: {fileID: 4133486063986728900}
   animator: {fileID: 6012790845903005340}
   walkController: {fileID: 9100000, guid: 46a613bba2505574d88a1a84c4d8ef40, type: 2}
   sprintController: {fileID: 9100000, guid: 531a4c3e784c247419b07f39b98c250e, type: 2}
   spriteRenderer: {fileID: 5767055471039923657}
   sneakSpeed: 2
   sprintSpeed: 4
-  maxSprintStamina: 3
-  sprintStaminaCost: 1
-  sprintStaminaRecharge: 0.5
-  sprintRechargeCooldown: 1
 --- !u!114 &6613728876548497098
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -885,6 +915,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e4ba1304887edd84ea6c130e9bcfbd95, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyDetection
+  sprintManager: {fileID: 4133486063986728900}
   maxRayDistance: 5
   defaultDetectionRange: 0
   sprintingDetectionRange: 3

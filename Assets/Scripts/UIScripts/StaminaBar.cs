@@ -5,26 +5,26 @@ using UnityEngine.UI;
 public class StaminaBar : MonoBehaviour
 {
     private Image bar;
-    private FourDirTopDown playerMovement;
+    private SprintManager sprintManager;
     private float staminaValue;
     private readonly Color defaultColor = new Color(0, 255, 255);
     private readonly Color depletedColor = new Color(255, 134, 0);
     private void OnEnable()
     {
         bar = GetComponent<Image>();
-        playerMovement = FindFirstObjectByType<FourDirTopDown>();
-        if (playerMovement == null)
+        sprintManager = FindAnyObjectByType<SprintManager>();
+        if (sprintManager == null)
         {
             gameObject.SetActive(false);
             return;
         }
-        staminaValue = playerMovement.GetCurrentStaminaPercentage();
+        staminaValue = sprintManager.GetCurrentStaminaPercentage();
     }
 
     private void FixedUpdate()
     {
-        staminaValue = playerMovement.GetCurrentStaminaPercentage();
+        staminaValue = sprintManager.GetCurrentStaminaPercentage();
         bar.fillAmount = staminaValue;
-        bar.color = playerMovement.staminaDepleted ? depletedColor : defaultColor;
+        bar.color = sprintManager.staminaDepleted ? depletedColor : defaultColor;
     }
 }

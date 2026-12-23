@@ -10,12 +10,12 @@ public class EventManager : MonoBehaviour
     public event SaveScoreEvent saveScore;
     public event SceneChangeEvent sceneChange;
     public event InteractPressedEvent interactPress;
-
+    public event Action hidingEvent;
     public void PublishScoreIncreaseEvent(BreadType bread) => scoreIncrease = bread;
     public void PublishSaveScoreEvent() => shouldSave = true;
     public void PublishSceneChangeEvent() => sceneChanged = true;
     public void PublishInteractPressedEvent() => interactPressed = true;
-
+    public void PublishHidingEvent() => hidingEvent?.Invoke();
     
     private void CheckScoreIncreaseEvent()
     {
