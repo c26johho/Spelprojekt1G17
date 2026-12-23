@@ -5,6 +5,7 @@ using UnityEngine;
 using System.Linq;
 using Unity.Collections.LowLevel.Unsafe;
 using Unity.VisualScripting;
+using UnityEditor.Rendering;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Interactions;
 
@@ -53,7 +54,7 @@ public class FourDirTopDown : MonoBehaviour
     
     private void Update()
     {
-        sprintManager.UpdateSprintStamina();
+        sprintManager.UpdateSprintStamina(); 
     }
 
     private void AnimationUpdate()

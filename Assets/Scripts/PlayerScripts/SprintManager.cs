@@ -36,13 +36,18 @@ public class SprintManager : MonoBehaviour
     {
         eventManager.hidingEvent += () =>
         {
+            if (!playerHidden && isSprinting) isSprinting = false;
             playerHidden = !playerHidden;
             if (sprinting != null)
             {
                 StopCoroutine(sprinting);
                 sprinting = null;
             }
-            if (recharging == null) StartCoroutine(RechargeStamina());
+            if (recharging == null)
+            {
+                recharging = StartCoroutine(RechargeStamina());
+                Debug.Log(sprinting);
+            }
         };
     }
 
