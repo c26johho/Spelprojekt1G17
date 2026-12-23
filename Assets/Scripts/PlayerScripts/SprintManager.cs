@@ -5,7 +5,6 @@ using UnityEngine.InputSystem;
 
 public class SprintManager : MonoBehaviour
 {
-    [SerializeField] private EventManager eventManager;
     [Header("Player Body")] 
     [SerializeField] private GameObject playerBody;
     
@@ -15,6 +14,7 @@ public class SprintManager : MonoBehaviour
     [SerializeField] private float sprintStaminaRecharge;
     [SerializeField] private float sprintRechargeCooldown;
 
+    private EventManager eventManager;
     public bool staminaDepleted;
     public bool isSprinting;
     private Coroutine sprinting, recharging;
@@ -25,15 +25,17 @@ public class SprintManager : MonoBehaviour
 
     private void Awake()
     {
-        if (eventManager == null)
-        {
-            Debug.LogError("SprintManager in ---Player---/PlayerInputs is missing required EventManager");
-        }
+        
         currentStamina = maxSprintStamina;
     }
 
     private void Start()
     {
+        eventManager = FindAnyObjectByType<EventManager>();
+        if (eventManager == null)
+        {
+            Debug.LogError("EventManager missing from Scene");
+        }
         eventManager.hidingEvent += () =>
         {
             if (!playerHidden && isSprinting) isSprinting = false;
@@ -46,7 +48,6 @@ public class SprintManager : MonoBehaviour
             if (recharging == null)
             {
                 recharging = StartCoroutine(RechargeStamina());
-                Debug.Log(sprinting);
             }
         };
     }

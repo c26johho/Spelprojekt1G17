@@ -272,7 +272,7 @@ MonoBehaviour:
   m_Intensity: 1
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
-  m_ApplyToSortingLayers: 000000003b3903ce15945ef5b5d9365909d299559d13bbeb27492cac
+  m_ApplyToSortingLayers: 000000003b3903ce15945ef5b5d936599d13bbeb27492cac
   m_LightCookieSprite: {fileID: 0}
   m_DeprecatedPointLightCookieSprite: {fileID: 0}
   m_LightOrder: 0
@@ -713,11 +713,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e595227334218a942b77d9a144b13e37, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SprintManager
+  eventManager: {fileID: 0}
   playerBody: {fileID: 5342329436159921938}
   maxSprintStamina: 3
   sprintStaminaCost: 1
   sprintStaminaRecharge: 0.5
   sprintRechargeCooldown: 1
+  staminaDepleted: 0
+  isSprinting: 0
+  playerHidden: 0
 --- !u!1 &5342329436159921938
 GameObject:
   m_ObjectHideFlags: 0
