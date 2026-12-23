@@ -196,7 +196,7 @@ AnimatorStateTransition:
   m_PrefabAsset: {fileID: 0}
   m_Name: 
   m_Conditions:
-  - m_ConditionMode: 3
+  - m_ConditionMode: 4
     m_ConditionEvent: velocityY
     m_EventTreshold: 0
   m_DstStateMachine: {fileID: 0}
@@ -631,13 +631,13 @@ AnimatorStateMachine:
     m_Position: {x: 510, y: 140, z: 0}
   - serializedVersion: 1
     m_State: {fileID: -2887347682125964565}
-    m_Position: {x: 490, y: -100, z: 0}
+    m_Position: {x: 940, y: -90, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 4250957891956456163}
-    m_Position: {x: 730, y: -230, z: 0}
+    m_Position: {x: 690, y: -220, z: 0}
   - serializedVersion: 1
     m_State: {fileID: -8926269982091626772}
-    m_Position: {x: 890, y: -100, z: 0}
+    m_Position: {x: 470, y: -90, z: 0}
   - serializedVersion: 1
     m_State: {fileID: -4901968226206055468}
     m_Position: {x: 850, y: 130, z: 0}

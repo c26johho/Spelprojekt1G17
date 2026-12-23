@@ -20,7 +20,6 @@ public class WalkInFrontShadows : MonoBehaviour
             if (tm.GetTile(pos) != null &&
                 wallpaperTiles.Contains(tm.GetTile(pos)))
             {
-                Debug.Log(tm.GetTile(pos));
                 allTiles.Add(pos);
             }
         }

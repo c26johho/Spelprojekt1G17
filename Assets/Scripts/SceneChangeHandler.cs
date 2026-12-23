@@ -26,7 +26,6 @@ public class SceneChangeHandler : MonoBehaviour
     {
         lastSceneHolder.currentScene = this.gameObject.scene.name;
         screenFade = GetComponentInChildren<ScreenFade>();
-        Debug.Log(screenFade);
     }
 
     private void OnDisable()
