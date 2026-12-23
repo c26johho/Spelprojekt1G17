@@ -71,5 +71,8 @@ TagManager:
   - name: Fade
     uniqueID: 3255612205
     locked: 0
+  - name: Corner
+    uniqueID: 972384779
+    locked: 0
   m_RenderingLayers:
   - Default
