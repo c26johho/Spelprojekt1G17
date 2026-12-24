@@ -12,7 +12,7 @@ Library: C:\Temp\Spelprojekt1G17\Temp\BurstOutput\Data\Plugins\x86_64\lib_burst_
 --generate-link-xml=Temp\burst.link.xml
 --temp-folder=C:\Temp\Spelprojekt1G17\Temp\Burst
 --debug=Full
---key-folder=C:/Program Files/Unity 6000.3.9f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport
+--key-folder=C:/Program Files/Unity/Hub/Editor/6000.3.9f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport
 --decode-folder=C:\Temp\Spelprojekt1G17\Library\Burst
 --output=C:\Temp\Spelprojekt1G17\Temp\BurstOutput\Data\Plugins\x86_64\lib_burst_generated
 --pdb-search-paths=Temp/ManagedSymbols/
@@ -56,7 +56,7 @@ Library: C:\Temp\Spelprojekt1G17\Temp\BurstOutput\Data\Plugins\x86_64\lib_burst_
 --generate-link-xml=Temp\burst.link.xml
 --temp-folder=C:\Temp\Spelprojekt1G17\Temp\Burst
 --debug=Full
---key-folder=C:/Program Files/Unity 6000.3.9f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport
+--key-folder=C:/Program Files/Unity/Hub/Editor/6000.3.9f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport
 --decode-folder=C:\Temp\Spelprojekt1G17\Library\Burst
 --output=C:\Temp\Spelprojekt1G17\Temp\BurstOutput\Data\Plugins\x86_64\lib_burst_generated
 --pdb-search-paths=Temp/ManagedSymbols/
@@ -100,7 +100,7 @@ Library: C:\Temp\Spelprojekt1G17\Temp\BurstOutput\Data\Plugins\x86_64\lib_burst_
 --generate-link-xml=Temp\burst.link.xml
 --temp-folder=C:\Temp\Spelprojekt1G17\Temp\Burst
 --debug=Full
---key-folder=C:/Program Files/Unity 6000.3.9f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport
+--key-folder=C:/Program Files/Unity/Hub/Editor/6000.3.9f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport
 --decode-folder=C:\Temp\Spelprojekt1G17\Library\Burst
 --output=C:\Temp\Spelprojekt1G17\Temp\BurstOutput\Data\Plugins\x86_64\lib_burst_generated
 --pdb-search-paths=Temp/ManagedSymbols/
@@ -218,7 +218,7 @@ Library: C:\Temp\Spelprojekt1G17\Temp\BurstOutput\Data\Plugins\x86_64\lib_burst_
 --generate-link-xml=Temp\burst.link.xml
 --temp-folder=C:\Temp\Spelprojekt1G17\Temp\Burst
 --debug=Full
---key-folder=C:/Program Files/Unity 6000.3.9f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport
+--key-folder=C:/Program Files/Unity/Hub/Editor/6000.3.9f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport
 --decode-folder=C:\Temp\Spelprojekt1G17\Library\Burst
 --output=C:\Temp\Spelprojekt1G17\Temp\BurstOutput\Data\Plugins\x86_64\lib_burst_generated
 --pdb-search-paths=Temp/ManagedSymbols/
@@ -338,7 +338,7 @@ Library: C:\Temp\Spelprojekt1G17\Temp\BurstOutput\Data\Plugins\x86_64\lib_burst_
 --generate-link-xml=Temp\burst.link.xml
 --temp-folder=C:\Temp\Spelprojekt1G17\Temp\Burst
 --debug=Full
---key-folder=C:/Program Files/Unity 6000.3.9f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport
+--key-folder=C:/Program Files/Unity/Hub/Editor/6000.3.9f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport
 --decode-folder=C:\Temp\Spelprojekt1G17\Library\Burst
 --output=C:\Temp\Spelprojekt1G17\Temp\BurstOutput\Data\Plugins\x86_64\lib_burst_generated
 --pdb-search-paths=Temp/ManagedSymbols/
@@ -360,7 +360,7 @@ Library: C:\Temp\Spelprojekt1G17\Temp\BurstOutput\Data\Plugins\x86_64\lib_burst_
 --generate-link-xml=Temp\burst.link.xml
 --temp-folder=C:\Temp\Spelprojekt1G17\Temp\Burst
 --debug=Full
---key-folder=C:/Program Files/Unity 6000.3.9f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport
+--key-folder=C:/Program Files/Unity/Hub/Editor/6000.3.9f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport
 --decode-folder=C:\Temp\Spelprojekt1G17\Library\Burst
 --output=C:\Temp\Spelprojekt1G17\Temp\BurstOutput\Data\Plugins\x86_64\lib_burst_generated
 --pdb-search-paths=Temp/ManagedSymbols/

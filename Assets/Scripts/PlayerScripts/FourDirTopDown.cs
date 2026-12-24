@@ -3,11 +3,6 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using System.Linq;
-using Unity.Collections.LowLevel.Unsafe;
-using Unity.VisualScripting;
-using UnityEditor.Rendering;
-using UnityEngine.InputSystem;
-using UnityEngine.InputSystem.Interactions;
 
 
 public class FourDirTopDown : MonoBehaviour
