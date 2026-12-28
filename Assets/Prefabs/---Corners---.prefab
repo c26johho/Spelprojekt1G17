@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &4179555563439269423
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2397159914445000319}
+  - component: {fileID: 7957062784052008653}
+  - component: {fileID: 1747717887512686185}
+  m_Layer: 7
+  m_Name: ---Corners---
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2397159914445000319
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4179555563439269423}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7957062784052008653
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4179555563439269423}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 28c89289180220d4097d7b30ffb80b28, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WalkInFrontShadows
+  tilemap: {fileID: 0}
+  instantiatePrefab: {fileID: 1747717887512686185}
+  cornersFolder: {fileID: 2397159914445000319}
+  wallpaperTiles:
+  - {fileID: 11400000, guid: 3a566da726cdd1841aae5bbc8526e4b8, type: 2}
+  - {fileID: 11400000, guid: 8ff58161f6dc696468c3269a059840da, type: 2}
+  leftCornerPrefab: {fileID: 9030064451408809138, guid: 181684bf040f65b4eb24dd2b057e4ef8, type: 3}
+  rightCornerPrefab: {fileID: 7642146958877480227, guid: 79ec03176f798a6458a68548793ec9df, type: 3}
+--- !u!114 &1747717887512686185
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4179555563439269423}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad488fb5ad3d5fd42855869b40b5e7c5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InstantiatePrefab

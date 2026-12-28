@@ -17,8 +17,10 @@ public class WalkInFrontShadows : MonoBehaviour
         allTiles = new List<Vector3Int>();
         leftCorners = new List<Vector3Int>();
         rightCorners = new List<Vector3Int>();
+        int totalTiles = 0;
         foreach (var pos in tilemap.cellBounds.allPositionsWithin)
         {
+            totalTiles++;
             if (tilemap.GetTile(pos) != null &&
                 wallpaperTiles.Contains(tilemap.GetTile(pos)))
             {
@@ -26,8 +28,10 @@ public class WalkInFrontShadows : MonoBehaviour
             }
         }
         GetCorners();
+        Debug.Log(allTiles.Count);
         foreach (var corner in leftCorners)
         {
+            
             instantiatePrefab.InstantiateFromPrefab(leftCornerPrefab, corner, Quaternion.identity, transform);
         }
 
@@ -51,7 +55,7 @@ public class WalkInFrontShadows : MonoBehaviour
             {
                 leftCorners.Add(pos);
             }
-            else if (!allTiles.Contains(
+            if (!allTiles.Contains(
                          new Vector3Int(
                              pos.x + 1,
                              pos.y)))
