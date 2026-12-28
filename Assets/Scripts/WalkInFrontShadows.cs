@@ -5,20 +5,22 @@ using UnityEngine.Tilemaps;
 
 public class WalkInFrontShadows : MonoBehaviour
 {
-    public Tilemap tm;
-    private TilemapRenderer tmRender;
+    [SerializeField] private Tilemap tilemap;
+    [SerializeField] private InstantiatePrefab instantiatePrefab;
+    [SerializeField] private Transform cornersFolder;
+    [SerializeField] private List<TileBase> wallpaperTiles;
+    [SerializeField] private GameObject leftCornerPrefab;
+    [SerializeField] private GameObject rightCornerPrefab;
     private List<Vector3Int> allTiles, leftCorners, rightCorners;
-    public List<TileBase> wallpaperTiles;
-    
     private void Start()
-    {
+    { 
         allTiles = new List<Vector3Int>();
         leftCorners = new List<Vector3Int>();
         rightCorners = new List<Vector3Int>();
-        foreach (var pos in tm.cellBounds.allPositionsWithin)
+        foreach (var pos in tilemap.cellBounds.allPositionsWithin)
         {
-            if (tm.GetTile(pos) != null &&
-                wallpaperTiles.Contains(tm.GetTile(pos)))
+            if (tilemap.GetTile(pos) != null &&
+                wallpaperTiles.Contains(tilemap.GetTile(pos)))
             {
                 allTiles.Add(pos);
             }
@@ -26,13 +28,14 @@ public class WalkInFrontShadows : MonoBehaviour
         GetCorners();
         foreach (var corner in leftCorners)
         {
-            Debug.Log("Left corner at: " + corner);
+            instantiatePrefab.InstantiateFromPrefab(leftCornerPrefab, corner, Quaternion.identity, transform);
         }
 
         foreach (var corner in rightCorners)
         {
-            Debug.Log("Right corner at: " + corner);
+            instantiatePrefab.InstantiateFromPrefab(rightCornerPrefab, corner, Quaternion.identity, transform);
         }
+        
     }
 
     private void GetCorners()

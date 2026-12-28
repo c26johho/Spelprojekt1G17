@@ -674,7 +674,7 @@ MonoBehaviour:
   m_FalloffIntensity: 0.1
   m_Color: {r: 1, g: 0.4980392, b: 0.3137255, a: 1}
   m_Intensity: 1
-  m_LightVolumeIntensity: 0.03
+  m_LightVolumeIntensity: 0
   m_LightVolumeEnabled: 1
   m_ApplyToSortingLayers: 00000000b5d936593b3903ce15945ef527492cac9d13bbeb
   m_LightCookieSprite: {fileID: 0}

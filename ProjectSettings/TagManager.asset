@@ -53,6 +53,9 @@ TagManager:
   - name: WalkInFront
     uniqueID: 4116616213
     locked: 0
+  - name: Tapet2
+    uniqueID: 204482693
+    locked: 0
   - name: CollisionLow
     uniqueID: 2888583463
     locked: 0
