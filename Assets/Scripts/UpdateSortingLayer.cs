@@ -11,10 +11,10 @@ public class UpdateSortingLayer : MonoBehaviour
     private void Update()
     {
         if (transform.eulerAngles.z % 360f < upperLimitDeg && transform.eulerAngles.z % 360f > lowerLimitDeg)
-            lightSource.RemoveTargetSortingLayer("WalkInFront");
+            lightSource.RemoveTargetSortingLayer("WalkInFrontWalls");
         else
         {
-            lightSource.AddTargetSortingLayer("WalkInFront");
+            lightSource.AddTargetSortingLayer("WalkInFrontWalls");
         }
     }
 }

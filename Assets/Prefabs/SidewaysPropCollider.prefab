@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 9107500532329838418}
   - component: {fileID: 857398041092050571}
   m_Layer: 0
-  m_Name: SidewaysTableCollider
+  m_Name: SidewaysPropCollider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

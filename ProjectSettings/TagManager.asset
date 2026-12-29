@@ -50,10 +50,10 @@ TagManager:
   - name: Ground
     uniqueID: 3456317755
     locked: 0
-  - name: WalkInFront
+  - name: WalkInFrontWalls
     uniqueID: 4116616213
     locked: 0
-  - name: Tapet2
+  - name: WalkInFrontProps
     uniqueID: 204482693
     locked: 0
   - name: CollisionLow
