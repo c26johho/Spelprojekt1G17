@@ -845,18 +845,6 @@ PrefabInstance:
       propertyPath: playerObject
       value: 
       objectReference: {fileID: 1281709620}
-    - target: {fileID: 2444881537070827658, guid: fc5ccb8284642114eba4f107f60558a3, type: 3}
-      propertyPath: tags.Array.size
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 2444881537070827658, guid: fc5ccb8284642114eba4f107f60558a3, type: 3}
-      propertyPath: 'tags.Array.data[0]'
-      value: Player
-      objectReference: {fileID: 0}
-    - target: {fileID: 2444881537070827658, guid: fc5ccb8284642114eba4f107f60558a3, type: 3}
-      propertyPath: 'tags.Array.data[1]'
-      value: Enemy
-      objectReference: {fileID: 0}
     - target: {fileID: 3817924331489403674, guid: fc5ccb8284642114eba4f107f60558a3, type: 3}
       propertyPath: m_TagString
       value: HideableObject

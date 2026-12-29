@@ -70,7 +70,7 @@ public class CreateDistraction : MonoBehaviour
     }
     public void OnClick(InputAction.CallbackContext context)
     {
-        if (!context.performed || outOfDistraction) return;
+        if (!context.performed || outOfDistraction || !gameObject.activeInHierarchy) return;
         InstantiateDistractionPrefab();
     }
     private void SetInstanceStats()
