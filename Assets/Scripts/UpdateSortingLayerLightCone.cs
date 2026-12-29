@@ -2,7 +2,7 @@
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
-public class UpdateSortingLayer : MonoBehaviour
+public class UpdateSortingLayerLightCone : MonoBehaviour
 {
     [SerializeField] private Light2D lightSource;
     [SerializeField, Range(0f,360f)] private float lowerLimitDeg = 135f;
