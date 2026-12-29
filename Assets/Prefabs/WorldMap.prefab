@@ -575,7 +575,7 @@ GameObject:
   - component: {fileID: 6721512948597087911}
   - component: {fileID: 7825257658488382748}
   - component: {fileID: 243055812142388051}
-  m_Layer: 7
+  m_Layer: 0
   m_Name: WalkInFrontProps
   m_TagString: Untagged
   m_Icon: {fileID: 0}
