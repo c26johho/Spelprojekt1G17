@@ -6,14 +6,33 @@ using UnityEngine.InputSystem;
 
 public class InputManager : MonoBehaviour
 {
+    //[SerializeField] private InputActionAsset inputActionAsset;
     [SerializeField] private SprintManager sprintManager;
     private List<string> inputs;
-
     private void Awake()
     {
         inputs = new List<string>();
+        DontDestroyOnLoad(this);
+    }
+    
+    private void RemapButton(InputAction actionToRebind)
+    {
+        actionToRebind.Disable();
+        InputActionRebindingExtensions.RebindingOperation operation =
+            actionToRebind.PerformInteractiveRebinding();
+        operation.OnComplete(operation =>
+        {
+            operation.Dispose();
+            actionToRebind.Enable();
+        }).Start();
     }
 
+    /*public void RemapSprint()
+    {
+        Debug.Log("Rebinding Started");
+        RemapButton(InputActionReference.Create(
+            inputActionAsset.FindAction("Sprint")).action);
+    }*/
     public void OnMoveDirectional(InputAction.CallbackContext ctx)
     {
         if (ctx.started)
