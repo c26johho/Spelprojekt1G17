@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 5843779319402204585}
   - component: {fileID: 5726630949506296647}
   - component: {fileID: 5277707911172610255}
-  m_Layer: 7
+  m_Layer: 17
   m_Name: WalkInFrontWalls
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -575,7 +575,7 @@ GameObject:
   - component: {fileID: 6721512948597087911}
   - component: {fileID: 7825257658488382748}
   - component: {fileID: 243055812142388051}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: WalkInFrontProps
   m_TagString: Untagged
   m_Icon: {fileID: 0}
