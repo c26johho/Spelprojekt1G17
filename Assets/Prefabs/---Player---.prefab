@@ -713,7 +713,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e595227334218a942b77d9a144b13e37, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SprintManager
-  eventManager: {fileID: 0}
   playerBody: {fileID: 5342329436159921938}
   maxSprintStamina: 3
   sprintStaminaCost: 1
@@ -925,7 +924,7 @@ MonoBehaviour:
   sprintingDetectionRange: 3
   layerMask:
     serializedVersion: 2
-    m_Bits: 4352
+    m_Bits: 4480
   faceDir: 0
   rayDeg: 0
 --- !u!61 &7962161241933951364
@@ -1134,7 +1133,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 1496766901
-  m_SortingLayer: 5
+  m_SortingLayer: 6
   m_SortingOrder: 0
   m_MaskInteraction: 1
   m_Sprite: {fileID: -5285540074348836786, guid: d0c67e842a215c64996aa99dcec5d6e9, type: 3}
