@@ -10,6 +10,7 @@ TagManager:
   - LastSeen
   - Bread
   - FeetCollider
+  - HideableObject
   layers:
   - Default
   - TransparentFX

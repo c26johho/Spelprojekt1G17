@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 1830397978996864040}
   - component: {fileID: 7452005216440395748}
   - component: {fileID: 2308995958330167690}
+  - component: {fileID: 2444881537070827658}
   m_Layer: 0
   m_Name: TriggerBox
   m_TagString: Untagged
@@ -145,6 +146,21 @@ MonoBehaviour:
   playerNear: 0
   playerHidden: 0
   enemySeesPlayer: 0
+--- !u!114 &2444881537070827658
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 483876110249467274}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f10e375ba8fb4c7ba080dcca172bacb3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HideableObjectGraphicsUpdater
+  tags:
+  - Player
+  edgeCollider2D: {fileID: 5674819312762035311}
 --- !u!1 &2158362784570669401
 GameObject:
   m_ObjectHideFlags: 0
@@ -223,7 +239,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 1496766901
-  m_SortingLayer: 5
+  m_SortingLayer: 6
   m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: 5063703847080779244, guid: 70dfbb6ff2787b64da4988332247cdc0, type: 3}

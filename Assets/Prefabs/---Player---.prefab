@@ -1065,6 +1065,7 @@ GameObject:
   - component: {fileID: 4491962230528365552}
   - component: {fileID: 3973254337452707841}
   - component: {fileID: 4739210623152969704}
+  - component: {fileID: 5884852965314996118}
   m_Layer: 9
   m_Name: GFX
   m_TagString: Player
@@ -1321,6 +1322,24 @@ MonoBehaviour:
   pitchMin: 1.292
   pitchMax: 1.634
   audioSource: {fileID: 0}
+--- !u!114 &5884852965314996118
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8217467663635020825}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 922579c4ebdab3c42bda309ad0951226, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UpdateOrderInLayerPlayerHideableObject
+  gfx: {fileID: 5767055471039923657}
+  feetCollider: {fileID: 6731380188052303645}
+  checkForUpdate: 0
+  currentHideable: {fileID: 0}
+  hideableY: 0
+  feetPosition: 0
 --- !u!1 &8586309450852445770
 GameObject:
   m_ObjectHideFlags: 0

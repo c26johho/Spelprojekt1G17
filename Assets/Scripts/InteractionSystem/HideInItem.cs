@@ -41,15 +41,18 @@ public class HideInItem : MonoBehaviour
     {
         if (playerNear)
         {
-            
+            List<AIDestinationSetter> enemiesThatSeePlayer = new List<AIDestinationSetter>();
             foreach (var enemyDest in enemies)
             {
                 if (enemyDest.target != null &&
                     enemyDest.target.CompareTag("Player"))
                 {
                     enemySeesPlayer = true;
+                    enemiesThatSeePlayer.Add(enemyDest);
                 }
             }
+
+            if (enemiesThatSeePlayer.Count == 0) enemySeesPlayer = false;
         }
         ShowText();
         UpdateSprite();
