@@ -14,8 +14,8 @@ GameObject:
   - component: {fileID: 1947337706478485663}
   - component: {fileID: 8524280522033493334}
   m_Layer: 0
-  m_Name: Bomb
-  m_TagString: Untagged
+  m_Name: Distraction
+  m_TagString: Distraction
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -81,7 +81,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 1496766901
-  m_SortingLayer: 5
+  m_SortingLayer: 6
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7502572591197340437, guid: d8327dc7081e3444e9ae2ebc427afdee, type: 3}
@@ -129,7 +129,7 @@ CircleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Radius: 0.50000006
+  m_Radius: 7
 --- !u!114 &1947337706478485663
 MonoBehaviour:
   m_ObjectHideFlags: 0

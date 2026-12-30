@@ -7,8 +7,10 @@ using UnityEngine.Serialization;
 
 public class CreateDistraction : MonoBehaviour
 {
-    [Tooltip("The prefab the instance is instantiated from.")]
-    [SerializeField] private GameObject prefabToInstantiate;
+    [Tooltip("The prefab that instantiates as the distraction.")]
+    [SerializeField] private GameObject distractionPrefab;
+    [Tooltip("The prefab that shows the player the range and placement of the distraction.")]
+    [SerializeField] private GameObject guidePrefab;
     [Tooltip("The transform the instance should be created at. Default the transform of the object creating the instance.")]
     [SerializeField] private Transform instantiationTransform;
 
@@ -22,15 +24,24 @@ public class CreateDistraction : MonoBehaviour
     [SerializeField] private float radius;
     [Tooltip("Cooldown timer for distraction use")]
     [SerializeField] private float cooldownTimer;
+    [Tooltip("The range the player can move away from the guide before it disappears.")]
+    [SerializeField] private float guideMoveRange;
     public UnityEvent onDistractionUse;
     private GameObject instance;
     private float timer;
     private GameObject folder;
-    private bool outOfDistraction;
     private Quaternion distractionRotation;
+    public bool guideActive { get; set; }
+
+    public bool outOfDistraction { get; private set; }
+    public GameObject GetGuidePrefab => guidePrefab;
+    public GameObject GetDistractionPrefab => distractionPrefab;
+
     private void Start()
     {
-        timer = cooldownTimer;
+        SetPrefabStats();
+        guideActive = false;
+        timer = 0;
         if (instantiationTransform == null)
             instantiationTransform = transform;
         if (onDistractionUse.GetPersistentEventCount() != 2)
@@ -42,50 +53,106 @@ public class CreateDistraction : MonoBehaviour
     private void Update()
     {
         timer = timer > 0 ? timer -= Time.deltaTime : timer = 0;
+        if (guideActive)
+        {
+            if (((Vector2)instance.transform.position - (Vector2)instantiationTransform.position).magnitude >
+                guideMoveRange)
+            {
+                Destroy(instance);
+                guideActive = false;
+            }
+        }
     }
 
-    private void InstantiateDistractionPrefab()
+    public void InstantiateDistractionPrefab()
     {
         if (timer > 0) return;
         timer = cooldownTimer;
+        Vector3 spawnPosition = instance.transform.position;
+        Destroy(instance);
         onDistractionUse.Invoke();
+        
         if (!GameObject.Find("---Distractions---"))
         {
             folder = new GameObject("---Distractions---");
         }
         folder = GameObject.Find("---Distractions---");
         instance = Instantiate(
-            prefabToInstantiate,  
-            new Vector3(
-                Mathf.Floor(instantiationTransform.position.x) + 0.5f,
-                Mathf.Floor(instantiationTransform.position.y) + 0.5f), 
-            GetRotationOfSprite());
-        instance.transform.SetParent(folder.transform);
-        SetInstanceStats();
+            distractionPrefab,  
+            spawnPosition,
+            GetRotationOfSprite(),
+            folder.transform);
         // if instanceLifeTime is more than zero, destroy the instance after that much time
         if (distractionLifeTime > 0)
         {
             Destroy(instance, distractionLifeTime);
         }
-    }
-    public void OnClick(InputAction.CallbackContext context)
-    {
-        if (!context.performed || outOfDistraction || !gameObject.activeInHierarchy) return;
-        InstantiateDistractionPrefab();
-    }
-    private void SetInstanceStats()
-    {
-        instance.name = "Distraction_" + Time.time;
-        instance.tag = "Distraction";
-        CircleCollider2D coll = instance.GetComponent<CircleCollider2D>();
-        coll.radius = radius;
+        guideActive = false;
+        instance.name = distractionPrefab.name + Time.time;
+
     }
 
+    public void InstantiateGuidePrefab()
+    {
+        if (timer > 0) return;
+        if (!GameObject.Find("---Distractions---"))
+        {
+            folder = new GameObject("---Distractions---");
+        }
+        folder = GameObject.Find("---Distractions---");
+        instance = Instantiate(
+            guidePrefab,  
+            new Vector3(
+                Mathf.Floor(instantiationTransform.position.x) + 0.5f,
+                Mathf.Floor(instantiationTransform.position.y) + 0.5f), 
+            GetRotationOfSprite(), folder.transform);
+        guideActive = true;
+        instance.name = guidePrefab.name + Time.time;
+    }
+
+    public void DestroyGuide()
+    {
+        if (instance == null) return;
+        Destroy(instance);
+        guideActive = false;
+    }
+    public void OnButtonPress(InputAction.CallbackContext context)
+    {
+        if (!context.performed || outOfDistraction || !instantiationTransform.gameObject.activeInHierarchy) return;
+        InstantiateDistractionPrefab();
+    }
+
+    private void SetPrefabStats()
+    {
+        SetDistractionStats();
+        SetGuideStats();
+    }
+    private void SetGuideStats()
+    {
+        SpriteRenderer[] children = guidePrefab.GetComponentsInChildren<SpriteRenderer>();
+        foreach (SpriteRenderer child in children)
+        {
+            if (child.sortingLayerName == "Default")
+            {
+                child.transform.localScale = new Vector3(radius * 2, radius * 2);
+            }
+        }
+    }
+
+    private void SetDistractionStats()
+    {
+        CircleCollider2D coll = distractionPrefab.GetComponent<CircleCollider2D>();
+        coll.radius = radius;
+    }
     public void DisableDistraction()
     {
         outOfDistraction = true;
     }
 
+    public bool GetActiveStatus()
+    {
+        return instantiationTransform.gameObject.activeInHierarchy;
+    }
     private Quaternion GetRotationOfSprite()
     {
         return Quaternion.AngleAxis(spriteRotation, Vector3.forward);

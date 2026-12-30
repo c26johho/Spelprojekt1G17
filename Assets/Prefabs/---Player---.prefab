@@ -408,6 +408,7 @@ GameObject:
   - component: {fileID: 7517286986884390954}
   - component: {fileID: 1124917229752935729}
   - component: {fileID: 4133486063986728900}
+  - component: {fileID: 4980982767153720782}
   m_Layer: 9
   m_Name: PlayerInputs
   m_TagString: Untagged
@@ -553,9 +554,9 @@ MonoBehaviour:
     m_ActionName: UI/TrackedDeviceOrientation
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 6613728876548497098}
+      - m_Target: {fileID: 4980982767153720782}
         m_TargetAssemblyTypeName: CreateDistraction, Assembly-CSharp
-        m_MethodName: OnClick
+        m_MethodName: OnButtonPress
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -721,6 +722,51 @@ MonoBehaviour:
   staminaDepleted: 0
   isSprinting: 0
   playerHidden: 0
+--- !u!114 &4980982767153720782
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4830241698729936366}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c7981a7355ab774d9d68745cc8b050f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CreateDistraction
+  prefabToInstantiate: {fileID: 2478916582142831649, guid: 25411ddecf112b74cb1bdc0a874af6f3, type: 3}
+  instantiationTransform: {fileID: 3670068335191466534}
+  spriteRotation: -82
+  distractionLifeTime: 30
+  radius: 7
+  cooldownTimer: 3
+  onDistractionUse:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: UICounter, Assembly-CSharp
+        m_MethodName: AddToCounter
+        m_Mode: 3
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: -1
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: UICounter, Assembly-CSharp
+        m_MethodName: CompareCounter
+        m_Mode: 3
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &5342329436159921938
 GameObject:
   m_ObjectHideFlags: 0
@@ -732,7 +778,6 @@ GameObject:
   - component: {fileID: 3670068335191466534}
   - component: {fileID: 7505944446498975484}
   - component: {fileID: 912008654844121261}
-  - component: {fileID: 6613728876548497098}
   - component: {fileID: 6137561861610451498}
   - component: {fileID: 703664563959248289}
   - component: {fileID: 3928364470756543700}
@@ -812,51 +857,6 @@ MonoBehaviour:
   spriteRenderer: {fileID: 5767055471039923657}
   sneakSpeed: 2
   sprintSpeed: 4
---- !u!114 &6613728876548497098
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5342329436159921938}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0c7981a7355ab774d9d68745cc8b050f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CreateDistraction
-  prefabToInstantiate: {fileID: 2478916582142831649, guid: 25411ddecf112b74cb1bdc0a874af6f3, type: 3}
-  instantiationTransform: {fileID: 0}
-  spriteRotation: -82
-  distractionLifeTime: 30
-  radius: 7
-  cooldownTimer: 3
-  onDistractionUse:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: UICounter, Assembly-CSharp
-        m_MethodName: AddToCounter
-        m_Mode: 3
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: -1
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: UICounter, Assembly-CSharp
-        m_MethodName: CompareCounter
-        m_Mode: 3
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
 --- !u!70 &6137561861610451498
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
