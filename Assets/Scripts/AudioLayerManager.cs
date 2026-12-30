@@ -16,6 +16,7 @@ public class AudioLayerManager : MonoBehaviour
 	public GameObject enemyContainer;
 	public AudioSource music;
 	public AudioSource layer;
+	[Range(-3, 3)] public float pitch = 1f;
 	public List<ChaseState> states;
 
 	private EnemyMovementHandler[] enemies;
@@ -36,12 +37,14 @@ public class AudioLayerManager : MonoBehaviour
 	private void AddLayer()
 	{
 		layer.timeSamples = music.timeSamples;
+		layer.pitch = music.pitch = pitch;
 		layer.mute = false;
 	}
 
 	private void RemoveLayer()
 	{
 		layer.mute = true;
+		layer.pitch = music.pitch = 1f;
 	}
 
 	[Pure]
