@@ -718,7 +718,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InputManager
   sprintManager: {fileID: 4133486063986728900}
-  distractionManager: {fileID: 0}
+  distractionManager: {fileID: 4980982767153720782}
 --- !u!114 &4133486063986728900
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -751,14 +751,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0c7981a7355ab774d9d68745cc8b050f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CreateDistraction
-  distractionPrefab: {fileID: 0}
-  guidePrefab: {fileID: 0}
+  distractionPrefab: {fileID: 2478916582142831649, guid: 25411ddecf112b74cb1bdc0a874af6f3, type: 3}
+  guidePrefab: {fileID: 2478916582142831649, guid: d42813f2e15e78c4496793c078b9802b, type: 3}
   instantiationTransform: {fileID: 3670068335191466534}
   spriteRotation: -82
   distractionLifeTime: 30
   radius: 7
   cooldownTimer: 3
-  guideMoveRange: 0
+  guideMoveRange: 1.5
   onDistractionUse:
     m_PersistentCalls:
       m_Calls:

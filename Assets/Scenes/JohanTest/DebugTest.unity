@@ -365,17 +365,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 45a7439b41dd0cf42bcd86291698f5cc, type: 3}
---- !u!114 &940515005 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4980982767153720782, guid: 38ea97d9cec58bf40b83430bb1510002, type: 3}
-  m_PrefabInstance: {fileID: 1237157685}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0c7981a7355ab774d9d68745cc8b050f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CreateDistraction
 --- !u!114 &940515007 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1124917229752935729, guid: 38ea97d9cec58bf40b83430bb1510002, type: 3}
@@ -781,22 +770,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 1124917229752935729, guid: 38ea97d9cec58bf40b83430bb1510002, type: 3}
-      propertyPath: distractionManager
-      value: 
-      objectReference: {fileID: 940515005}
-    - target: {fileID: 4980982767153720782, guid: 38ea97d9cec58bf40b83430bb1510002, type: 3}
-      propertyPath: guidePrefab
-      value: 
-      objectReference: {fileID: 2478916582142831649, guid: d42813f2e15e78c4496793c078b9802b, type: 3}
-    - target: {fileID: 4980982767153720782, guid: 38ea97d9cec58bf40b83430bb1510002, type: 3}
-      propertyPath: guideMoveRange
-      value: 1.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 4980982767153720782, guid: 38ea97d9cec58bf40b83430bb1510002, type: 3}
-      propertyPath: distractionPrefab
-      value: 
-      objectReference: {fileID: 2478916582142831649, guid: 25411ddecf112b74cb1bdc0a874af6f3, type: 3}
     - target: {fileID: 6024566316449711398, guid: 38ea97d9cec58bf40b83430bb1510002, type: 3}
       propertyPath: m_ActionEvents.Array.data[15].m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 

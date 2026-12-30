@@ -132,7 +132,7 @@ public class CreateDistraction : MonoBehaviour
         SpriteRenderer[] children = guidePrefab.GetComponentsInChildren<SpriteRenderer>();
         foreach (SpriteRenderer child in children)
         {
-            if (child.sortingLayerName == "Default")
+            if (child.sortingLayerName == "UI")
             {
                 child.transform.localScale = new Vector3(radius * 2, radius * 2);
             }
