@@ -112,7 +112,7 @@ public class CreateDistraction : MonoBehaviour
 
     public void DestroyGuide()
     {
-        if (instance == null) return;
+        if (instance == null || !guideActive) return;
         Destroy(instance);
         guideActive = false;
     }

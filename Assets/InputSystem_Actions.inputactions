@@ -52,6 +52,15 @@
                     "initialStateCheck": false
                 },
                 {
+                    "name": "CancelDistraction",
+                    "type": "Button",
+                    "id": "679c41e4-2978-4e6b-ac4f-08a71ee19e80",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
                     "name": "Sprint",
                     "type": "Button",
                     "id": "641cd816-40e6-41b4-8c3d-04687c349290",
@@ -387,7 +396,7 @@
                 {
                     "name": "",
                     "id": "4d7ac416-ce5e-4da0-9c03-cd1a2a3201ea",
-                    "path": "<Keyboard>/space",
+                    "path": "<Keyboard>/f",
                     "interactions": "Press",
                     "processors": "",
                     "groups": ";Keyboard&Mouse",
@@ -482,6 +491,17 @@
                     "action": "MoveDown",
                     "isComposite": false,
                     "isPartOfComposite": true
+                },
+                {
+                    "name": "",
+                    "id": "1742917b-ffd7-46c6-8a65-1813f97c1642",
+                    "path": "<Keyboard>/g",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": ";Keyboard&Mouse",
+                    "action": "CancelDistraction",
+                    "isComposite": false,
+                    "isPartOfComposite": false
                 }
             ]
         },

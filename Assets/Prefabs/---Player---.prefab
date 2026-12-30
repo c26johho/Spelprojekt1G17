@@ -554,9 +554,9 @@ MonoBehaviour:
     m_ActionName: UI/TrackedDeviceOrientation
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 4980982767153720782}
-        m_TargetAssemblyTypeName: CreateDistraction, Assembly-CSharp
-        m_MethodName: OnButtonPress
+      - m_Target: {fileID: 1124917229752935729}
+        m_TargetAssemblyTypeName: InputManager, Assembly-CSharp
+        m_MethodName: DistractionUse
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -672,6 +672,22 @@ MonoBehaviour:
       m_Calls: []
     m_ActionId: 051f0c5e-c8f6-4396-8251-c00673e9337f
     m_ActionName: 'ArrowKeys/Move[/Keyboard/w,/Keyboard/upArrow,/Keyboard/s,/Keyboard/downArrow,/Keyboard/a,/Keyboard/leftArrow,/Keyboard/d,/Keyboard/rightArrow]'
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1124917229752935729}
+        m_TargetAssemblyTypeName: InputManager, Assembly-CSharp
+        m_MethodName: CancelDistraction
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: 679c41e4-2978-4e6b-ac4f-08a71ee19e80
+    m_ActionName: WASD/CancelDistraction
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: 
@@ -702,6 +718,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InputManager
   sprintManager: {fileID: 4133486063986728900}
+  distractionManager: {fileID: 0}
 --- !u!114 &4133486063986728900
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -734,12 +751,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0c7981a7355ab774d9d68745cc8b050f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CreateDistraction
-  prefabToInstantiate: {fileID: 2478916582142831649, guid: 25411ddecf112b74cb1bdc0a874af6f3, type: 3}
+  distractionPrefab: {fileID: 0}
+  guidePrefab: {fileID: 0}
   instantiationTransform: {fileID: 3670068335191466534}
   spriteRotation: -82
   distractionLifeTime: 30
   radius: 7
   cooldownTimer: 3
+  guideMoveRange: 0
   onDistractionUse:
     m_PersistentCalls:
       m_Calls:
