@@ -1491,7 +1491,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4886980200659874714, guid: 53db52cdeb0139149abf39af49186767, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -385
+      value: -414
       objectReference: {fileID: 0}
     - target: {fileID: 4968117565633083220, guid: 53db52cdeb0139149abf39af49186767, type: 3}
       propertyPath: button
@@ -1507,11 +1507,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5881584831353485455, guid: 53db52cdeb0139149abf39af49186767, type: 3}
       propertyPath: m_margin.x
-      value: -738.9114
+      value: -614.74023
       objectReference: {fileID: 0}
     - target: {fileID: 5881584831353485455, guid: 53db52cdeb0139149abf39af49186767, type: 3}
       propertyPath: m_margin.y
-      value: 102.97986
+      value: 259.31604
       objectReference: {fileID: 0}
     - target: {fileID: 5881584831353485455, guid: 53db52cdeb0139149abf39af49186767, type: 3}
       propertyPath: m_margin.z
@@ -1547,19 +1547,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6851117440300904816, guid: 53db52cdeb0139149abf39af49186767, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 100
+      value: 191.3563
       objectReference: {fileID: 0}
     - target: {fileID: 6851117440300904816, guid: 53db52cdeb0139149abf39af49186767, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 100
+      value: 191.3563
       objectReference: {fileID: 0}
     - target: {fileID: 6851117440300904816, guid: 53db52cdeb0139149abf39af49186767, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 29
+      value: -4.3218
       objectReference: {fileID: 0}
     - target: {fileID: 6851117440300904816, guid: 53db52cdeb0139149abf39af49186767, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -88
+      value: 9.8735
       objectReference: {fileID: 0}
     - target: {fileID: 8532144848338903360, guid: 53db52cdeb0139149abf39af49186767, type: 3}
       propertyPath: m_text
